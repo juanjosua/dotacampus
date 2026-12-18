@@ -1,0 +1,1394 @@
+{
+ "antimage": {
+  "name": "Anti-Mage",
+  "attr": "agi",
+  "attack": "Melee",
+  "roles": [
+   "Carry",
+   "Escape",
+   "Nuker"
+  ]
+ },
+ "axe": {
+  "name": "Axe",
+  "attr": "str",
+  "attack": "Melee",
+  "roles": [
+   "Initiator",
+   "Durable",
+   "Disabler",
+   "Carry"
+  ]
+ },
+ "bane": {
+  "name": "Bane",
+  "attr": "all",
+  "attack": "Ranged",
+  "roles": [
+   "Support",
+   "Disabler",
+   "Nuker",
+   "Durable"
+  ]
+ },
+ "bloodseeker": {
+  "name": "Bloodseeker",
+  "attr": "agi",
+  "attack": "Melee",
+  "roles": [
+   "Carry",
+   "Disabler",
+   "Nuker",
+   "Initiator"
+  ]
+ },
+ "crystal_maiden": {
+  "name": "Crystal Maiden",
+  "attr": "int",
+  "attack": "Ranged",
+  "roles": [
+   "Support",
+   "Disabler",
+   "Nuker"
+  ]
+ },
+ "drow_ranger": {
+  "name": "Drow Ranger",
+  "attr": "agi",
+  "attack": "Ranged",
+  "roles": [
+   "Carry",
+   "Disabler",
+   "Pusher"
+  ]
+ },
+ "earthshaker": {
+  "name": "Earthshaker",
+  "attr": "str",
+  "attack": "Melee",
+  "roles": [
+   "Support",
+   "Initiator",
+   "Disabler",
+   "Nuker"
+  ]
+ },
+ "juggernaut": {
+  "name": "Juggernaut",
+  "attr": "agi",
+  "attack": "Melee",
+  "roles": [
+   "Carry",
+   "Pusher",
+   "Escape"
+  ]
+ },
+ "mirana": {
+  "name": "Mirana",
+  "attr": "agi",
+  "attack": "Ranged",
+  "roles": [
+   "Carry",
+   "Support",
+   "Escape",
+   "Nuker",
+   "Disabler"
+  ]
+ },
+ "morphling": {
+  "name": "Morphling",
+  "attr": "agi",
+  "attack": "Ranged",
+  "roles": [
+   "Carry",
+   "Escape",
+   "Durable",
+   "Nuker",
+   "Disabler"
+  ]
+ },
+ "nevermore": {
+  "name": "Shadow Fiend",
+  "attr": "agi",
+  "attack": "Ranged",
+  "roles": [
+   "Carry",
+   "Nuker"
+  ]
+ },
+ "phantom_lancer": {
+  "name": "Phantom Lancer",
+  "attr": "agi",
+  "attack": "Melee",
+  "roles": [
+   "Carry",
+   "Escape",
+   "Pusher",
+   "Nuker"
+  ]
+ },
+ "puck": {
+  "name": "Puck",
+  "attr": "int",
+  "attack": "Ranged",
+  "roles": [
+   "Initiator",
+   "Disabler",
+   "Escape",
+   "Nuker"
+  ]
+ },
+ "pudge": {
+  "name": "Pudge",
+  "attr": "str",
+  "attack": "Melee",
+  "roles": [
+   "Disabler",
+   "Initiator",
+   "Durable",
+   "Nuker"
+  ]
+ },
+ "razor": {
+  "name": "Razor",
+  "attr": "agi",
+  "attack": "Ranged",
+  "roles": [
+   "Carry",
+   "Durable",
+   "Nuker",
+   "Pusher"
+  ]
+ },
+ "sand_king": {
+  "name": "Sand King",
+  "attr": "all",
+  "attack": "Melee",
+  "roles": [
+   "Initiator",
+   "Disabler",
+   "Support",
+   "Nuker",
+   "Escape"
+  ]
+ },
+ "storm_spirit": {
+  "name": "Storm Spirit",
+  "attr": "int",
+  "attack": "Ranged",
+  "roles": [
+   "Carry",
+   "Escape",
+   "Nuker",
+   "Initiator",
+   "Disabler"
+  ]
+ },
+ "sven": {
+  "name": "Sven",
+  "attr": "str",
+  "attack": "Melee",
+  "roles": [
+   "Carry",
+   "Disabler",
+   "Initiator",
+   "Durable",
+   "Nuker"
+  ]
+ },
+ "tiny": {
+  "name": "Tiny",
+  "attr": "str",
+  "attack": "Melee",
+  "roles": [
+   "Carry",
+   "Nuker",
+   "Pusher",
+   "Initiator",
+   "Durable",
+   "Disabler"
+  ]
+ },
+ "vengefulspirit": {
+  "name": "Vengeful Spirit",
+  "attr": "agi",
+  "attack": "Ranged",
+  "roles": [
+   "Support",
+   "Initiator",
+   "Disabler",
+   "Nuker",
+   "Escape"
+  ]
+ },
+ "windrunner": {
+  "name": "Windranger",
+  "attr": "all",
+  "attack": "Ranged",
+  "roles": [
+   "Carry",
+   "Support",
+   "Disabler",
+   "Escape",
+   "Nuker"
+  ]
+ },
+ "zuus": {
+  "name": "Zeus",
+  "attr": "int",
+  "attack": "Ranged",
+  "roles": [
+   "Nuker",
+   "Carry"
+  ]
+ },
+ "kunkka": {
+  "name": "Kunkka",
+  "attr": "str",
+  "attack": "Melee",
+  "roles": [
+   "Carry",
+   "Support",
+   "Disabler",
+   "Initiator",
+   "Durable",
+   "Nuker"
+  ]
+ },
+ "lina": {
+  "name": "Lina",
+  "attr": "int",
+  "attack": "Ranged",
+  "roles": [
+   "Support",
+   "Carry",
+   "Nuker",
+   "Disabler"
+  ]
+ },
+ "lion": {
+  "name": "Lion",
+  "attr": "int",
+  "attack": "Ranged",
+  "roles": [
+   "Support",
+   "Disabler",
+   "Nuker",
+   "Initiator"
+  ]
+ },
+ "shadow_shaman": {
+  "name": "Shadow Shaman",
+  "attr": "int",
+  "attack": "Ranged",
+  "roles": [
+   "Support",
+   "Pusher",
+   "Disabler",
+   "Nuker",
+   "Initiator"
+  ]
+ },
+ "slardar": {
+  "name": "Slardar",
+  "attr": "str",
+  "attack": "Melee",
+  "roles": [
+   "Carry",
+   "Durable",
+   "Initiator",
+   "Disabler",
+   "Escape"
+  ]
+ },
+ "tidehunter": {
+  "name": "Tidehunter",
+  "attr": "str",
+  "attack": "Melee",
+  "roles": [
+   "Initiator",
+   "Durable",
+   "Disabler",
+   "Nuker",
+   "Carry"
+  ]
+ },
+ "witch_doctor": {
+  "name": "Witch Doctor",
+  "attr": "int",
+  "attack": "Ranged",
+  "roles": [
+   "Support",
+   "Nuker",
+   "Disabler"
+  ]
+ },
+ "lich": {
+  "name": "Lich",
+  "attr": "int",
+  "attack": "Ranged",
+  "roles": [
+   "Support",
+   "Nuker"
+  ]
+ },
+ "riki": {
+  "name": "Riki",
+  "attr": "agi",
+  "attack": "Melee",
+  "roles": [
+   "Carry",
+   "Escape",
+   "Disabler"
+  ]
+ },
+ "enigma": {
+  "name": "Enigma",
+  "attr": "all",
+  "attack": "Ranged",
+  "roles": [
+   "Disabler",
+   "Initiator",
+   "Pusher"
+  ]
+ },
+ "tinker": {
+  "name": "Tinker",
+  "attr": "int",
+  "attack": "Ranged",
+  "roles": [
+   "Carry",
+   "Nuker",
+   "Pusher"
+  ]
+ },
+ "sniper": {
+  "name": "Sniper",
+  "attr": "agi",
+  "attack": "Ranged",
+  "roles": [
+   "Carry",
+   "Nuker"
+  ]
+ },
+ "necrolyte": {
+  "name": "Necrophos",
+  "attr": "int",
+  "attack": "Ranged",
+  "roles": [
+   "Carry",
+   "Nuker",
+   "Durable",
+   "Disabler"
+  ]
+ },
+ "warlock": {
+  "name": "Warlock",
+  "attr": "int",
+  "attack": "Ranged",
+  "roles": [
+   "Support",
+   "Initiator",
+   "Disabler"
+  ]
+ },
+ "beastmaster": {
+  "name": "Beastmaster",
+  "attr": "all",
+  "attack": "Melee",
+  "roles": [
+   "Initiator",
+   "Disabler",
+   "Durable",
+   "Nuker"
+  ]
+ },
+ "queenofpain": {
+  "name": "Queen of Pain",
+  "attr": "int",
+  "attack": "Ranged",
+  "roles": [
+   "Carry",
+   "Nuker",
+   "Escape"
+  ]
+ },
+ "venomancer": {
+  "name": "Venomancer",
+  "attr": "all",
+  "attack": "Ranged",
+  "roles": [
+   "Support",
+   "Nuker",
+   "Initiator",
+   "Pusher",
+   "Disabler"
+  ]
+ },
+ "faceless_void": {
+  "name": "Faceless Void",
+  "attr": "agi",
+  "attack": "Melee",
+  "roles": [
+   "Carry",
+   "Initiator",
+   "Disabler",
+   "Escape",
+   "Durable"
+  ]
+ },
+ "skeleton_king": {
+  "name": "Wraith King",
+  "attr": "str",
+  "attack": "Melee",
+  "roles": [
+   "Carry",
+   "Support",
+   "Durable",
+   "Disabler",
+   "Initiator"
+  ]
+ },
+ "death_prophet": {
+  "name": "Death Prophet",
+  "attr": "all",
+  "attack": "Ranged",
+  "roles": [
+   "Carry",
+   "Pusher",
+   "Nuker",
+   "Disabler"
+  ]
+ },
+ "phantom_assassin": {
+  "name": "Phantom Assassin",
+  "attr": "agi",
+  "attack": "Melee",
+  "roles": [
+   "Carry",
+   "Escape"
+  ]
+ },
+ "pugna": {
+  "name": "Pugna",
+  "attr": "int",
+  "attack": "Ranged",
+  "roles": [
+   "Nuker",
+   "Pusher"
+  ]
+ },
+ "templar_assassin": {
+  "name": "Templar Assassin",
+  "attr": "agi",
+  "attack": "Ranged",
+  "roles": [
+   "Carry",
+   "Escape"
+  ]
+ },
+ "viper": {
+  "name": "Viper",
+  "attr": "agi",
+  "attack": "Ranged",
+  "roles": [
+   "Carry",
+   "Durable",
+   "Initiator",
+   "Disabler"
+  ]
+ },
+ "luna": {
+  "name": "Luna",
+  "attr": "agi",
+  "attack": "Ranged",
+  "roles": [
+   "Carry",
+   "Nuker",
+   "Pusher"
+  ]
+ },
+ "dragon_knight": {
+  "name": "Dragon Knight",
+  "attr": "str",
+  "attack": "Melee",
+  "roles": [
+   "Carry",
+   "Pusher",
+   "Durable",
+   "Disabler",
+   "Initiator",
+   "Nuker"
+  ]
+ },
+ "dazzle": {
+  "name": "Dazzle",
+  "attr": "all",
+  "attack": "Ranged",
+  "roles": [
+   "Support",
+   "Nuker",
+   "Disabler"
+  ]
+ },
+ "rattletrap": {
+  "name": "Clockwerk",
+  "attr": "str",
+  "attack": "Melee",
+  "roles": [
+   "Initiator",
+   "Disabler",
+   "Durable",
+   "Nuker"
+  ]
+ },
+ "leshrac": {
+  "name": "Leshrac",
+  "attr": "int",
+  "attack": "Ranged",
+  "roles": [
+   "Carry",
+   "Support",
+   "Nuker",
+   "Pusher",
+   "Disabler"
+  ]
+ },
+ "furion": {
+  "name": "Nature's Prophet",
+  "attr": "all",
+  "attack": "Ranged",
+  "roles": [
+   "Carry",
+   "Pusher",
+   "Escape",
+   "Nuker"
+  ]
+ },
+ "life_stealer": {
+  "name": "Lifestealer",
+  "attr": "str",
+  "attack": "Melee",
+  "roles": [
+   "Carry",
+   "Durable",
+   "Escape",
+   "Disabler"
+  ]
+ },
+ "dark_seer": {
+  "name": "Dark Seer",
+  "attr": "int",
+  "attack": "Melee",
+  "roles": [
+   "Initiator",
+   "Escape",
+   "Disabler"
+  ]
+ },
+ "clinkz": {
+  "name": "Clinkz",
+  "attr": "agi",
+  "attack": "Ranged",
+  "roles": [
+   "Carry",
+   "Escape",
+   "Pusher"
+  ]
+ },
+ "omniknight": {
+  "name": "Omniknight",
+  "attr": "str",
+  "attack": "Melee",
+  "roles": [
+   "Support",
+   "Durable",
+   "Nuker"
+  ]
+ },
+ "enchantress": {
+  "name": "Enchantress",
+  "attr": "int",
+  "attack": "Ranged",
+  "roles": [
+   "Support",
+   "Pusher",
+   "Durable",
+   "Disabler"
+  ]
+ },
+ "huskar": {
+  "name": "Huskar",
+  "attr": "str",
+  "attack": "Ranged",
+  "roles": [
+   "Carry",
+   "Durable",
+   "Initiator"
+  ]
+ },
+ "night_stalker": {
+  "name": "Night Stalker",
+  "attr": "str",
+  "attack": "Melee",
+  "roles": [
+   "Carry",
+   "Initiator",
+   "Durable",
+   "Disabler",
+   "Nuker"
+  ]
+ },
+ "broodmother": {
+  "name": "Broodmother",
+  "attr": "agi",
+  "attack": "Melee",
+  "roles": [
+   "Carry",
+   "Pusher",
+   "Escape",
+   "Nuker"
+  ]
+ },
+ "bounty_hunter": {
+  "name": "Bounty Hunter",
+  "attr": "agi",
+  "attack": "Melee",
+  "roles": [
+   "Escape",
+   "Nuker"
+  ]
+ },
+ "weaver": {
+  "name": "Weaver",
+  "attr": "agi",
+  "attack": "Ranged",
+  "roles": [
+   "Carry",
+   "Escape"
+  ]
+ },
+ "jakiro": {
+  "name": "Jakiro",
+  "attr": "int",
+  "attack": "Ranged",
+  "roles": [
+   "Support",
+   "Nuker",
+   "Pusher",
+   "Disabler"
+  ]
+ },
+ "batrider": {
+  "name": "Batrider",
+  "attr": "all",
+  "attack": "Ranged",
+  "roles": [
+   "Initiator",
+   "Disabler",
+   "Escape"
+  ]
+ },
+ "chen": {
+  "name": "Chen",
+  "attr": "int",
+  "attack": "Ranged",
+  "roles": [
+   "Support",
+   "Pusher"
+  ]
+ },
+ "spectre": {
+  "name": "Spectre",
+  "attr": "agi",
+  "attack": "Melee",
+  "roles": [
+   "Carry",
+   "Durable",
+   "Escape"
+  ]
+ },
+ "ancient_apparition": {
+  "name": "Ancient Apparition",
+  "attr": "int",
+  "attack": "Ranged",
+  "roles": [
+   "Support",
+   "Disabler",
+   "Nuker"
+  ]
+ },
+ "doom_bringer": {
+  "name": "Doom",
+  "attr": "str",
+  "attack": "Melee",
+  "roles": [
+   "Carry",
+   "Disabler",
+   "Initiator",
+   "Durable",
+   "Nuker"
+  ]
+ },
+ "ursa": {
+  "name": "Ursa",
+  "attr": "agi",
+  "attack": "Melee",
+  "roles": [
+   "Carry",
+   "Durable",
+   "Disabler"
+  ]
+ },
+ "spirit_breaker": {
+  "name": "Spirit Breaker",
+  "attr": "str",
+  "attack": "Melee",
+  "roles": [
+   "Carry",
+   "Initiator",
+   "Disabler",
+   "Durable",
+   "Escape"
+  ]
+ },
+ "gyrocopter": {
+  "name": "Gyrocopter",
+  "attr": "agi",
+  "attack": "Ranged",
+  "roles": [
+   "Carry",
+   "Nuker",
+   "Disabler"
+  ]
+ },
+ "alchemist": {
+  "name": "Alchemist",
+  "attr": "str",
+  "attack": "Melee",
+  "roles": [
+   "Carry",
+   "Support",
+   "Durable",
+   "Disabler",
+   "Initiator",
+   "Nuker"
+  ]
+ },
+ "invoker": {
+  "name": "Invoker",
+  "attr": "int",
+  "attack": "Ranged",
+  "roles": [
+   "Carry",
+   "Nuker",
+   "Disabler",
+   "Escape",
+   "Pusher"
+  ]
+ },
+ "silencer": {
+  "name": "Silencer",
+  "attr": "int",
+  "attack": "Ranged",
+  "roles": [
+   "Carry",
+   "Support",
+   "Disabler",
+   "Initiator",
+   "Nuker"
+  ]
+ },
+ "obsidian_destroyer": {
+  "name": "Outworld Devourer",
+  "attr": "int",
+  "attack": "Ranged",
+  "roles": [
+   "Carry",
+   "Nuker",
+   "Disabler"
+  ]
+ },
+ "lycan": {
+  "name": "Lycan",
+  "attr": "str",
+  "attack": "Melee",
+  "roles": [
+   "Carry",
+   "Pusher",
+   "Durable",
+   "Escape"
+  ]
+ },
+ "brewmaster": {
+  "name": "Brewmaster",
+  "attr": "all",
+  "attack": "Melee",
+  "roles": [
+   "Carry",
+   "Initiator",
+   "Durable",
+   "Disabler",
+   "Nuker"
+  ]
+ },
+ "shadow_demon": {
+  "name": "Shadow Demon",
+  "attr": "int",
+  "attack": "Ranged",
+  "roles": [
+   "Support",
+   "Disabler",
+   "Initiator",
+   "Nuker"
+  ]
+ },
+ "lone_druid": {
+  "name": "Lone Druid",
+  "attr": "agi",
+  "attack": "Ranged",
+  "roles": [
+   "Carry",
+   "Pusher",
+   "Durable"
+  ]
+ },
+ "chaos_knight": {
+  "name": "Chaos Knight",
+  "attr": "str",
+  "attack": "Melee",
+  "roles": [
+   "Carry",
+   "Disabler",
+   "Durable",
+   "Pusher",
+   "Initiator"
+  ]
+ },
+ "meepo": {
+  "name": "Meepo",
+  "attr": "all",
+  "attack": "Melee",
+  "roles": [
+   "Carry",
+   "Escape",
+   "Nuker",
+   "Disabler",
+   "Initiator",
+   "Pusher"
+  ]
+ },
+ "treant": {
+  "name": "Treant Protector",
+  "attr": "str",
+  "attack": "Melee",
+  "roles": [
+   "Support",
+   "Initiator",
+   "Durable",
+   "Disabler",
+   "Escape"
+  ]
+ },
+ "ogre_magi": {
+  "name": "Ogre Magi",
+  "attr": "str",
+  "attack": "Melee",
+  "roles": [
+   "Support",
+   "Nuker",
+   "Disabler",
+   "Durable",
+   "Initiator"
+  ]
+ },
+ "undying": {
+  "name": "Undying",
+  "attr": "str",
+  "attack": "Melee",
+  "roles": [
+   "Support",
+   "Durable",
+   "Disabler",
+   "Nuker"
+  ]
+ },
+ "rubick": {
+  "name": "Rubick",
+  "attr": "int",
+  "attack": "Ranged",
+  "roles": [
+   "Support",
+   "Disabler",
+   "Nuker"
+  ]
+ },
+ "disruptor": {
+  "name": "Disruptor",
+  "attr": "int",
+  "attack": "Ranged",
+  "roles": [
+   "Support",
+   "Disabler",
+   "Nuker",
+   "Initiator"
+  ]
+ },
+ "nyx_assassin": {
+  "name": "Nyx Assassin",
+  "attr": "all",
+  "attack": "Melee",
+  "roles": [
+   "Disabler",
+   "Nuker",
+   "Initiator",
+   "Escape"
+  ]
+ },
+ "naga_siren": {
+  "name": "Naga Siren",
+  "attr": "agi",
+  "attack": "Melee",
+  "roles": [
+   "Carry",
+   "Support",
+   "Pusher",
+   "Disabler",
+   "Initiator",
+   "Escape"
+  ]
+ },
+ "keeper_of_the_light": {
+  "name": "Keeper of the Light",
+  "attr": "int",
+  "attack": "Ranged",
+  "roles": [
+   "Support",
+   "Nuker",
+   "Disabler"
+  ]
+ },
+ "wisp": {
+  "name": "Io",
+  "attr": "all",
+  "attack": "Ranged",
+  "roles": [
+   "Support",
+   "Escape",
+   "Nuker"
+  ]
+ },
+ "visage": {
+  "name": "Visage",
+  "attr": "all",
+  "attack": "Ranged",
+  "roles": [
+   "Support",
+   "Nuker",
+   "Durable",
+   "Disabler",
+   "Pusher"
+  ]
+ },
+ "slark": {
+  "name": "Slark",
+  "attr": "agi",
+  "attack": "Melee",
+  "roles": [
+   "Carry",
+   "Escape",
+   "Disabler",
+   "Nuker"
+  ]
+ },
+ "medusa": {
+  "name": "Medusa",
+  "attr": "agi",
+  "attack": "Ranged",
+  "roles": [
+   "Carry",
+   "Disabler",
+   "Durable"
+  ]
+ },
+ "troll_warlord": {
+  "name": "Troll Warlord",
+  "attr": "agi",
+  "attack": "Ranged",
+  "roles": [
+   "Carry",
+   "Pusher",
+   "Disabler",
+   "Durable"
+  ]
+ },
+ "centaur": {
+  "name": "Centaur Warrunner",
+  "attr": "str",
+  "attack": "Melee",
+  "roles": [
+   "Durable",
+   "Initiator",
+   "Disabler",
+   "Nuker",
+   "Escape"
+  ]
+ },
+ "magnataur": {
+  "name": "Magnus",
+  "attr": "all",
+  "attack": "Melee",
+  "roles": [
+   "Initiator",
+   "Disabler",
+   "Nuker",
+   "Escape"
+  ]
+ },
+ "shredder": {
+  "name": "Timbersaw",
+  "attr": "str",
+  "attack": "Melee",
+  "roles": [
+   "Nuker",
+   "Durable",
+   "Escape"
+  ]
+ },
+ "bristleback": {
+  "name": "Bristleback",
+  "attr": "str",
+  "attack": "Melee",
+  "roles": [
+   "Carry",
+   "Durable",
+   "Initiator",
+   "Nuker"
+  ]
+ },
+ "tusk": {
+  "name": "Tusk",
+  "attr": "str",
+  "attack": "Melee",
+  "roles": [
+   "Initiator",
+   "Disabler",
+   "Nuker"
+  ]
+ },
+ "skywrath_mage": {
+  "name": "Skywrath Mage",
+  "attr": "int",
+  "attack": "Ranged",
+  "roles": [
+   "Support",
+   "Nuker",
+   "Disabler"
+  ]
+ },
+ "abaddon": {
+  "name": "Abaddon",
+  "attr": "all",
+  "attack": "Melee",
+  "roles": [
+   "Support",
+   "Carry",
+   "Durable"
+  ]
+ },
+ "elder_titan": {
+  "name": "Elder Titan",
+  "attr": "str",
+  "attack": "Melee",
+  "roles": [
+   "Initiator",
+   "Disabler",
+   "Nuker",
+   "Durable"
+  ]
+ },
+ "legion_commander": {
+  "name": "Legion Commander",
+  "attr": "str",
+  "attack": "Melee",
+  "roles": [
+   "Carry",
+   "Disabler",
+   "Initiator",
+   "Durable",
+   "Nuker"
+  ]
+ },
+ "techies": {
+  "name": "Techies",
+  "attr": "all",
+  "attack": "Ranged",
+  "roles": [
+   "Nuker",
+   "Disabler"
+  ]
+ },
+ "ember_spirit": {
+  "name": "Ember Spirit",
+  "attr": "agi",
+  "attack": "Melee",
+  "roles": [
+   "Carry",
+   "Escape",
+   "Nuker",
+   "Disabler",
+   "Initiator"
+  ]
+ },
+ "earth_spirit": {
+  "name": "Earth Spirit",
+  "attr": "str",
+  "attack": "Melee",
+  "roles": [
+   "Nuker",
+   "Escape",
+   "Disabler",
+   "Initiator",
+   "Durable"
+  ]
+ },
+ "abyssal_underlord": {
+  "name": "Underlord",
+  "attr": "str",
+  "attack": "Melee",
+  "roles": [
+   "Support",
+   "Nuker",
+   "Disabler",
+   "Durable",
+   "Escape"
+  ]
+ },
+ "terrorblade": {
+  "name": "Terrorblade",
+  "attr": "agi",
+  "attack": "Melee",
+  "roles": [
+   "Carry",
+   "Pusher",
+   "Nuker"
+  ]
+ },
+ "phoenix": {
+  "name": "Phoenix",
+  "attr": "str",
+  "attack": "Ranged",
+  "roles": [
+   "Support",
+   "Nuker",
+   "Initiator",
+   "Escape",
+   "Disabler"
+  ]
+ },
+ "oracle": {
+  "name": "Oracle",
+  "attr": "int",
+  "attack": "Ranged",
+  "roles": [
+   "Support",
+   "Nuker",
+   "Disabler",
+   "Escape"
+  ]
+ },
+ "winter_wyvern": {
+  "name": "Winter Wyvern",
+  "attr": "int",
+  "attack": "Ranged",
+  "roles": [
+   "Support",
+   "Disabler",
+   "Nuker"
+  ]
+ },
+ "arc_warden": {
+  "name": "Arc Warden",
+  "attr": "all",
+  "attack": "Ranged",
+  "roles": [
+   "Carry",
+   "Escape",
+   "Nuker"
+  ]
+ },
+ "monkey_king": {
+  "name": "Monkey King",
+  "attr": "agi",
+  "attack": "Melee",
+  "roles": [
+   "Carry",
+   "Escape",
+   "Disabler",
+   "Initiator"
+  ]
+ },
+ "dark_willow": {
+  "name": "Dark Willow",
+  "attr": "int",
+  "attack": "Ranged",
+  "roles": [
+   "Support",
+   "Nuker",
+   "Disabler",
+   "Escape"
+  ]
+ },
+ "pangolier": {
+  "name": "Pangolier",
+  "attr": "all",
+  "attack": "Melee",
+  "roles": [
+   "Carry",
+   "Nuker",
+   "Disabler",
+   "Durable",
+   "Escape",
+   "Initiator"
+  ]
+ },
+ "grimstroke": {
+  "name": "Grimstroke",
+  "attr": "int",
+  "attack": "Ranged",
+  "roles": [
+   "Support",
+   "Nuker",
+   "Disabler",
+   "Escape"
+  ]
+ },
+ "hoodwink": {
+  "name": "Hoodwink",
+  "attr": "agi",
+  "attack": "Ranged",
+  "roles": [
+   "Support",
+   "Nuker",
+   "Escape",
+   "Disabler"
+  ]
+ },
+ "void_spirit": {
+  "name": "Void Spirit",
+  "attr": "all",
+  "attack": "Melee",
+  "roles": [
+   "Carry",
+   "Escape",
+   "Nuker",
+   "Disabler"
+  ]
+ },
+ "snapfire": {
+  "name": "Snapfire",
+  "attr": "all",
+  "attack": "Ranged",
+  "roles": [
+   "Support",
+   "Nuker",
+   "Disabler",
+   "Escape"
+  ]
+ },
+ "mars": {
+  "name": "Mars",
+  "attr": "str",
+  "attack": "Melee",
+  "roles": [
+   "Carry",
+   "Initiator",
+   "Disabler",
+   "Durable"
+  ]
+ },
+ "ringmaster": {
+  "name": "Ring Master",
+  "attr": "int",
+  "attack": "Ranged",
+  "roles": [
+   "Support",
+   "Nuker",
+   "Escape",
+   "Disabler"
+  ]
+ },
+ "dawnbreaker": {
+  "name": "Dawnbreaker",
+  "attr": "str",
+  "attack": "Melee",
+  "roles": [
+   "Carry",
+   "Durable"
+  ]
+ },
+ "marci": {
+  "name": "Marci",
+  "attr": "all",
+  "attack": "Melee",
+  "roles": [
+   "Support",
+   "Carry",
+   "Initiator",
+   "Disabler",
+   "Escape"
+  ]
+ },
+ "primal_beast": {
+  "name": "Primal Beast",
+  "attr": "str",
+  "attack": "Melee",
+  "roles": [
+   "Initiator",
+   "Durable",
+   "Disabler"
+  ]
+ },
+ "muerta": {
+  "name": "Muerta",
+  "attr": "int",
+  "attack": "Ranged",
+  "roles": [
+   "Carry",
+   "Nuker",
+   "Disabler"
+  ]
+ },
+ "kez": {
+  "name": "Kez",
+  "attr": "agi",
+  "attack": "Melee",
+  "roles": [
+   "Carry",
+   "Escape",
+   "Disabler"
+  ]
+ },
+ "bex": {
+  "name": "Bex",
+  "attr": "int",
+  "attack": "Ranged",
+  "roles": [
+   "Support",
+   "Disabler",
+   "Initiator",
+   "Pusher",
+   "Durable"
+  ]
+ },
+ "largo": {
+  "name": "Largo",
+  "attr": "str",
+  "attack": "Melee",
+  "roles": [
+   "Durable",
+   "Disabler",
+   "Support"
+  ]
+ }
+}

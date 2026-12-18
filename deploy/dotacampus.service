@@ -1,0 +1,11 @@
+[Unit]
+Description=Dotacampus static site
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/dotacampus/deploy/serve.py
+Restart=always
+DynamicUser=yes
+
+[Install]
+WantedBy=multi-user.target
