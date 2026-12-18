@@ -9,7 +9,7 @@ export function HeroChip({ id, lang }: { id: string; lang: Lang }) {
   const inner = (
     <>
       <span className="relative size-6 overflow-hidden rounded-full bg-white/5">
-        {getHero(id) && <Image src={`/heroes/${id}.png`} alt="" fill sizes="24px" className="object-cover" />}
+        <Image src={`/heroes/${id}.png`} alt="" fill sizes="24px" className="object-cover" />
       </span>
       {name}
     </>

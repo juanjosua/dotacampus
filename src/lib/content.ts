@@ -8,19 +8,10 @@ import pos2 from "@/content/roles/pos2";
 import pos3 from "@/content/roles/pos3";
 import pos4 from "@/content/roles/pos4";
 import pos5 from "@/content/roles/pos5";
-import juggernaut from "@/content/heroes/juggernaut";
-import skeleton_king from "@/content/heroes/skeleton_king";
-import lina from "@/content/heroes/lina";
-import dragon_knight from "@/content/heroes/dragon_knight";
-import axe from "@/content/heroes/axe";
-import mars from "@/content/heroes/mars";
-import earthshaker from "@/content/heroes/earthshaker";
-import tusk from "@/content/heroes/tusk";
-import crystal_maiden from "@/content/heroes/crystal_maiden";
-import lion from "@/content/heroes/lion";
+import heroGuides from "@/content/heroes";
 
 export const roles = [pos1, pos2, pos3, pos4, pos5].map((r) => Role.parse(r));
-export const heroes = [juggernaut, skeleton_king, lina, dragon_knight, axe, mars, earthshaker, tusk, crystal_maiden, lion].map((h) =>
+export const heroes = heroGuides.map((h) =>
   Hero.parse(h),
 );
 

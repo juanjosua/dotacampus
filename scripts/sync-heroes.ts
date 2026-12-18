@@ -1,4 +1,4 @@
-// Pull hero names/attributes from OpenDota and download portraits for heroes we have guides for.
+// Pull hero names/attributes from OpenDota and download every hero portrait (matchup chips show any hero).
 // Run: npm run sync:heroes  (writes src/data/heroes.json and public/heroes/*.png)
 import { writeFileSync, existsSync } from "node:fs";
 import { readdirSync } from "node:fs";
@@ -21,7 +21,7 @@ async function main() {
   const wanted = readdirSync("src/content/heroes").map((f) => f.replace(".ts", ""));
   for (const h of all) {
     const id = h.name.replace("npc_dota_hero_", "");
-    if (!wanted.includes(id) || existsSync(`public/heroes/${id}.png`)) continue;
+    if (existsSync(`public/heroes/${id}.png`)) continue;
     const img = await fetch(CDN + h.img.split("?")[0]);
     if (!img.ok) throw new Error(`portrait ${id}: ${img.status}`);
     writeFileSync(`public/heroes/${id}.png`, Buffer.from(await img.arrayBuffer()));

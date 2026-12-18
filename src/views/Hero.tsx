@@ -7,6 +7,7 @@ import { PatchBadge } from "@/components/PatchBadge";
 import { PowerCurve } from "@/components/PowerCurve";
 import { ScenarioExplorer } from "@/components/ScenarioExplorer";
 import { HeroChip } from "@/components/HeroChip";
+import { BuildPanel } from "@/components/BuildPanel";
 import { fill, href, loc, ui, type Lang, type UIStrings } from "@/i18n";
 
 export const heroParams = () => heroes.map((h) => ({ hero: h.id }));
@@ -81,6 +82,8 @@ export function HeroView({ lang, id }: { lang: Lang; id: string }) {
             </ol>
           </div>
         </section>
+
+        <BuildPanel hero={hero.id} pos={role.pos} t={t} />
 
         <section className="mt-16">
           <span className="eyebrow">{t.tfEyebrow}</span>
