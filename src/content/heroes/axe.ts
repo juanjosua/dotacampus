@@ -28,8 +28,8 @@ const hero: HeroInput = {
       takeaway: "Blink in when you can hit at least two heroes and your team is close behind. A lone call with no follow-up is a dead Axe.",
       meta: { patch: "7.42", evergreen: true, lastUpdated: "2026-12-18" },
       steps: [
-        { title: "Wait in the fog", text: "Hide in trees until enemies stand close together.", tokens: [{ id: "ax", kind: "ally", hero: "axe", at: [41.6, 35.1] }, { id: "e1", kind: "enemy", label: "1", at: [51.5, 28.3] }, { id: "e4", kind: "enemy", label: "4", at: [51.8, 26.6] }, { id: "a2", kind: "ally", label: "2", at: [42.4, 37.3] }] },
-        { title: "Blink and call", text: "Blink into the middle and call. Your team follows.", tokens: [{ id: "ax", kind: "ally", hero: "axe", at: [51.7, 27.5] }, { id: "a2", kind: "ally", label: "2", at: [47.9, 31.7] }], arrows: [{ from: [41.6, 35.1], to: [51.7, 27.5] }], focus: [51.7, 27.5] },
+        { title: "Wait in the fog", text: "Hide in trees until enemies stand close together.", tokens: [{ id: "ax", kind: "ally", hero: "axe", at: [41.6, 35.1] }, { id: "e1", kind: "enemy", label: "1", at: [50, 22] }, { id: "e4", kind: "enemy", label: "4", at: [51.5, 21.3] }, { id: "a2", kind: "ally", label: "2", at: [42.4, 37.3] }] },
+        { title: "Blink and call", text: "Blink into the middle and call. Your team follows.", tokens: [{ id: "ax", kind: "ally", hero: "axe", at: [50.8, 21.8] }, { id: "a2", kind: "ally", label: "2", at: [52, 23.5] }], arrows: [{ from: [41.6, 35.1], to: [50.8, 21.8] }], focus: [50.8, 21.8] },
       ],
     },
     {

@@ -160,8 +160,8 @@ const pos3: RoleInput = {
           text: "Your carry farms your bottom jungle. You push the top lane hard.",
           tokens: [
             { id: "c", kind: "ally", label: "1", at: "radJungle" },
-            { id: "o", kind: "ally", label: "3", at: [20.4, 13.5] },
-            { id: "w", kind: "allyCreeps", at: [21.1, 16.3] },
+            { id: "o", kind: "ally", label: "3", at: [21.5, 19] },
+            { id: "w", kind: "allyCreeps", at: [23.5, 19.1] },
           ],
         },
         {
@@ -181,7 +181,7 @@ const pos3: RoleInput = {
           title: "Leave, and count the time",
           text: "You escape. Three enemies spent 40 seconds on you: that is 40 seconds of free farm for your carry.",
           tokens: [{ id: "o", kind: "ally", label: "3", at: "radTopT2" }],
-          arrows: [{ from: [20.4, 13.5], to: "radTopT2", dashed: true }],
+          arrows: [{ from: [21.5, 19], to: "radTopT2", dashed: true }],
         },
       ],
     },

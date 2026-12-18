@@ -25,8 +25,8 @@ export const POI: Record<string, P> = {
   lotusTop: [10.2, 28.2], lotusBot: [87.2, 75.0],
   shrineRad: [7.0, 45.2], shrineDire: [90.8, 55.5],
   outpostRad: [27.6, 51.2], outpostDire: [65.7, 51.7],
-  radJungle: [50.3, 68.4], radPull: [71.9, 74], radTriangle: [27, 46.7], radAncients: [25.1, 50.3],
-  direJungle: [48.6, 28.4], direPull: [29.7, 24.1], direTriangle: [70.2, 50.9], direAncients: [69.9, 47.7],
+  radJungle: [53, 68], radPull: [71.9, 74], radTriangle: [27, 46.7], radAncients: [25.1, 50.3],
+  direJungle: [54, 30], direPull: [29.7, 24.1], direTriangle: [70.2, 50.9], direAncients: [69.9, 47.7],
 };
 
 export type Side = "rad" | "dire";

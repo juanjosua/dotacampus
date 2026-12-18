@@ -35,7 +35,7 @@ const hero: HeroInput = {
     {
       id: "es-echo-slam-blink",
       title: "Blink Echo Slam",
-      situation: "20:00. Enemies group around their Tormentor.",
+      situation: "17:00. Enemies group around their Tormentor.",
       takeaway: "Echo Slam needs grouped enemies. Wait for them to bunch up, then blink in.",
       meta: { patch: "7.42", evergreen: true, lastUpdated: "2026-12-18" },
       steps: [
