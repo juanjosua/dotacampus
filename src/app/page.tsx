@@ -15,7 +15,7 @@ export default function Home() {
         <div className="relative mx-auto grid max-w-6xl gap-12 px-5 pb-20 pt-16 lg:grid-cols-[1fr_1fr] lg:items-center lg:pt-24">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white/[0.03] px-3 py-1 text-xs text-muted">
-              <span className="size-1.5 rounded-full bg-radiant" /> Updated for patch {CURRENT_PATCH}
+              <span className="size-1.5 rounded-full bg-gold shadow-[0_0_8px] shadow-gold" /> Updated for patch {CURRENT_PATCH}
             </span>
             <h1 className="mt-6 font-display text-5xl font-semibold leading-[1.02] tracking-tight sm:text-6xl">
               Stop copying builds.
@@ -123,7 +123,7 @@ export default function Home() {
 
       <section className="mx-auto max-w-6xl px-5 pt-24">
         <div className="card relative overflow-hidden p-8 sm:p-10">
-          <div className="glow -right-20 -top-20 h-60 w-60 bg-radiant/10" />
+          <div className="glow -right-20 -top-20 h-60 w-60 bg-crimson/30" />
           <div className="relative grid gap-8 md:grid-cols-[1.2fr_1fr] md:items-center">
             <div>
               <span className="eyebrow">Always know if a guide is fresh</span>
@@ -134,9 +134,9 @@ export default function Home() {
               </p>
             </div>
             <ul className="space-y-3 text-sm">
-              <li className="flex items-center gap-3"><span className="rounded-full border border-radiant/30 bg-radiant/10 px-2.5 py-0.5 text-xs text-radiant">Patch {CURRENT_PATCH}</span> Checked for the current patch</li>
-              <li className="flex items-center gap-3"><span className="rounded-full border border-gold/30 bg-gold/10 px-2.5 py-0.5 text-xs text-gold">Review pending</span> Written for an older patch</li>
-              <li className="flex items-center gap-3"><span className="rounded-full border border-sky-400/25 bg-sky-400/10 px-2.5 py-0.5 text-xs text-sky-300">Evergreen</span> Core idea, rarely changes</li>
+              <li className="flex items-center gap-3"><span className="rounded-full border border-gold/35 bg-gold/10 px-2.5 py-0.5 text-xs text-gold">Patch {CURRENT_PATCH}</span> Checked for the current patch</li>
+              <li className="flex items-center gap-3"><span className="rounded-full border border-ember/40 bg-ember/10 px-2.5 py-0.5 text-xs text-ember">Review pending</span> Written for an older patch</li>
+              <li className="flex items-center gap-3"><span className="rounded-full border border-stone/30 bg-stone/10 px-2.5 py-0.5 text-xs text-stone">Evergreen</span> Core idea, rarely changes</li>
             </ul>
           </div>
         </div>

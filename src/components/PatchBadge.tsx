@@ -3,9 +3,9 @@ import { CURRENT_PATCH } from "@/config/patch";
 import { statusOf } from "@/lib/content";
 
 const styles = {
-  current: "border-radiant/30 bg-radiant/10 text-radiant",
-  outdated: "border-gold/30 bg-gold/10 text-gold",
-  evergreen: "border-sky-400/25 bg-sky-400/10 text-sky-300",
+  current: "border-gold/35 bg-gold/10 text-gold",
+  outdated: "border-ember/40 bg-ember/10 text-ember",
+  evergreen: "border-stone/30 bg-stone/10 text-stone",
 };
 
 export function PatchBadge({ meta, showDate = false }: { meta: PatchMeta; showDate?: boolean }) {

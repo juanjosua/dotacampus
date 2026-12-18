@@ -51,9 +51,9 @@ export default async function HeroPage({ params }: Props) {
       </section>
 
       <div className="mx-auto max-w-6xl px-5">
-        <div className="mt-10 rounded-2xl border border-sky-400/20 bg-sky-400/[0.05] px-5 py-4 text-sm text-white/80">
+        <div className="mt-10 rounded-2xl border border-gold/20 bg-gradient-to-r from-gold/[0.07] to-crimson/[0.06] px-5 py-4 text-sm text-white/80">
           This guide builds on the{" "}
-          <Link href={`/roles/${role.id}/`} className="font-semibold text-sky-300 underline-offset-4 hover:underline">
+          <Link href={`/roles/${role.id}/`} className="font-semibold text-gold underline-offset-4 hover:underline">
             Pos {role.pos} {role.name} playbook
           </Link>
           . Learn the role first; everything below is what {info.name} does differently.
@@ -108,9 +108,9 @@ export default async function HeroPage({ params }: Props) {
           <div className="grid gap-4 md:grid-cols-3">
             {(
               [
-                ["Strong against", hero.strongAgainst, "text-radiant"],
-                ["Weak against", hero.weakAgainst, "text-dire"],
-                ["Works well with", hero.synergies, "text-gold"],
+                ["Strong against", hero.strongAgainst, "text-gold"],
+                ["Weak against", hero.weakAgainst, "text-ember"],
+                ["Works well with", hero.synergies, "text-flame"],
               ] as const
             ).map(([t, list, tone]) => (
               <div key={t} className="card p-6">

@@ -8,12 +8,12 @@ export function PowerCurve({ curve }: { curve: Hero["curve"] }) {
     <svg viewBox="0 0 200 84" className="w-full" role="img" aria-label={`Strength: early ${curve.early}, mid ${curve.mid}, late ${curve.late} out of 5`}>
       <defs>
         <linearGradient id="pc-fill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#f97316" stopOpacity=".35" />
-          <stop offset="1" stopColor="#f97316" stopOpacity="0" />
+          <stop offset="0" stopColor="#f58220" stopOpacity=".35" />
+          <stop offset="1" stopColor="#f58220" stopOpacity="0" />
         </linearGradient>
         <linearGradient id="pc-line" x1="0" x2="1">
-          <stop offset="0" stopColor="#f5b941" />
-          <stop offset="1" stopColor="#e8462e" />
+          <stop offset="0" stopColor="#ffd98a" />
+          <stop offset="1" stopColor="#e3402a" />
         </linearGradient>
       </defs>
       {[1, 2, 3, 4, 5].map((v) => (
@@ -23,7 +23,7 @@ export function PowerCurve({ curve }: { curve: Hero["curve"] }) {
       <path d={line} fill="none" stroke="url(#pc-line)" strokeWidth="2.5" strokeLinecap="round" />
       {pts.map(([x, y], n) => (
         <g key={n}>
-          <circle cx={x} cy={y} r="3.5" fill="#0a0a0c" stroke="#f5b941" strokeWidth="2" />
+          <circle cx={x} cy={y} r="3.5" fill="#0d0d10" stroke="#f2b33d" strokeWidth="2" />
           <text x={x} y="80" textAnchor="middle" fontSize="8" fill="#9b9ba6">
             {["Early", "Mid", "Late"][n]}
           </text>

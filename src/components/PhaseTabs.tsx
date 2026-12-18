@@ -38,9 +38,9 @@ export function PhaseTabs({ phases }: { phases: Role["phases"] }) {
           transition={{ duration: 0.22 }}
           className="mt-6 grid gap-4 md:grid-cols-3"
         >
-          <List title="Your goals" tone="text-gold" mark="◆" items={phase.goals} />
-          <List title="Do this" tone="text-radiant" mark="✓" items={phase.doThis} />
-          <List title="Avoid" tone="text-dire" mark="✕" items={phase.avoid} />
+          <List title="Your goals" tone="text-sun" mark="◆" items={phase.goals} />
+          <List title="Do this" tone="text-gold" mark="✓" items={phase.doThis} />
+          <List title="Avoid" tone="text-ember" mark="✕" items={phase.avoid} />
         </motion.div>
       </AnimatePresence>
     </div>

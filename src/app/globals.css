@@ -1,23 +1,24 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #0a0a0c;
-  --color-panel: #121216;
+  --color-ink: #0d0d10;
+  --color-panel: #15151a;
   --color-panel-2: #18181e;
-  --color-line: rgb(255 255 255 / 0.08);
-  --color-ember: #e8462e;
-  --color-flame: #f97316;
-  --color-gold: #f5b941;
-  --color-radiant: #34d399;
-  --color-dire: #fb7185;
-  --color-muted: #9b9ba6;
+  --color-line: rgb(255 230 190 / 0.09);
+  --color-ember: #e3402a;
+  --color-flame: #f58220;
+  --color-gold: #f2b33d;
+  --color-sun: #ffd98a;
+  --color-crimson: #9e1f1f;
+  --color-stone: #a3a5ae;
+  --color-muted: #9d9a9f;
   --font-sans: var(--font-inter);
   --font-display: var(--font-grotesk);
 }
 
 html { background: var(--color-ink); color-scheme: dark; }
 body { color: #ececf1; -webkit-font-smoothing: antialiased; }
-::selection { background: rgb(232 70 46 / 0.4); }
+::selection { background: rgb(227 64 42 / 0.45); }
 
 .text-gradient {
   background: linear-gradient(100deg, var(--color-gold), var(--color-flame) 45%, var(--color-ember));
@@ -31,8 +32,8 @@ body { color: #ececf1; -webkit-font-smoothing: antialiased; }
 .glow { position: absolute; border-radius: 9999px; filter: blur(90px); pointer-events: none; }
 .grain::before {
   content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .5;
-  background: radial-gradient(1200px 600px at 10% -10%, rgb(232 70 46 / 0.10), transparent 60%),
-              radial-gradient(900px 500px at 100% 0%, rgb(245 185 65 / 0.07), transparent 60%);
+  background: radial-gradient(1200px 600px at 10% -10%, rgb(158 31 31 / 0.22), transparent 60%),
+              radial-gradient(900px 500px at 100% 0%, rgb(242 179 61 / 0.08), transparent 60%);
 }
 @keyframes pulse-ring { 0% { transform: scale(.6); opacity: .9 } 100% { transform: scale(1.6); opacity: 0 } }
 .pulse-ring { animation: pulse-ring 1.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }

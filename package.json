@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "sync:heroes": "tsx scripts/sync-heroes.ts",
-    "check:patches": "tsx scripts/check-patches.ts"
+    "check:patches": "tsx scripts/check-patches.ts",
+    "build:site": "next build && node -e \"const f=require('fs');f.rmSync('site',{recursive:true,force:true});f.cpSync('out','site',{recursive:true})\""
   },
   "dependencies": {
     "motion": "^15.0.3",

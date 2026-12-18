@@ -18,7 +18,7 @@ export function SiteHeader() {
           className="ml-auto inline-flex items-center gap-2 rounded-full border border-line bg-white/[0.03] px-3 py-1 text-xs text-muted"
           title="Every guide is checked against this patch"
         >
-          <span className="size-1.5 rounded-full bg-radiant shadow-[0_0_8px] shadow-radiant" />
+          <span className="size-1.5 rounded-full bg-gold shadow-[0_0_8px] shadow-gold" />
           <span className="hidden sm:inline">Patch</span> <b className="font-semibold text-white">{CURRENT_PATCH}</b>
         </span>
       </div>

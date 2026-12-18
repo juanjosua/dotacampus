@@ -5,7 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { Scenario, Token } from "@/schemas/guide.schema";
 import { POI, pt } from "@/lib/map";
 
-const TEAM = { ally: "#34d399", enemy: "#fb7185", neutral: "#f5b941" } as const;
+const TEAM = { ally: "#ffd98a", enemy: "#e3402a", neutral: "#f58220" } as const;
 
 /** Tokens visible at each step: each step upserts by id on top of the previous one. */
 function frames(s: Scenario): Token[][] {
@@ -122,7 +122,7 @@ function Board({ tokens, step, stepKey, reduce }: { tokens: Token[]; step: Scena
   const uid = useId().replace(/:/g, "");
   const spring = reduce ? { duration: 0 } : { type: "spring" as const, stiffness: 70, damping: 16 };
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-line bg-[#0d0f13] shadow-2xl shadow-black/40">
+    <div className="relative overflow-hidden rounded-3xl border border-line bg-[#121114] shadow-2xl shadow-black/40">
       <svg viewBox="0 0 100 100" className="block aspect-square w-full" role="img" aria-label="Schematic Dota 2 map">
         <defs>
           {(["ally", "enemy", "neutral"] as const).map((k) => (
@@ -135,8 +135,8 @@ function Board({ tokens, step, stepKey, reduce }: { tokens: Token[]; step: Scena
 
         {step.focus && (
           <g transform={`translate(${pt(step.focus).join(" ")})`}>
-            <circle r="5" fill="none" stroke="#f5b941" strokeWidth="0.5" className="pulse-ring" />
-            <circle r="5" fill="none" stroke="#f5b941" strokeWidth="0.3" opacity=".5" />
+            <circle r="5" fill="none" stroke="#f58220" strokeWidth="0.5" className="pulse-ring" />
+            <circle r="5" fill="none" stroke="#f58220" strokeWidth="0.3" opacity=".5" />
           </g>
         )}
 
@@ -198,23 +198,23 @@ function TokenShape({ t, uid }: { t: Token; uid: string }) {
     );
   }
   if (t.kind === "ward" || t.kind === "sentry") {
-    const c = t.kind === "ward" ? "#f5b941" : "#60a5fa";
+    const c = t.kind === "ward" ? "#fff1d6" : "#a3a5ae";
     return (
       <g>
         <circle r="10" fill={c} opacity=".07" stroke={c} strokeOpacity=".25" strokeWidth=".2" strokeDasharray="1 1" />
         <path d="M-2 0 Q0 -1.8 2 0 Q0 1.8 -2 0z" fill={c} />
-        <circle r=".6" fill="#0d0f13" />
+        <circle r=".6" fill="#121114" />
       </g>
     );
   }
   if (t.kind === "smoke") {
-    return <circle r="6" fill="#a78bfa" opacity=".22" style={{ filter: "blur(0.6px)" }} />;
+    return <circle r="6" fill="#9e1f1f" opacity=".35" style={{ filter: "blur(0.6px)" }} />;
   }
   const c = t.kind === "ally" ? TEAM.ally : TEAM.enemy;
   return (
     <g>
       <circle r="4.2" fill={c} opacity=".18" />
-      <circle r="3.3" fill="#0d0f13" stroke={c} strokeWidth=".55" />
+      <circle r="3.3" fill="#121114" stroke={c} strokeWidth=".55" />
       {t.hero ? (
         <>
           <clipPath id={`${uid}-c-${t.id}`}>
@@ -241,7 +241,7 @@ function TokenShape({ t, uid }: { t: Token; uid: string }) {
 
 const Tower = ({ at, side }: { at: string; side: "rad" | "dire" }) => {
   const [x, y] = POI[at];
-  return <rect x={x - 1} y={y - 1} width="2" height="2" rx=".4" transform={`rotate(45 ${x} ${y})`} fill={side === "rad" ? "#1f8f68" : "#b2475a"} />;
+  return <rect x={x - 1} y={y - 1} width="2" height="2" rx=".4" transform={`rotate(45 ${x} ${y})`} fill={side === "rad" ? "#c9952f" : "#a3271f"} />;
 };
 
 function MapBase({ uid }: { uid: string }) {
@@ -250,10 +250,10 @@ function MapBase({ uid }: { uid: string }) {
     <g>
       <defs>
         <linearGradient id={`${uid}-sides`} x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0" stopColor="#34d399" stopOpacity=".10" />
-          <stop offset=".48" stopColor="#34d399" stopOpacity="0" />
-          <stop offset=".52" stopColor="#fb7185" stopOpacity="0" />
-          <stop offset="1" stopColor="#fb7185" stopOpacity=".10" />
+          <stop offset="0" stopColor="#f2b33d" stopOpacity=".10" />
+          <stop offset=".48" stopColor="#f2b33d" stopOpacity="0" />
+          <stop offset=".52" stopColor="#9e1f1f" stopOpacity="0" />
+          <stop offset="1" stopColor="#9e1f1f" stopOpacity=".22" />
         </linearGradient>
         <pattern id={`${uid}-grid`} width="5" height="5" patternUnits="userSpaceOnUse">
           <path d="M5 0H0V5" fill="none" stroke="#fff" strokeOpacity=".035" strokeWidth=".15" />
@@ -262,8 +262,8 @@ function MapBase({ uid }: { uid: string }) {
       <rect width="100" height="100" fill={`url(#${uid}-sides)`} />
       <rect width="100" height="100" fill={`url(#${uid}-grid)`} />
       {/* river */}
-      <path d="M0 16 C30 32 66 70 84 100" fill="none" stroke="#2b5d8a" strokeOpacity=".45" strokeWidth="7" strokeLinecap="round" />
-      <path d="M0 16 C30 32 66 70 84 100" fill="none" stroke="#5aa2d6" strokeOpacity=".25" strokeWidth=".4" strokeDasharray="2 2" />
+      <path d="M0 16 C30 32 66 70 84 100" fill="none" stroke="#3b3d44" strokeOpacity=".75" strokeWidth="7" strokeLinecap="round" />
+      <path d="M0 16 C30 32 66 70 84 100" fill="none" stroke="#a3a5ae" strokeOpacity=".3" strokeWidth=".4" strokeDasharray="2 2" />
       {/* lanes */}
       <g fill="none" stroke="#fff" strokeOpacity=".09" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
         <path d="M11 80 L8 12 Q8 8 12 8 L80 10" />
@@ -271,31 +271,31 @@ function MapBase({ uid }: { uid: string }) {
         <path d="M21 79 L79 21" />
       </g>
       {/* bases */}
-      <circle cx="13" cy="87" r="11" fill="#34d399" opacity=".08" />
-      <circle cx="87" cy="13" r="11" fill="#fb7185" opacity=".08" />
-      <path d="M13 83.5 L16.5 87 L13 90.5 L9.5 87z" fill="#34d399" opacity=".8" />
-      <path d="M87 9.5 L90.5 13 L87 16.5 L83.5 13z" fill="#fb7185" opacity=".8" />
+      <circle cx="13" cy="87" r="11" fill="#f2b33d" opacity=".08" />
+      <circle cx="87" cy="13" r="11" fill="#9e1f1f" opacity=".18" />
+      <path d="M13 83.5 L16.5 87 L13 90.5 L9.5 87z" fill="#f2b33d" opacity=".85" />
+      <path d="M87 9.5 L90.5 13 L87 16.5 L83.5 13z" fill="#e3402a" opacity=".85" />
       {towers.map((k) => (
         <Tower key={k} at={k} side={k.startsWith("rad") ? "rad" : "dire"} />
       ))}
       {/* objectives */}
       {(["roshTop", "roshBot"] as const).map((k) => (
         <g key={k} transform={`translate(${POI[k].join(" ")})`}>
-          <circle r="2.6" fill="#0d0f13" stroke="#f5b941" strokeOpacity=".6" strokeWidth=".35" />
-          <text textAnchor="middle" dominantBaseline="central" fontSize="2.2" fill="#f5b941" fontWeight="700">R</text>
+          <circle r="2.6" fill="#121114" stroke="#f58220" strokeOpacity=".75" strokeWidth=".35" />
+          <text textAnchor="middle" dominantBaseline="central" fontSize="2.2" fill="#f58220" fontWeight="700">R</text>
         </g>
       ))}
       {(["tormentorSE", "tormentorNW"] as const).map((k) => (
         <g key={k} transform={`translate(${POI[k].join(" ")})`}>
-          <path d="M0 -2.4 L2.4 0 L0 2.4 L-2.4 0z" fill="#0d0f13" stroke="#c084fc" strokeOpacity=".7" strokeWidth=".35" />
-          <circle r=".7" fill="#c084fc" />
+          <path d="M0 -2.4 L2.4 0 L0 2.4 L-2.4 0z" fill="#121114" stroke="#a3a5ae" strokeOpacity=".8" strokeWidth=".35" />
+          <circle r=".7" fill="#a3a5ae" />
         </g>
       ))}
       {(["lotusTop", "lotusBot"] as const).map((k) => (
-        <circle key={k} cx={POI[k][0]} cy={POI[k][1]} r="1.3" fill="#f472b6" opacity=".55" />
+        <circle key={k} cx={POI[k][0]} cy={POI[k][1]} r="1.3" fill="#f58220" opacity=".4" />
       ))}
       {(["runeTop", "runeBot"] as const).map((k) => (
-        <circle key={k} cx={POI[k][0]} cy={POI[k][1]} r="1.1" fill="none" stroke="#7dd3fc" strokeWidth=".4" />
+        <circle key={k} cx={POI[k][0]} cy={POI[k][1]} r="1.1" fill="none" stroke="#fff1d6" strokeWidth=".4" />
       ))}
     </g>
   );
@@ -303,11 +303,11 @@ function MapBase({ uid }: { uid: string }) {
 
 function Legend() {
   const items: [string, string][] = [
-    ["#34d399", "Your team (Radiant)"],
-    ["#fb7185", "Enemy (Dire)"],
-    ["#f5b941", "Roshan / ward"],
-    ["#c084fc", "Tormentor"],
-    ["#7dd3fc", "Rune"],
+    ["#ffd98a", "Your team (Radiant)"],
+    ["#e3402a", "Enemy (Dire)"],
+    ["#f58220", "Roshan"],
+    ["#fff1d6", "Ward / rune"],
+    ["#a3a5ae", "Tormentor"],
   ];
   return (
     <div className="flex flex-wrap gap-x-3 gap-y-1 border-t border-line px-3 py-2 text-[10px] text-muted">
