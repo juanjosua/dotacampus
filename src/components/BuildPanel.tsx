@@ -8,6 +8,8 @@ export type Build = {
   pos: number;
   matches: number;
   patch: string;
+  /** "pro" = OpenDota tournament games; absent = dota2protracker 7000+ MMR games */
+  source?: "pro";
   start: Thing[];
   skills: Thing[];
   core: Timed[];
@@ -58,8 +60,8 @@ export function BuildPanel({ hero, pos, t }: { hero: string; pos: number; t: UIS
   return (
     <section className="mt-16">
       <span className="eyebrow">{t.buildEyebrow}</span>
-      <h2 className="mb-2 mt-2 font-display text-3xl font-semibold">{t.buildTitle}</h2>
-      <p className="mb-6 max-w-2xl text-sm text-muted">{fill(t.buildSource, { n: b.matches.toLocaleString("en-US"), pos: b.pos, patch: b.patch })}</p>
+      <h2 className="mb-2 mt-2 font-display text-3xl font-semibold">{b.source === "pro" ? t.buildTitlePro : t.buildTitle}</h2>
+      <p className="mb-6 max-w-2xl text-sm text-muted">{fill(b.source === "pro" ? t.buildSourcePro : t.buildSource, { n: b.matches.toLocaleString("en-US"), pos: b.pos, patch: b.patch })}</p>
       <div className="grid gap-4 lg:grid-cols-2">
         <div className="card p-6">
           <h3 className="text-sm font-semibold text-gold">{t.buildStart}</h3>
