@@ -1,9 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
 import { getHero, heroInfo } from "@/lib/content";
+import { href, type Lang } from "@/i18n";
 
 /** Small hero tag; links only when we have a guide for that hero. */
-export function HeroChip({ id }: { id: string }) {
+export function HeroChip({ id, lang }: { id: string; lang: Lang }) {
   const name = heroInfo(id).name;
   const inner = (
     <>
@@ -15,7 +16,7 @@ export function HeroChip({ id }: { id: string }) {
   );
   const cls = "inline-flex items-center gap-2 rounded-full border border-line bg-white/[0.03] py-0.5 pl-0.5 pr-3 text-sm";
   return getHero(id) ? (
-    <Link href={`/heroes/${id}/`} className={`${cls} hover:border-white/20`}>
+    <Link href={href(lang, `/heroes/${id}/`)} className={`${cls} hover:border-white/20`}>
       {inner}
     </Link>
   ) : (

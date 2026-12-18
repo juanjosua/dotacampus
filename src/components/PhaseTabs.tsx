@@ -3,10 +3,12 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import type { Role } from "@/schemas/guide.schema";
+import type { UIStrings } from "@/i18n";
 
-const LABEL = { laning: ["Laning", "0–10 min"], mid: ["Early / Mid", "10–25 min"], late: ["Late & High Ground", "25+ min"] } as const;
+const WINDOW = { laning: "0–10 min", mid: "10–25 min", late: "25+ min" } as const;
 
-export function PhaseTabs({ phases }: { phases: Role["phases"] }) {
+export function PhaseTabs({ phases, t }: { phases: Role["phases"]; t: UIStrings }) {
+  const LABEL = { laning: t.phaseLaning, mid: t.phaseMid, late: t.phaseLate };
   const [active, setActive] = useState(phases[0].id);
   const phase = phases.find((p) => p.id === active)!;
   return (
@@ -24,7 +26,7 @@ export function PhaseTabs({ phases }: { phases: Role["phases"] }) {
               <motion.span layoutId="phase-pill" className="absolute inset-0 rounded-full bg-white/[0.09]" transition={{ type: "spring", stiffness: 380, damping: 32 }} />
             )}
             <span className={`relative ${p.id === active ? "text-white" : "text-muted"}`}>
-              {LABEL[p.id][0]} <span className="hidden text-xs text-muted sm:inline">· {LABEL[p.id][1]}</span>
+              {LABEL[p.id]} <span className="hidden text-xs text-muted sm:inline">· {WINDOW[p.id]}</span>
             </span>
           </button>
         ))}
@@ -38,9 +40,9 @@ export function PhaseTabs({ phases }: { phases: Role["phases"] }) {
           transition={{ duration: 0.22 }}
           className="mt-6 grid gap-4 md:grid-cols-3"
         >
-          <List title="Your goals" tone="text-sun" mark="◆" items={phase.goals} />
-          <List title="Do this" tone="text-gold" mark="✓" items={phase.doThis} />
-          <List title="Avoid" tone="text-ember" mark="✕" items={phase.avoid} />
+          <List title={t.goals} tone="text-sun" mark="◆" items={phase.goals} />
+          <List title={t.doThis} tone="text-gold" mark="✓" items={phase.doThis} />
+          <List title={t.avoid} tone="text-ember" mark="✕" items={phase.avoid} />
         </motion.div>
       </AnimatePresence>
     </div>

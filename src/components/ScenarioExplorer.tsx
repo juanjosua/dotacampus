@@ -3,9 +3,10 @@
 import { useState } from "react";
 import type { Scenario } from "@/schemas/guide.schema";
 import { TacticalBoard } from "./TacticalBoard";
+import type { UIStrings } from "@/i18n";
 
 /** Scenario list + one animated board. Badges are rendered on the server and passed in. */
-export function ScenarioExplorer({ scenarios, badges }: { scenarios: Scenario[]; badges: React.ReactNode[] }) {
+export function ScenarioExplorer({ scenarios, badges, t }: { scenarios: Scenario[]; badges: React.ReactNode[]; t: UIStrings }) {
   const [i, setI] = useState(0);
   return (
     <div className="space-y-6">
@@ -23,7 +24,7 @@ export function ScenarioExplorer({ scenarios, badges }: { scenarios: Scenario[];
         ))}
       </div>
       <div className="flex items-center gap-2">{badges[i]}</div>
-      <TacticalBoard key={scenarios[i].id} scenario={scenarios[i]} />
+      <TacticalBoard key={scenarios[i].id} scenario={scenarios[i]} t={t} />
     </div>
   );
 }

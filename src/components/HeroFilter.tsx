@@ -6,14 +6,14 @@ import { motion } from "motion/react";
 type Item = { role: string; node: React.ReactNode };
 
 /** Role filter kept in ?role= so a filtered list can be shared. */
-export function HeroFilter({ items, roles }: { items: Item[]; roles: { id: string; label: string }[] }) {
+export function HeroFilter({ items, roles, allLabel }: { items: Item[]; roles: { id: string; label: string }[]; allLabel: string }) {
   const router = useRouter();
   const active = useSearchParams().get("role") ?? "all";
   const set = (id: string) => router.replace(id === "all" ? "?" : `?role=${id}`, { scroll: false });
   return (
     <>
       <div className="flex flex-wrap gap-2">
-        {[{ id: "all", label: "All" }, ...roles].map((r) => (
+        {[{ id: "all", label: allLabel }, ...roles].map((r) => (
           <button
             key={r.id}
             onClick={() => set(r.id)}

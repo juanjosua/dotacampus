@@ -4,6 +4,8 @@ import { useEffect, useId, useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { Scenario, Token } from "@/schemas/guide.schema";
 import { POI, pt } from "@/lib/map";
+import { fill } from "@/i18n/fill";
+import type { UIStrings } from "@/i18n";
 
 const TEAM = { ally: "#ffd98a", enemy: "#e3402a", neutral: "#f58220" } as const;
 
@@ -18,7 +20,7 @@ function frames(s: Scenario): Token[][] {
   });
 }
 
-export function TacticalBoard({ scenario, compact = false, autoplay = false }: { scenario: Scenario; compact?: boolean; autoplay?: boolean }) {
+export function TacticalBoard({ scenario, t, compact = false, autoplay = false }: { scenario: Scenario; t: UIStrings; compact?: boolean; autoplay?: boolean }) {
   const all = useMemo(() => frames(scenario), [scenario]);
   const [i, setI] = useState(0);
   const [playing, setPlaying] = useState(autoplay);
@@ -46,14 +48,14 @@ export function TacticalBoard({ scenario, compact = false, autoplay = false }: {
         if (e.key === "ArrowRight") go(i + 1);
         if (e.key === "ArrowLeft") go(i - 1);
       }}
-      aria-label={`${scenario.title}. Use left and right arrow keys to step through.`}
+      aria-label={fill(t.boardAria, { title: scenario.title })}
     >
-      <Board tokens={all[i]} step={step} stepKey={i} reduce={!!reduce} />
+      <Board tokens={all[i]} step={step} stepKey={i} reduce={!!reduce} t={t} />
 
       <div className="flex flex-col gap-4">
         {!compact && (
           <div className="rounded-2xl border border-line bg-white/[0.02] p-4 text-sm text-muted">
-            <span className="mb-1 block text-[11px] font-semibold uppercase tracking-widest text-gold">Situation</span>
+            <span className="mb-1 block text-[11px] font-semibold uppercase tracking-widest text-gold">{t.situation}</span>
             {scenario.situation}
           </div>
         )}
@@ -68,7 +70,7 @@ export function TacticalBoard({ scenario, compact = false, autoplay = false }: {
               transition={{ duration: 0.25 }}
             >
               <p className="mb-1 text-xs font-medium text-muted">
-                Step {i + 1} of {last + 1}
+                {fill(t.stepOf, { i: i + 1, n: last + 1 })}
               </p>
               <h4 className="font-display text-lg font-semibold">{step.title}</h4>
               <p className="mt-1.5 leading-relaxed text-white/75">{step.text}</p>
@@ -77,7 +79,7 @@ export function TacticalBoard({ scenario, compact = false, autoplay = false }: {
         </div>
 
         <div className="flex items-center gap-3">
-          <button onClick={() => go(i - 1)} disabled={i === 0} className="btn-ghost" aria-label="Previous step">
+          <button onClick={() => go(i - 1)} disabled={i === 0} className="btn-ghost" aria-label={t.prev}>
             ←
           </button>
           <div className="flex flex-1 items-center gap-1.5">
@@ -85,15 +87,15 @@ export function TacticalBoard({ scenario, compact = false, autoplay = false }: {
               <button
                 key={n}
                 onClick={() => go(n)}
-                aria-label={`Step ${n + 1}: ${s.title}`}
+                aria-label={fill(t.stepAria, { i: n + 1, title: s.title })}
                 className={`h-1.5 flex-1 rounded-full transition-colors ${n <= i ? "bg-gradient-to-r from-gold to-ember" : "bg-white/10 hover:bg-white/20"}`}
               />
             ))}
           </div>
-          <button onClick={() => setPlaying((p) => !p)} className="btn-ghost" aria-label={playing ? "Pause" : "Play"}>
+          <button onClick={() => setPlaying((p) => !p)} className="btn-ghost" aria-label={playing ? t.pause : t.play}>
             {playing ? "❚❚" : "▶"}
           </button>
-          <button onClick={() => go(i + 1)} disabled={i === last} className="btn-ghost" aria-label="Next step">
+          <button onClick={() => go(i + 1)} disabled={i === last} className="btn-ghost" aria-label={t.next}>
             →
           </button>
         </div>
@@ -107,7 +109,7 @@ export function TacticalBoard({ scenario, compact = false, autoplay = false }: {
                 exit={{ opacity: 0 }}
                 className="rounded-2xl border border-gold/25 bg-gradient-to-br from-gold/10 to-ember/5 p-4 text-sm leading-relaxed"
               >
-                <span className="mb-1 block text-[11px] font-semibold uppercase tracking-widest text-gold">Takeaway</span>
+                <span className="mb-1 block text-[11px] font-semibold uppercase tracking-widest text-gold">{t.takeaway}</span>
                 {scenario.takeaway}
               </motion.div>
             )}
@@ -118,12 +120,12 @@ export function TacticalBoard({ scenario, compact = false, autoplay = false }: {
   );
 }
 
-function Board({ tokens, step, stepKey, reduce }: { tokens: Token[]; step: Scenario["steps"][number]; stepKey: number; reduce: boolean }) {
+function Board({ tokens, step, stepKey, reduce, t }: { tokens: Token[]; step: Scenario["steps"][number]; stepKey: number; reduce: boolean; t: UIStrings }) {
   const uid = useId().replace(/:/g, "");
   const spring = reduce ? { duration: 0 } : { type: "spring" as const, stiffness: 70, damping: 16 };
   return (
     <div className="relative overflow-hidden rounded-3xl border border-line bg-[#121114] shadow-2xl shadow-black/40">
-      <svg viewBox="0 0 100 100" className="block aspect-square w-full" role="img" aria-label="Schematic Dota 2 map">
+      <svg viewBox="0 0 100 100" className="block aspect-square w-full" role="img" aria-label={t.mapAria}>
         <defs>
           {(["ally", "enemy", "neutral"] as const).map((k) => (
             <marker key={k} id={`${uid}-head-${k}`} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
@@ -181,7 +183,7 @@ function Board({ tokens, step, stepKey, reduce }: { tokens: Token[]; step: Scena
           })}
         </AnimatePresence>
       </svg>
-      <Legend />
+      <Legend t={t} />
     </div>
   );
 }
@@ -301,13 +303,13 @@ function MapBase({ uid }: { uid: string }) {
   );
 }
 
-function Legend() {
+function Legend({ t }: { t: UIStrings }) {
   const items: [string, string][] = [
-    ["#ffd98a", "Your team (Radiant)"],
-    ["#e3402a", "Enemy (Dire)"],
-    ["#f58220", "Roshan"],
-    ["#fff1d6", "Ward / rune"],
-    ["#a3a5ae", "Tormentor"],
+    ["#ffd98a", t.legendAlly],
+    ["#e3402a", t.legendEnemy],
+    ["#f58220", t.legendRosh],
+    ["#fff1d6", t.legendWard],
+    ["#a3a5ae", t.legendTormentor],
   ];
   return (
     <div className="flex flex-wrap gap-x-3 gap-y-1 border-t border-line px-3 py-2 text-[10px] text-muted">

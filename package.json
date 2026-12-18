@@ -9,7 +9,8 @@
     "lint": "eslint",
     "sync:heroes": "tsx scripts/sync-heroes.ts",
     "check:patches": "tsx scripts/check-patches.ts",
-    "build:site": "next build && node -e \"const f=require('fs');f.rmSync('site',{recursive:true,force:true});f.cpSync('out','site',{recursive:true})\""
+    "build:site": "tsx scripts/i18n.ts && next build && node -e \"const f=require('fs');f.rmSync('site',{recursive:true,force:true});f.cpSync('out','site',{recursive:true})\"",
+    "i18n": "tsx scripts/i18n.ts"
   },
   "dependencies": {
     "motion": "^15.0.3",
