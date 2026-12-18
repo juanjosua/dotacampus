@@ -12,4 +12,6 @@ Next.js (App Router, static export) + TypeScript + Tailwind + Motion + Zod.
 
 Content lives in `src/content/roles/*.ts` and `src/content/heroes/*.ts`; it is validated with the Zod schemas in
 `src/schemas/guide.schema.ts` at build time. Board positions use named places from `src/lib/map.ts` (we are always Radiant).
+Indonesian lives under `/id`. Interface text is in `src/i18n/ui.ts`; guide text is translated in `src/i18n/id.json`, keyed by a hash of the English string
+(`npm run i18n` writes `src/i18n/en.json` with the English source and lists anything untranslated; `build:site` fails on missing text).
 A new hero needs a file in `src/content/heroes/`, an import in `src/lib/content.ts`, and `npm run sync:heroes`.
