@@ -1,30 +1,32 @@
-// Real Dota 2 layout for patch 7.42, scaled to 0..100 on both axes (y down). We are always Radiant (bottom-left).
-// Traced from Liquipedia's map overlays (buildings, runes, camps, neutral buildings), then moved by hand for every
-// terrain change in the official 7.39–7.42 notes (mid towers, Twin Gates, Tormentor, Lotus Pools, Wisdom Shrines,
-// camp demotions). Accurate to roughly one tree line, not to the unit.
+// Patch 7.42 positions in the frame of the map render in public/map/7.42.webp (2000x1891 px source):
+// x 0..100, y 0..94.55, 1 unit = 20 px. Camps sit on the render's own camp markers; Dire camps were read
+// directly, Radiant ones mirrored through the map's centre (the map is point-symmetric to within a few px).
+// Towers and other buildings come from Liquipedia's overlays, mapped onto the render by a fitted transform.
+export const MAP_W = 100;
+export const MAP_H = 94.55;
 type P = [number, number];
 
 export const POI: Record<string, P> = {
-  radFountain: [5.6, 90], radAncient: [14.7, 81.1], radBase: [18, 78],
-  radTopT1: [12.1, 40.1], radTopT2: [11.8, 55.5], radTopT3: [10.5, 69.9],
-  radMidT1: [40.7, 57.3], radMidT2: [30.1, 65.6], radMidT3: [20.4, 75.3],
-  radBotT1: [75.7, 85.6], radBotT2: [45.7, 86.2], radBotT3: [23.6, 83.9],
-  direFountain: [88.5, 14], direAncient: [79.3, 22.4], direBase: [76, 25],
-  direBotT1: [83.3, 63.4], direBotT2: [84, 48.4], direBotT3: [83.4, 32.6],
-  direMidT1: [52.4, 45.6], direMidT2: [63, 37.8], direMidT3: [72.7, 28.6],
-  direTopT1: [21.4, 17], direTopT2: [47, 17], direTopT3: [67.9, 18.4],
-  topMeet: [12, 27], midMeet: [46.5, 51.5], botMeet: [84, 74],
-  topCorner: [11.5, 17.5], botCorner: [84.5, 85.5],
-  runeTop: [38.6, 44.1], runeBot: [54.3, 57.2], river: [46.5, 51.5],
-  bountyRad: [50.7, 77], bountyDire: [42, 25.7],
-  roshTop: [31.5, 36.5], roshBot: [65.5, 65.5],
-  tormentorSE: [91.5, 82.5], tormentorNW: [8, 15],
-  twinGateBot: [68.2, 93.7], twinGateTop: [32.6, 1.8],
-  lotusTop: [5.5, 27.5], lotusBot: [92.5, 77.5],
-  shrineRad: [3, 46.5], shrineDire: [94.5, 58.5],
-  outpostRad: [24.7, 53], outpostDire: [67.1, 53],
-  radJungle: [50, 72], radPull: [74, 78], radTriangle: [24, 48], radAncients: [22, 52],
-  direJungle: [48, 27], direPull: [27, 22.5], direTriangle: [72, 52], direAncients: [71.7, 48.4],
+  radFountain: [10.3, 83.9], radAncient: [18.5, 76.1], radBase: [21.5, 73.3],
+  radTopT1: [16.2, 39.6], radTopT2: [16, 53.3], radTopT3: [14.8, 66.1],
+  radMidT1: [42, 55.2], radMidT2: [32.4, 62.5], radMidT3: [23.7, 71],
+  radBotT1: [73.4, 80.8], radBotT2: [46.4, 81], radBotT3: [26.5, 78.7],
+  direFountain: [85.1, 17.3], direAncient: [76.8, 24.6], direBase: [73.8, 26.9],
+  direBotT1: [80.3, 61.1], direBotT2: [81, 47.8], direBotT3: [80.5, 33.8],
+  direMidT1: [52.5, 44.9], direMidT2: [62.1, 38.1], direMidT3: [70.8, 30.1],
+  direTopT1: [24.7, 19.1], direTopT2: [47.7, 19.5], direTopT3: [66.5, 20.9],
+  topMeet: [16.2, 27.9], midMeet: [47.2, 50.1], botMeet: [80.9, 70.6],
+  topCorner: [15.7, 19.5], botCorner: [81.4, 80.8],
+  runeTop: [40.0, 43.1], runeBot: [54.8, 56.1], river: [47.2, 50.1],
+  bountyRad: [51.5, 73.8], bountyDire: [43.0, 27.0],
+  roshTop: [32.0, 37.0], roshBot: [64.5, 62.8],
+  tormentorSE: [88.2, 81.8], tormentorNW: [9.0, 17.0],
+  twinGateBot: [63.0, 93.0], twinGateTop: [34.5, 5.9],
+  lotusTop: [10.2, 28.2], lotusBot: [87.2, 75.0],
+  shrineRad: [7.0, 45.2], shrineDire: [90.8, 55.5],
+  outpostRad: [27.6, 51.2], outpostDire: [65.7, 51.7],
+  radJungle: [50.3, 68.4], radPull: [71.9, 74], radTriangle: [27, 46.7], radAncients: [25.1, 50.3],
+  direJungle: [48.6, 28.4], direPull: [29.7, 24.1], direTriangle: [70.2, 50.9], direAncients: [69.9, 47.7],
 };
 
 export type Side = "rad" | "dire";
@@ -35,35 +37,35 @@ export type Camp = { at: P; side: Side; tier: Tier; evolves?: Tier };
 // 14 camps a side: 2 small, 5 medium, 3 large, 1 ancient dry camps + 3 river camps.
 export const CAMPS: Camp[] = [
   // Radiant
-  { at: [73, 77.9], side: "rad", tier: "small" }, // safe lane pull
-  { at: [5, 58], side: "rad", tier: "small" }, // offlane defender's gate (7.41: was medium)
-  { at: [39.5, 73.7], side: "rad", tier: "medium" },
-  { at: [60.8, 68.7], side: "rad", tier: "medium" },
-  { at: [27.9, 41.4], side: "rad", tier: "medium" }, // triangle (7.40: was large)
-  { at: [32.9, 93.7], side: "rad", tier: "medium" }, // by bottom T3 (7.40: was large)
-  { at: [88.5, 90], side: "rad", tier: "medium" }, // old Twin Gate high ground (7.41 ancient → medium, moved in 7.42)
-  { at: [75.9, 66.4], side: "rad", tier: "large" }, // safe lane hard pull
-  { at: [43.2, 64.7], side: "rad", tier: "large" }, // by mid T1
-  { at: [3.5, 52.5], side: "rad", tier: "large" }, // by the Wisdom Shrine
-  { at: [22, 52], side: "rad", tier: "ancient" }, // triangle
-  { at: [73.5, 94.5], side: "rad", tier: "small", evolves: "large" },
-  { at: [53, 74], side: "rad", tier: "medium", evolves: "ancient" }, // by the bounty rune
-  { at: [50, 90], side: "rad", tier: "medium", evolves: "large" }, // by safe lane T2
+  { at: [68.8, 75.8], side: "rad", tier: "small" }, // safe lane pull
+  { at: [4.0, 57.5], side: "rad", tier: "small" }, // offlane defender's gate (7.41: was medium)
+  { at: [40.5, 72.5], side: "rad", tier: "medium" },
+  { at: [59.8, 70.5], side: "rad", tier: "medium" },
+  { at: [30.8, 44.0], side: "rad", tier: "medium" }, // triangle (7.40: was large)
+  { at: [37.3, 91.3], side: "rad", tier: "medium" }, // by bottom T3 (7.40: was large)
+  { at: [80.8, 90.8], side: "rad", tier: "medium" }, // old Twin Gate high ground (7.41 ancient → medium, moved in 7.42)
+  { at: [72.8, 71.1], side: "rad", tier: "large" }, // safe lane hard pull
+  { at: [43.8, 64.5], side: "rad", tier: "large" }, // by mid T1
+  { at: [7.0, 51.2], side: "rad", tier: "large" }, // by the Wisdom Shrine
+  { at: [26.4, 50.2], side: "rad", tier: "ancient" }, // triangle
+  { at: [71.4, 88.7], side: "rad", tier: "small", evolves: "large" },
+  { at: [53, 70.2], side: "rad", tier: "medium", evolves: "ancient" }, // by the bounty rune
+  { at: [50.3, 84.4], side: "rad", tier: "medium", evolves: "large" }, // by safe lane T2
   // Dire
-  { at: [27.9, 22.1], side: "dire", tier: "small" },
-  { at: [96, 44.5], side: "dire", tier: "small" },
-  { at: [37.1, 28], side: "dire", tier: "medium" },
-  { at: [55.9, 24.3], side: "dire", tier: "medium" },
-  { at: [67.4, 55.3], side: "dire", tier: "medium" },
-  { at: [61.8, 3.3], side: "dire", tier: "medium" },
-  { at: [7, 9.5], side: "dire", tier: "medium" },
-  { at: [23.7, 27.2], side: "dire", tier: "large" },
-  { at: [55.3, 33.9], side: "dire", tier: "large" },
-  { at: [93, 50.5], side: "dire", tier: "large" },
-  { at: [71.7, 48.4], side: "dire", tier: "ancient" },
-  { at: [28, 4.5], side: "dire", tier: "small", evolves: "large" },
-  { at: [45.4, 21], side: "dire", tier: "medium", evolves: "ancient" },
-  { at: [46, 4], side: "dire", tier: "medium", evolves: "large" },
+  { at: [27.5, 24.5], side: "dire", tier: "small" },
+  { at: [92.3, 42.8], side: "dire", tier: "small" },
+  { at: [36.5, 29.9], side: "dire", tier: "medium" },
+  { at: [55.8, 27.8], side: "dire", tier: "medium" },
+  { at: [65.5, 56.2], side: "dire", tier: "medium" },
+  { at: [59.0, 9.0], side: "dire", tier: "medium" },
+  { at: [15.4, 9.6], side: "dire", tier: "medium" },
+  { at: [23.4, 29.2], side: "dire", tier: "large" },
+  { at: [52.5, 35.8], side: "dire", tier: "large" },
+  { at: [89.3, 49.0], side: "dire", tier: "large" },
+  { at: [69.9, 50.1], side: "dire", tier: "ancient" },
+  { at: [30.6, 8.1], side: "dire", tier: "small", evolves: "large" },
+  { at: [46.3, 23], side: "dire", tier: "medium", evolves: "ancient" },
+  { at: [46.8, 7.9], side: "dire", tier: "medium", evolves: "large" },
 ];
 
 export const TOWERS = Object.keys(POI).filter((k) => /T\d$/.test(k));
@@ -87,20 +89,6 @@ export const SPOTS: { kind: SpotKind; at: string; side?: Side; when?: "day" | "n
   { kind: "gate", at: "twinGateBot" },
   { kind: "outpost", at: "outpostRad", side: "rad" },
   { kind: "outpost", at: "outpostDire", side: "dire" },
-];
-
-// Lanes and water drawn on every board.
-export const LANES = [
-  "M13 76 L10.5 69.9 L11.8 55.5 L12.1 40.1 L11.5 21 Q11.5 17 15.5 17 L47 17 L67.9 18.4 L74 21",
-  "M20 81 L23.6 83.9 L45.7 86.2 L75.7 85.6 L81 85.6 Q84.5 85.6 84.3 82 L83.3 63.4 L84 48.4 L83.4 32.6 L80 26",
-  "M20.4 75.3 L30.1 65.6 L40.7 57.3 L46.5 51.5 L52.4 45.6 L63 37.8 L72.7 28.6",
-];
-export const RIVER = "M9 28 C22 31 30 37 38 44 S50 55 57 59 S72 70 86 76";
-export const STREAMS = [
-  "M64 4 C52 2 40 6 28 4 S14 6 8 11", // Dire outer stream, from top T3 to the north-west corner
-  "M30 94 C42 92 56 95 70 94 S84 92 90 88", // Radiant outer stream, from bottom T3 to the south-east corner
-  "M44 20 C45 14 46 9 46 4", // Dire jungle stream joins the outer one
-  "M51 74 C51 80 50 86 50 92", // Radiant jungle stream
 ];
 
 export function pt(p: string | P): P {

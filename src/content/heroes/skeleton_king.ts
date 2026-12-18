@@ -29,8 +29,8 @@ const hero: HeroInput = {
       takeaway: "Reincarnation needs mana. Look at your mana bar before diving: no mana means no second life.",
       meta: { patch: "7.42", evergreen: true, lastUpdated: "2026-12-18" },
       steps: [
-        { title: "Low mana before the fight", text: "You want to dive, but your mana is below the Reincarnation cost.", tokens: [{ id: "wk", kind: "ally", hero: "skeleton_king", at: [45, 56.8] }, { id: "e2", kind: "enemy", label: "2", at: [50.4, 49.6] }, { id: "e4", kind: "enemy", label: "4", at: [52.5, 53] }] },
-        { title: "Wait for your team", text: "Let your initiator start. You follow up once enemies have used their disables.", tokens: [{ id: "a3", kind: "ally", label: "3", at: [48.7, 55.1] }, { id: "wk", kind: "ally", hero: "skeleton_king", at: [45.6, 56.1] }], arrows: [{ from: [45, 56.8], to: [45.6, 56.1] }] },
+        { title: "Low mana before the fight", text: "You want to dive, but your mana is below the Reincarnation cost.", tokens: [{ id: "wk", kind: "ally", hero: "skeleton_king", at: [45.8, 54.8] }, { id: "e2", kind: "enemy", label: "2", at: [50.7, 48.5] }, { id: "e4", kind: "enemy", label: "4", at: [52.6, 51.5] }] },
+        { title: "Wait for your team", text: "Let your initiator start. You follow up once enemies have used their disables.", tokens: [{ id: "a3", kind: "ally", label: "3", at: [49.2, 53.3] }, { id: "wk", kind: "ally", hero: "skeleton_king", at: [46.4, 54.2] }], arrows: [{ from: [45.8, 54.8], to: [46.4, 54.2] }] },
       ],
     },
     {
@@ -40,8 +40,8 @@ const hero: HeroInput = {
       takeaway: "Your stun plus your support's spells is a kill at level 2–3. Throw it when your support is already in range.",
       meta: { patch: "7.42", evergreen: true, lastUpdated: "2026-12-18" },
       steps: [
-        { title: "Enemy is in range", text: "Enemy offlaner is low and close to your support.", tokens: [{ id: "wk", kind: "ally", hero: "skeleton_king", at: [79.1, 85] }, { id: "s5", kind: "ally", label: "5", at: [77.3, 78.6] }, { id: "e3", kind: "enemy", label: "3", at: [80, 74.2] }] },
-        { title: "Stun and hit", text: "Stun, walk up, hit. Your support follows with their disable.", tokens: [{ id: "wk", kind: "ally", hero: "skeleton_king", at: [78.5, 77.1] }], focus: [80, 74.2] },
+        { title: "Enemy is in range", text: "Enemy offlaner is low and close to your support.", tokens: [{ id: "wk", kind: "ally", hero: "skeleton_king", at: [76.5, 80.3] }, { id: "s5", kind: "ally", label: "5", at: [74.9, 74.6] }, { id: "e3", kind: "enemy", label: "3", at: [77.3, 70.7] }] },
+        { title: "Stun and hit", text: "Stun, walk up, hit. Your support follows with their disable.", tokens: [{ id: "wk", kind: "ally", hero: "skeleton_king", at: [76, 73.3] }], focus: [77.3, 70.7] },
       ],
     },
   ],

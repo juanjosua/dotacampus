@@ -4,7 +4,7 @@ import { useEffect, useId, useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { Scenario, Token } from "@/schemas/guide.schema";
 import { pt } from "@/lib/map";
-import { MapBase } from "./MapBase";
+import { MapBase, VIEWBOX } from "./MapBase";
 import { fill } from "@/i18n/fill";
 import type { UIStrings } from "@/i18n";
 
@@ -126,7 +126,7 @@ function Board({ tokens, step, stepKey, reduce, t }: { tokens: Token[]; step: Sc
   const spring = reduce ? { duration: 0 } : { type: "spring" as const, stiffness: 70, damping: 16 };
   return (
     <div className="relative overflow-hidden rounded-3xl border border-line bg-[#121114] shadow-2xl shadow-black/40">
-      <svg viewBox="0 0 100 100" className="block aspect-square w-full" role="img" aria-label={t.mapAria}>
+      <svg viewBox={VIEWBOX} className="block aspect-[2000/1891] w-full" role="img" aria-label={t.mapAria}>
         <defs>
           {(["ally", "enemy", "neutral"] as const).map((k) => (
             <marker key={k} id={`${uid}-head-${k}`} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
@@ -134,7 +134,7 @@ function Board({ tokens, step, stepKey, reduce, t }: { tokens: Token[]; step: Sc
             </marker>
           ))}
         </defs>
-        <MapBase uid={uid} />
+        <MapBase />
 
         {step.focus && (
           <g transform={`translate(${pt(step.focus).join(" ")})`}>

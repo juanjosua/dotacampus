@@ -1,4 +1,4 @@
-import { CAMPS, LANES, POI, RIVER, SPOTS, STREAMS, TOWERS, type Camp, type SpotKind } from "@/lib/map";
+import { CAMPS, MAP_H, MAP_W, POI, SPOTS, TOWERS, type Camp, type SpotKind } from "@/lib/map";
 
 export const SIDE = { rad: "#f2b33d", dire: "#e3402a" } as const;
 export const WATER = "#6fa8dc";
@@ -58,7 +58,7 @@ export function SpotIcon({ kind, s = 1 }: { kind: SpotKind; s?: number }) {
 }
 
 /**
- * The 7.42 map. `full` draws everything at readable size (map page); the scenario boards draw
+ * The 7.42 map render with our icons on top. `full` draws everything at readable size (map page); the scenario boards draw
  * camps and small landmarks faint so the play stays in front. `when` dims the Roshan pit and
  * Tormentor spot that are not active at that time of day.
  */
@@ -68,41 +68,17 @@ export const GROUP: Record<SpotKind, Layer> = {
 };
 export type Layer = "camps" | "objectives" | "runes";
 
-export function MapBase({ uid, full = false, when, hide = [] }: { uid: string; full?: boolean; when?: "day" | "night"; hide?: Layer[] }) {
-  const faint = full ? 1 : 0.55;
+export const VIEWBOX = `0 0 ${MAP_W} ${MAP_H}`;
+
+export function MapBase({ full = false, when, hide = [] }: { full?: boolean; when?: "day" | "night"; hide?: Layer[] }) {
+  const faint = full ? 1 : 0.6;
   return (
     <g>
-      <defs>
-        <linearGradient id={`${uid}-sides`} x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0" stopColor="#f2b33d" stopOpacity=".10" />
-          <stop offset=".48" stopColor="#f2b33d" stopOpacity="0" />
-          <stop offset=".52" stopColor="#9e1f1f" stopOpacity="0" />
-          <stop offset="1" stopColor="#9e1f1f" stopOpacity=".22" />
-        </linearGradient>
-        <pattern id={`${uid}-grid`} width="5" height="5" patternUnits="userSpaceOnUse">
-          <path d="M5 0H0V5" fill="none" stroke="#fff" strokeOpacity=".035" strokeWidth=".15" />
-        </pattern>
-      </defs>
-      <rect width="100" height="100" fill={`url(#${uid}-sides)`} />
-      <rect width="100" height="100" fill={`url(#${uid}-grid)`} />
-      {/* water */}
-      <path d={RIVER} fill="none" stroke="#25343c" strokeWidth="6" strokeLinecap="round" />
-      {STREAMS.map((d) => (
-        <path key={d} d={d} fill="none" stroke="#25343c" strokeWidth="2.6" strokeLinecap="round" />
-      ))}
-      <path d={RIVER} fill="none" stroke={WATER} strokeOpacity=".25" strokeWidth=".35" strokeDasharray="2 2" />
-      {/* bases */}
-      <path d="M3 66 H17 L29 78 V95 H3z" fill="#f2b33d" opacity=".07" />
-      <path d="M62 5 H95 V34 H86 L72 22 H62z" fill="#9e1f1f" opacity=".16" />
-      {/* lanes */}
-      <g fill="none" stroke="#fff" strokeOpacity=".09" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-        {LANES.map((d) => (
-          <path key={d} d={d} />
-        ))}
-      </g>
+      {/* the real 7.42 map, darkened so tokens and icons stay readable */}
+      <image href="/map/7.42.webp" width={MAP_W} height={MAP_H} preserveAspectRatio="none" style={{ filter: "saturate(.85) brightness(.66)" }} />
       {/* ancients */}
-      <path d={`M${POI.radAncient[0]} ${POI.radAncient[1] - 3} l3 3 l-3 3 l-3 -3z`} fill="#f2b33d" opacity=".9" />
-      <path d={`M${POI.direAncient[0]} ${POI.direAncient[1] - 3} l3 3 l-3 3 l-3 -3z`} fill="#e3402a" opacity=".9" />
+      <path d={`M${POI.radAncient[0]} ${POI.radAncient[1] - 2.2} l2.2 2.2 l-2.2 2.2 l-2.2 -2.2z`} fill="#f2b33d" opacity=".85" />
+      <path d={`M${POI.direAncient[0]} ${POI.direAncient[1] - 2.2} l2.2 2.2 l-2.2 2.2 l-2.2 -2.2z`} fill="#e3402a" opacity=".85" />
       {TOWERS.map((k) => {
         const [x, y] = POI[k];
         return <rect key={k} x={x - 0.9} y={y - 0.9} width="1.8" height="1.8" rx=".4" transform={`rotate(45 ${x} ${y})`} fill={k.startsWith("rad") ? "#c9952f" : "#a3271f"} />;

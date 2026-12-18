@@ -28,8 +28,8 @@ const hero: HeroInput = {
       takeaway: "Look for walls and trees behind your target before throwing Spear. Pinning stuns them; missing only pushes them.",
       meta: { patch: "7.42", evergreen: true, lastUpdated: "2026-12-18" },
       steps: [
-        { title: "Line up the throw", text: "Stand so the target is between you and the trees.", tokens: [{ id: "ma", kind: "ally", hero: "mars", at: [9.6, 24.7] }, { id: "e1", kind: "enemy", label: "1", at: [8.8, 17.7] }] },
-        { title: "Pin them", text: "Throw. They are stuck; your support follows.", tokens: [{ id: "ma", kind: "ally", hero: "mars", at: [9.8, 21.1] }], arrows: [{ from: [9.6, 24.7], to: [9.9, 17.4] }], focus: [9.1, 17.4] },
+        { title: "Line up the throw", text: "Stand so the target is between you and the trees.", tokens: [{ id: "ma", kind: "ally", hero: "mars", at: [14, 25.8] }, { id: "e1", kind: "enemy", label: "1", at: [13.3, 19.6] }] },
+        { title: "Pin them", text: "Throw. They are stuck; your support follows.", tokens: [{ id: "ma", kind: "ally", hero: "mars", at: [14.2, 22.6] }], arrows: [{ from: [14, 25.8], to: [14.3, 19.4] }], focus: [13.6, 19.4] },
       ],
     },
     {
@@ -39,8 +39,8 @@ const hero: HeroInput = {
       takeaway: "Arena works best on several enemies in a tight space. Cast it to trap them, not to save yourself.",
       meta: { patch: "7.42", evergreen: true, lastUpdated: "2026-12-18" },
       steps: [
-        { title: "Enemies chase", text: "Three enemies follow your support into the jungle.", tokens: [{ id: "ma", kind: "ally", hero: "mars", at: [40.7, 66.1] }, { id: "s5", kind: "ally", label: "5", at: [46.3, 67.8] }, { id: "e1", kind: "enemy", label: "1", at: [49.9, 62.6] }, { id: "e2", kind: "enemy", label: "2", at: [52, 63.8] }] },
-        { title: "Lock them in", text: "Arena traps them; your team turns and fights.", tokens: [{ id: "ma", kind: "ally", hero: "mars", at: [49.4, 64.6] }], focus: [50.4, 63.4] },
+        { title: "Enemies chase", text: "Three enemies follow your support into the jungle.", tokens: [{ id: "ma", kind: "ally", hero: "mars", at: [42, 63] }, { id: "s5", kind: "ally", label: "5", at: [47, 64.6] }, { id: "e1", kind: "enemy", label: "1", at: [50.2, 60] }, { id: "e2", kind: "enemy", label: "2", at: [52.1, 61.1] }] },
+        { title: "Lock them in", text: "Arena traps them; your team turns and fights.", tokens: [{ id: "ma", kind: "ally", hero: "mars", at: [49.8, 61.8] }], focus: [50.7, 60.8] },
       ],
     },
   ],

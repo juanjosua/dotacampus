@@ -1,10 +1,10 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useState } from "react";
 import { CAMPS, POI, SPOTS, type Camp, type Tier } from "@/lib/map";
 import { fill } from "@/i18n/fill";
 import type { UIStrings } from "@/i18n";
-import { CampIcon, GROUP, MapBase, SIDE, SpotIcon, WATER, type Layer } from "./MapBase";
+import { CampIcon, GROUP, MapBase, VIEWBOX, SIDE, SpotIcon, WATER, type Layer } from "./MapBase";
 
 type Pick = { camp: Camp } | { spot: (typeof SPOTS)[number] };
 
@@ -26,7 +26,6 @@ function describe(t: UIStrings, p: Pick) {
 }
 
 export function MapExplorer({ t }: { t: UIStrings }) {
-  const uid = useId().replace(/:/g, "");
   const [when, setWhen] = useState<"day" | "night">("day");
   const [hide, setHide] = useState<Layer[]>([]);
   const [pick, setPick] = useState<Pick | null>(null);
@@ -68,8 +67,8 @@ export function MapExplorer({ t }: { t: UIStrings }) {
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-start">
       <div className="overflow-hidden rounded-3xl border border-line bg-[#121114] shadow-2xl shadow-black/40">
-        <svg viewBox="0 0 100 100" className="block aspect-square w-full" role="img" aria-label={t.mapAria}>
-          <MapBase uid={uid} full when={when} hide={hide} />
+        <svg viewBox={VIEWBOX} className="block aspect-[2000/1891] w-full" role="img" aria-label={t.mapAria}>
+          <MapBase full when={when} hide={hide} />
           {sel && <circle cx={sel[0]} cy={sel[1]} r="3.4" fill="none" stroke="#ffd98a" strokeWidth=".4" className="pulse-ring" />}
           {!hide.includes("camps") &&
             CAMPS.map((c, n) => hit(`c${n}`, c.at, { camp: c }, describe(t, { camp: c }).title))}

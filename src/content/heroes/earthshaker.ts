@@ -28,8 +28,8 @@ const hero: HeroInput = {
       takeaway: "Cast Fissure ahead of the enemy so they are blocked, not just stunned.",
       meta: { patch: "7.42", evergreen: true, lastUpdated: "2026-12-18" },
       steps: [
-        { title: "Predict the escape", text: "The enemy runs toward their tower.", tokens: [{ id: "es", kind: "ally", hero: "earthshaker", at: [42.5, 53.6] }, { id: "em", kind: "enemy", label: "2", at: [48.5, 49.5] }], arrows: [{ from: [48.5, 49.5], to: [50, 48], tone: "enemy" }] },
-        { title: "Block", text: "Fissure in front of them. Your mid follows for the kill.", tokens: [{ id: "es", kind: "ally", hero: "earthshaker", at: [44.6, 53.4] }], focus: [50, 48.1] },
+        { title: "Predict the escape", text: "The enemy runs toward their tower.", tokens: [{ id: "es", kind: "ally", hero: "earthshaker", at: [43.6, 51.9] }, { id: "em", kind: "enemy", label: "2", at: [49, 48.4] }], arrows: [{ from: [49, 48.4], to: [50.4, 47.1], tone: "enemy" }] },
+        { title: "Block", text: "Fissure in front of them. Your mid follows for the kill.", tokens: [{ id: "es", kind: "ally", hero: "earthshaker", at: [45.5, 51.8] }], focus: [50.4, 47.1] },
       ],
     },
     {
@@ -39,8 +39,8 @@ const hero: HeroInput = {
       takeaway: "Echo Slam needs grouped enemies. Wait for them to bunch up, then blink in.",
       meta: { patch: "7.42", evergreen: true, lastUpdated: "2026-12-18" },
       steps: [
-        { title: "Watch from the fog", text: "Enemies stand close together at the Tormentor.", tokens: [{ id: "es", kind: "ally", hero: "earthshaker", at: [20.2, 25.3] }, { id: "e1", kind: "enemy", label: "1", at: [8, 15] }, { id: "e3", kind: "enemy", label: "3", at: [10.3, 13.3] }, { id: "e4", kind: "enemy", label: "4", at: [6.7, 17.5] }] },
-        { title: "Blink and Echo", text: "Blink into the middle and Echo Slam.", tokens: [{ id: "es", kind: "ally", hero: "earthshaker", at: [8, 15] }], arrows: [{ from: [20.2, 25.3], to: [8, 15] }], focus: [8, 15] },
+        { title: "Watch from the fog", text: "Enemies stand close together at the Tormentor.", tokens: [{ id: "es", kind: "ally", hero: "earthshaker", at: [23.6, 26.5] }, { id: "e1", kind: "enemy", label: "1", at: [12.6, 17.2] }, { id: "e3", kind: "enemy", label: "3", at: [14.7, 15.7] }, { id: "e4", kind: "enemy", label: "4", at: [11.4, 19.4] }] },
+        { title: "Blink and Echo", text: "Blink into the middle and Echo Slam.", tokens: [{ id: "es", kind: "ally", hero: "earthshaker", at: [12.6, 17.2] }], arrows: [{ from: [23.6, 26.5], to: [12.6, 17.2] }], focus: [12.6, 17.2] },
       ],
     },
   ],

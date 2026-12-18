@@ -28,8 +28,8 @@ const hero: HeroInput = {
       takeaway: "Aim Light Strike Array where the enemy will be, not where they are, or combine it with a teammate's stun.",
       meta: { patch: "7.42", evergreen: true, lastUpdated: "2026-12-18" },
       steps: [
-        { title: "Predict the movement", text: "The enemy walks towards the low creep.", tokens: [{ id: "l", kind: "ally", hero: "lina", at: [43.5, 54.5] }, { id: "em", kind: "enemy", label: "2", at: [50, 48.1] }, { id: "ew", kind: "enemyCreeps", at: [46.5, 51.5] }], arrows: [{ from: [50, 48.1], to: [47.5, 50.5], tone: "enemy" }] },
-        { title: "Cast ahead", text: "Cast on the spot near the creep, then Dragon Slave while they are stunned.", tokens: [{ id: "l", kind: "ally", hero: "lina", at: [43.9, 54.1] }], focus: [47.5, 50.5] },
+        { title: "Predict the movement", text: "The enemy walks towards the low creep.", tokens: [{ id: "l", kind: "ally", hero: "lina", at: [44.5, 52.8] }, { id: "em", kind: "enemy", label: "2", at: [50.4, 47.1] }, { id: "ew", kind: "enemyCreeps", at: [47.2, 50.1] }], arrows: [{ from: [50.4, 47.1], to: [48.1, 49.2], tone: "enemy" }] },
+        { title: "Cast ahead", text: "Cast on the spot near the creep, then Dragon Slave while they are stunned.", tokens: [{ id: "l", kind: "ally", hero: "lina", at: [44.9, 52.4] }], focus: [48.1, 49.2] },
       ],
     },
     {
@@ -39,8 +39,8 @@ const hero: HeroInput = {
       takeaway: "Lina's burst plus a rune makes a fast rotation. Push your wave first, then go.",
       meta: { patch: "7.42", evergreen: true, lastUpdated: "2026-12-18" },
       steps: [
-        { title: "Take rune, push wave", text: "Clear your wave, then move.", tokens: [{ id: "l", kind: "ally", hero: "lina", at: "runeTop" }, { id: "e1", kind: "enemy", label: "1", at: [13.2, 28.6] }, { id: "o", kind: "ally", label: "3", at: [5.9, 31.9] }] },
-        { title: "Burst together", text: "Stun with your offlaner and burst the target.", tokens: [{ id: "l", kind: "ally", hero: "lina", at: [6.9, 25.4] }], arrows: [{ from: "runeTop", to: [6.9, 25.4] }], focus: [13.2, 28.6] },
+        { title: "Take rune, push wave", text: "Clear your wave, then move.", tokens: [{ id: "l", kind: "ally", hero: "lina", at: "runeTop" }, { id: "e1", kind: "enemy", label: "1", at: [17.3, 29.4] }, { id: "o", kind: "ally", label: "3", at: [10.7, 32.2] }] },
+        { title: "Burst together", text: "Stun with your offlaner and burst the target.", tokens: [{ id: "l", kind: "ally", hero: "lina", at: [11.6, 26.4] }], arrows: [{ from: "runeTop", to: [11.6, 26.4] }], focus: [17.3, 29.4] },
       ],
     },
   ],

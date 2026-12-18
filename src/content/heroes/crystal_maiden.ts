@@ -28,8 +28,8 @@ const hero: HeroInput = {
       takeaway: "Frostbite roots them in place; your carry can hit freely. Use it when the enemy commits, not before.",
       meta: { patch: "7.42", evergreen: true, lastUpdated: "2026-12-18" },
       steps: [
-        { title: "They step up", text: "Enemy offlaner attacks your carry.", tokens: [{ id: "cm", kind: "ally", hero: "crystal_maiden", at: [76.5, 79.6] }, { id: "c", kind: "ally", label: "1", at: [79.1, 85] }, { id: "e3", kind: "enemy", label: "3", at: [77.8, 79.5] }] },
-        { title: "Root them", text: "Frostbite; your carry hits them.", tokens: [{ id: "cm", kind: "ally", hero: "crystal_maiden", at: [77.7, 81.1] }], focus: [77.8, 79.5] },
+        { title: "They step up", text: "Enemy offlaner attacks your carry.", tokens: [{ id: "cm", kind: "ally", hero: "crystal_maiden", at: [74.2, 75.5] }, { id: "c", kind: "ally", label: "1", at: [76.5, 80.3] }, { id: "e3", kind: "enemy", label: "3", at: [75.3, 75.4] }] },
+        { title: "Root them", text: "Frostbite; your carry hits them.", tokens: [{ id: "cm", kind: "ally", hero: "crystal_maiden", at: [75.2, 76.8] }], focus: [75.3, 75.4] },
       ],
     },
     {
@@ -39,8 +39,8 @@ const hero: HeroInput = {
       takeaway: "Wait for the enemy's stuns to be used, then channel Freezing Field from a safe spot. Glimmer or BKB first if you can.",
       meta: { patch: "7.42", evergreen: true, lastUpdated: "2026-12-18" },
       steps: [
-        { title: "Wait at the edge", text: "Initiator jumps on your team. You hold back.", tokens: [{ id: "cm", kind: "ally", hero: "crystal_maiden", at: [41.7, 58.3] }, { id: "e3", kind: "enemy", label: "3", at: [44.9, 55] }, { id: "e1", kind: "enemy", label: "1", at: [46.5, 53.5] }] },
-        { title: "Channel", text: "Use Glimmer, then channel. Your team keeps enemies in the field.", tokens: [{ id: "cm", kind: "ally", hero: "crystal_maiden", at: [44.5, 55.3] }], focus: [44.5, 55.3] },
+        { title: "Wait at the edge", text: "Initiator jumps on your team. You hold back.", tokens: [{ id: "cm", kind: "ally", hero: "crystal_maiden", at: [42.9, 56.1] }, { id: "e3", kind: "enemy", label: "3", at: [45.8, 53.2] }, { id: "e1", kind: "enemy", label: "1", at: [47.2, 51.9] }] },
+        { title: "Channel", text: "Use Glimmer, then channel. Your team keeps enemies in the field.", tokens: [{ id: "cm", kind: "ally", hero: "crystal_maiden", at: [45.4, 53.5] }], focus: [45.4, 53.5] },
       ],
     },
   ],
