@@ -74,6 +74,7 @@ const en = {
   heroesIntro:
     "Each hero guide builds on its role playbook and only adds what is unique: power spikes, teamfight job, matchups and hero-specific scenarios.",
   all: "All",
+  heroSearch: "Find a hero",
 
   heroMetaTitle: "{name} guide",
   backToRole: "← Pos {pos} · {role} playbook",
@@ -274,6 +275,7 @@ const id: typeof en = {
   heroesIntro:
     "Setiap panduan hero dibangun di atas playbook role-nya dan hanya menambahkan yang unik: power spike, tugas saat teamfight, matchup, dan skenario khusus hero.",
   all: "Semua",
+  heroSearch: "Cari hero",
 
   heroMetaTitle: "Panduan {name}",
   backToRole: "← Playbook Pos {pos} · {role}",

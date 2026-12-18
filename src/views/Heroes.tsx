@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { heroes, roles } from "@/lib/content";
+import { heroes, heroInfo, roles } from "@/lib/content";
 import { HeroCard } from "@/components/HeroCard";
 import { HeroFilter } from "@/components/HeroFilter";
 import { loc, ui, type Lang } from "@/i18n";
@@ -9,7 +9,7 @@ export const heroesMetadata = (lang: Lang): Metadata => ({ title: ui(lang).heroe
 
 export function HeroesView({ lang }: { lang: Lang }) {
   const t = ui(lang);
-  const items = heroes.map((h) => ({ role: h.role, node: <HeroCard hero={loc(lang, h)} lang={lang} /> }));
+  const items = heroes.map((h) => ({ role: h.role, name: heroInfo(h.id).name, node: <HeroCard hero={loc(lang, h)} lang={lang} /> }));
   const filters = loc(lang, roles).map((r) => ({ id: r.id, label: `${r.pos} · ${r.name}` }));
   return (
     <div className="mx-auto max-w-6xl px-5 pt-14">
@@ -20,7 +20,7 @@ export function HeroesView({ lang }: { lang: Lang }) {
       </p>
       <div className="mt-8">
         <Suspense>
-          <HeroFilter items={items} roles={filters} allLabel={t.all} />
+          <HeroFilter items={items} roles={filters} allLabel={t.all} searchLabel={t.heroSearch} />
         </Suspense>
       </div>
     </div>

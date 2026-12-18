@@ -10995,5 +10995,8001 @@
 "best": [],
 "worst": []
 }
+},
+"bristleback": {
+"1": {
+"pos": 1,
+"matches": 9,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "gauntlets",
+"name": "Gauntlets of Strength"
+},
+{
+"key": "tango",
+"name": "Tango"
+},
+{
+"key": "magic_stick",
+"name": "Magic Stick"
+}
+],
+"skills": [
+{
+"key": "bristleback_quill_spray",
+"name": "Quill Spray"
+},
+{
+"key": "bristleback_bristleback",
+"name": "Bristleback"
+},
+{
+"key": "bristleback_quill_spray",
+"name": "Quill Spray"
+},
+{
+"key": "bristleback_bristleback",
+"name": "Bristleback"
+},
+{
+"key": "bristleback_quill_spray",
+"name": "Quill Spray"
+},
+{
+"key": "bristleback_warpath",
+"name": "Warpath"
+},
+{
+"key": "bristleback_quill_spray",
+"name": "Quill Spray"
+},
+{
+"key": "bristleback_bristleback",
+"name": "Bristleback"
+},
+{
+"key": "bristleback_viscous_nasal_goo",
+"name": "Viscous Nasal Goo"
+},
+{
+"key": "bristleback_bristleback",
+"name": "Bristleback"
+}
+],
+"core": [
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 3
+},
+{
+"key": "sange_and_yasha",
+"name": "Sange and Yasha",
+"min": 22
+},
+{
+"key": "heart",
+"name": "Heart of Tarrasque",
+"min": 26
+},
+{
+"key": "berserkers_sabatons",
+"name": "Sabatons of Mordiggian",
+"min": 32
+},
+{
+"key": "black_king_bar",
+"name": "Black King Bar",
+"min": 34
+}
+],
+"later": [
+{
+"key": "power_treads",
+"name": "Power Treads",
+"min": 6
+},
+{
+"key": "phase_boots",
+"name": "Phase Boots",
+"min": 7
+},
+{
+"key": "sphere",
+"name": "Linken's Sphere",
+"min": 14
+},
+{
+"key": "lotus_orb",
+"name": "Lotus Orb",
+"min": 19
+},
+{
+"key": "skypiercer",
+"name": "Skypiercer",
+"min": 34
+},
+{
+"key": "abyssal_blade",
+"name": "Abyssal Blade",
+"min": 46
+}
+],
+"talents": [
+[
+25,
+"+18 Warpath Damage Per Stack"
+],
+[
+20,
+"+25 Health Regen"
+],
+[
+15,
+"+250 Goo Cast Range"
+],
+[
+10,
+"+25 Attack Speed"
+]
+],
+"best": [],
+"worst": []
+},
+"3": {
+"pos": 3,
+"matches": 14,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "gauntlets",
+"name": "Gauntlets of Strength"
+},
+{
+"key": "gauntlets",
+"name": "Gauntlets of Strength"
+},
+{
+"key": "tango",
+"name": "Tango"
+},
+{
+"key": "circlet",
+"name": "Circlet"
+}
+],
+"skills": [
+{
+"key": "bristleback_quill_spray",
+"name": "Quill Spray"
+},
+{
+"key": "bristleback_bristleback",
+"name": "Bristleback"
+},
+{
+"key": "bristleback_quill_spray",
+"name": "Quill Spray"
+},
+{
+"key": "bristleback_bristleback",
+"name": "Bristleback"
+},
+{
+"key": "bristleback_quill_spray",
+"name": "Quill Spray"
+},
+{
+"key": "bristleback_warpath",
+"name": "Warpath"
+},
+{
+"key": "bristleback_quill_spray",
+"name": "Quill Spray"
+},
+{
+"key": "bristleback_viscous_nasal_goo",
+"name": "Viscous Nasal Goo"
+},
+{
+"key": "bristleback_viscous_nasal_goo",
+"name": "Viscous Nasal Goo"
+},
+{
+"key": "bristleback_viscous_nasal_goo",
+"name": "Viscous Nasal Goo"
+}
+],
+"core": [
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 7
+},
+{
+"key": "phase_boots",
+"name": "Phase Boots",
+"min": 8
+},
+{
+"key": "power_treads",
+"name": "Power Treads",
+"min": 8
+},
+{
+"key": "consecrated_wraps",
+"name": "Consecrated Wraps",
+"min": 14
+},
+{
+"key": "black_king_bar",
+"name": "Black King Bar",
+"min": 28
+},
+{
+"key": "heart",
+"name": "Heart of Tarrasque",
+"min": 29
+}
+],
+"later": [
+{
+"key": "vanguard",
+"name": "Vanguard",
+"min": 9
+},
+{
+"key": "blade_mail",
+"name": "Blade Mail",
+"min": 14
+},
+{
+"key": "ultimate_scepter",
+"name": "Aghanim's Scepter",
+"min": 21
+},
+{
+"key": "lotus_orb",
+"name": "Lotus Orb",
+"min": 26
+},
+{
+"key": "sange_and_yasha",
+"name": "Sange and Yasha",
+"min": 28
+},
+{
+"key": "orchid",
+"name": "Orchid Malevolence",
+"min": 33
+},
+{
+"key": "skypiercer",
+"name": "Skypiercer",
+"min": 39
+},
+{
+"key": "berserkers_sabatons",
+"name": "Sabatons of Mordiggian",
+"min": 43
+}
+],
+"talents": [
+[
+25,
+"+18 Warpath Damage Per Stack"
+],
+[
+20,
+"+25 Health Regen"
+],
+[
+15,
+"+250 Goo Cast Range"
+],
+[
+10,
+"+25 Attack Speed"
+]
+],
+"best": [],
+"worst": []
+}
+},
+"chaos_knight": {
+"1": {
+"pos": 1,
+"matches": 31,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "magic_stick",
+"name": "Magic Stick"
+},
+{
+"key": "gauntlets",
+"name": "Gauntlets of Strength"
+},
+{
+"key": "gauntlets",
+"name": "Gauntlets of Strength"
+},
+{
+"key": "faerie_fire",
+"name": "Faerie Fire"
+},
+{
+"key": "circlet",
+"name": "Circlet"
+},
+{
+"key": "tango",
+"name": "Tango"
+}
+],
+"skills": [
+{
+"key": "chaos_knight_chaos_bolt",
+"name": "Chaos Bolt"
+},
+{
+"key": "chaos_knight_reality_rift",
+"name": "Reality Rift"
+},
+{
+"key": "chaos_knight_chaos_strike",
+"name": "Chaos Strike"
+},
+{
+"key": "chaos_knight_chaos_strike",
+"name": "Chaos Strike"
+},
+{
+"key": "chaos_knight_chaos_strike",
+"name": "Chaos Strike"
+},
+{
+"key": "chaos_knight_phantasm",
+"name": "Phantasm"
+},
+{
+"key": "chaos_knight_chaos_strike",
+"name": "Chaos Strike"
+},
+{
+"key": "chaos_knight_reality_rift",
+"name": "Reality Rift"
+},
+{
+"key": "chaos_knight_reality_rift",
+"name": "Reality Rift"
+},
+{
+"key": "chaos_knight_reality_rift",
+"name": "Reality Rift"
+}
+],
+"core": [
+{
+"key": "power_treads",
+"name": "Power Treads",
+"min": 6
+},
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 7
+},
+{
+"key": "armlet",
+"name": "Armlet of Mordiggian",
+"min": 12
+},
+{
+"key": "black_king_bar",
+"name": "Black King Bar",
+"min": 25
+},
+{
+"key": "skadi",
+"name": "Eye of Skadi",
+"min": 33
+},
+{
+"key": "bloodthorn",
+"name": "Bloodthorn",
+"min": 35
+}
+],
+"later": [
+{
+"key": "orchid",
+"name": "Orchid Malevolence",
+"min": 17
+},
+{
+"key": "manta",
+"name": "Manta Style",
+"min": 24
+},
+{
+"key": "blink",
+"name": "Blink Dagger",
+"min": 25
+},
+{
+"key": "harpoon",
+"name": "Harpoon",
+"min": 28
+},
+{
+"key": "silver_edge",
+"name": "Silver Edge",
+"min": 30
+},
+{
+"key": "heart",
+"name": "Heart of Tarrasque",
+"min": 34
+},
+{
+"key": "overwhelming_blink",
+"name": "Overwhelming Blink",
+"min": 45
+},
+{
+"key": "berserkers_sabatons",
+"name": "Sabatons of Mordiggian",
+"min": 46
+}
+],
+"talents": [
+[
+25,
+"+10% Chaos Strike Chance"
+],
+[
+20,
+"Reality Rift Pierces Spell Immunity"
+],
+[
+15,
+"+10 Strength"
+],
+[
+10,
+"+30% Chaos Strike Lifesteal"
+]
+],
+"best": [],
+"worst": []
+}
+},
+"alchemist": {
+"1": {
+"pos": 1,
+"matches": 26,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "gauntlets",
+"name": "Gauntlets of Strength"
+},
+{
+"key": "gauntlets",
+"name": "Gauntlets of Strength"
+},
+{
+"key": "magic_stick",
+"name": "Magic Stick"
+},
+{
+"key": "quelling_blade",
+"name": "Quelling Blade"
+},
+{
+"key": "tango",
+"name": "Tango"
+}
+],
+"skills": [
+{
+"key": "alchemist_acid_spray",
+"name": "Acid Spray"
+},
+{
+"key": "alchemist_unstable_concoction",
+"name": "Unstable Concoction"
+},
+{
+"key": "alchemist_acid_spray",
+"name": "Acid Spray"
+},
+{
+"key": "alchemist_corrosive_weaponry",
+"name": "Corrosive Weaponry"
+},
+{
+"key": "alchemist_acid_spray",
+"name": "Acid Spray"
+},
+{
+"key": "alchemist_chemical_rage",
+"name": "Chemical Rage"
+},
+{
+"key": "alchemist_acid_spray",
+"name": "Acid Spray"
+},
+{
+"key": "alchemist_unstable_concoction",
+"name": "Unstable Concoction"
+},
+{
+"key": "alchemist_unstable_concoction",
+"name": "Unstable Concoction"
+},
+{
+"key": "alchemist_unstable_concoction",
+"name": "Unstable Concoction"
+}
+],
+"core": [
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 7
+},
+{
+"key": "radiance",
+"name": "Radiance",
+"min": 14
+},
+{
+"key": "blink",
+"name": "Blink Dagger",
+"min": 17
+},
+{
+"key": "black_king_bar",
+"name": "Black King Bar",
+"min": 24
+},
+{
+"key": "heart",
+"name": "Heart of Tarrasque",
+"min": 27
+},
+{
+"key": "assault",
+"name": "Assault Cuirass",
+"min": 30
+}
+],
+"later": [
+{
+"key": "phase_boots",
+"name": "Phase Boots",
+"min": 8
+},
+{
+"key": "abyssal_blade",
+"name": "Abyssal Blade",
+"min": 35
+},
+{
+"key": "ultimate_scepter",
+"name": "Aghanim's Scepter",
+"min": 38
+},
+{
+"key": "overwhelming_blink",
+"name": "Overwhelming Blink",
+"min": 38
+}
+],
+"talents": [
+[
+25,
+"+50 Chemical Rage Regeneration"
+],
+[
+20,
+"-0.1s Chemical Rage Base Attack Time"
+],
+[
+15,
+"Greevil's Greed provides +3 Damage per stack"
+],
+[
+10,
+"+150 Unstable Concoction Radius"
+]
+],
+"best": [],
+"worst": []
+}
+},
+"riki": {
+"2": {
+"pos": 2,
+"matches": 14,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "ward_observer",
+"name": "Observer Ward"
+},
+{
+"key": "slippers",
+"name": "Slippers of Agility"
+},
+{
+"key": "slippers",
+"name": "Slippers of Agility"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "circlet",
+"name": "Circlet"
+},
+{
+"key": "tango",
+"name": "Tango"
+}
+],
+"skills": [
+{
+"key": "riki_blink_strike",
+"name": "Blink Strike"
+},
+{
+"key": "riki_tricks_of_the_trade",
+"name": "Tricks of the Trade"
+},
+{
+"key": "riki_blink_strike",
+"name": "Blink Strike"
+},
+{
+"key": "riki_tricks_of_the_trade",
+"name": "Tricks of the Trade"
+},
+{
+"key": "riki_blink_strike",
+"name": "Blink Strike"
+},
+{
+"key": "riki_backstab",
+"name": "Cloak and Dagger"
+},
+{
+"key": "riki_blink_strike",
+"name": "Blink Strike"
+},
+{
+"key": "riki_smoke_screen",
+"name": "Smoke Screen"
+},
+{
+"key": "riki_tricks_of_the_trade",
+"name": "Tricks of the Trade"
+},
+{
+"key": "riki_tricks_of_the_trade",
+"name": "Tricks of the Trade"
+}
+],
+"core": [
+{
+"key": "power_treads",
+"name": "Power Treads",
+"min": 10
+},
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 17
+},
+{
+"key": "diffusal_blade",
+"name": "Diffusal Blade",
+"min": 17
+},
+{
+"key": "manta",
+"name": "Manta Style",
+"min": 30
+},
+{
+"key": "disperser",
+"name": "Disperser",
+"min": 34
+}
+],
+"later": [
+{
+"key": "black_king_bar",
+"name": "Black King Bar",
+"min": 31
+},
+{
+"key": "monkey_king_bar",
+"name": "Monkey King Bar",
+"min": 35
+},
+{
+"key": "basher",
+"name": "Skull Basher",
+"min": 37
+},
+{
+"key": "skadi",
+"name": "Eye of Skadi",
+"min": 38
+},
+{
+"key": "abyssal_blade",
+"name": "Abyssal Blade",
+"min": 50
+}
+],
+"talents": [
+[
+25,
+"-4s Tricks of the Trade Cooldown"
+],
+[
+20,
+"+0.3 Backstab Multiplier"
+],
+[
+15,
+"15% of Riki's Base damage added to Tricks of the Trade"
+],
+[
+10,
+"+10% Cloak and Dagger Movement Speed"
+]
+],
+"best": [],
+"worst": []
+},
+"1": {
+"pos": 1,
+"matches": 8,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "slippers",
+"name": "Slippers of Agility"
+},
+{
+"key": "tango",
+"name": "Tango"
+},
+{
+"key": "faerie_fire",
+"name": "Faerie Fire"
+},
+{
+"key": "circlet",
+"name": "Circlet"
+}
+],
+"skills": [
+{
+"key": "riki_blink_strike",
+"name": "Blink Strike"
+},
+{
+"key": "riki_tricks_of_the_trade",
+"name": "Tricks of the Trade"
+},
+{
+"key": "riki_blink_strike",
+"name": "Blink Strike"
+},
+{
+"key": "riki_smoke_screen",
+"name": "Smoke Screen"
+},
+{
+"key": "riki_blink_strike",
+"name": "Blink Strike"
+},
+{
+"key": "riki_backstab",
+"name": "Cloak and Dagger"
+},
+{
+"key": "riki_blink_strike",
+"name": "Blink Strike"
+},
+{
+"key": "riki_tricks_of_the_trade",
+"name": "Tricks of the Trade"
+},
+{
+"key": "riki_tricks_of_the_trade",
+"name": "Tricks of the Trade"
+},
+{
+"key": "riki_tricks_of_the_trade",
+"name": "Tricks of the Trade"
+}
+],
+"core": [
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 5
+},
+{
+"key": "power_treads",
+"name": "Power Treads",
+"min": 9
+},
+{
+"key": "skadi",
+"name": "Eye of Skadi",
+"min": 30
+},
+{
+"key": "disperser",
+"name": "Disperser",
+"min": 33
+},
+{
+"key": "black_king_bar",
+"name": "Black King Bar",
+"min": 34
+},
+{
+"key": "basher",
+"name": "Skull Basher",
+"min": 34
+}
+],
+"later": [
+{
+"key": "diffusal_blade",
+"name": "Diffusal Blade",
+"min": 14
+},
+{
+"key": "yasha",
+"name": "Yasha",
+"min": 18
+},
+{
+"key": "manta",
+"name": "Manta Style",
+"min": 19
+},
+{
+"key": "dragon_lance",
+"name": "Dragon Lance",
+"min": 38
+},
+{
+"key": "sphere",
+"name": "Linken's Sphere",
+"min": 46
+},
+{
+"key": "abyssal_blade",
+"name": "Abyssal Blade",
+"min": 48
+},
+{
+"key": "butterfly",
+"name": "Butterfly",
+"min": 50
+},
+{
+"key": "desolator",
+"name": "Desolator",
+"min": 55
+}
+],
+"talents": [
+[
+25,
+"+500 Blink Strike Cast Range"
+],
+[
+20,
+"+0.3 Backstab Multiplier"
+],
+[
+15,
+"-3s Smoke Screen Cooldown"
+],
+[
+10,
+"+10% Cloak and Dagger Movement Speed"
+]
+],
+"best": [],
+"worst": []
+}
+},
+"night_stalker": {
+"3": {
+"pos": 3,
+"matches": 21,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "gauntlets",
+"name": "Gauntlets of Strength"
+},
+{
+"key": "gauntlets",
+"name": "Gauntlets of Strength"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "tango",
+"name": "Tango"
+}
+],
+"skills": [
+{
+"key": "night_stalker_void",
+"name": "Void"
+},
+{
+"key": "night_stalker_midnight_feast",
+"name": "Midnight Feast"
+},
+{
+"key": "night_stalker_crippling_fear",
+"name": "Crippling Fear"
+},
+{
+"key": "night_stalker_crippling_fear",
+"name": "Crippling Fear"
+},
+{
+"key": "night_stalker_crippling_fear",
+"name": "Crippling Fear"
+},
+{
+"key": "night_stalker_darkness",
+"name": "Dark Ascension"
+},
+{
+"key": "night_stalker_crippling_fear",
+"name": "Crippling Fear"
+},
+{
+"key": "night_stalker_void",
+"name": "Void"
+},
+{
+"key": "night_stalker_void",
+"name": "Void"
+},
+{
+"key": "night_stalker_void",
+"name": "Void"
+}
+],
+"core": [
+{
+"key": "phase_boots",
+"name": "Phase Boots",
+"min": 7
+},
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 8
+},
+{
+"key": "blink",
+"name": "Blink Dagger",
+"min": 17
+},
+{
+"key": "black_king_bar",
+"name": "Black King Bar",
+"min": 28
+}
+],
+"later": [
+{
+"key": "power_treads",
+"name": "Power Treads",
+"min": 6
+},
+{
+"key": "armlet",
+"name": "Armlet of Mordiggian",
+"min": 13
+},
+{
+"key": "echo_sabre",
+"name": "Echo Sabre",
+"min": 15
+},
+{
+"key": "ultimate_scepter",
+"name": "Aghanim's Scepter",
+"min": 29
+},
+{
+"key": "harpoon",
+"name": "Harpoon",
+"min": 35
+},
+{
+"key": "nullifier",
+"name": "Nullifier",
+"min": 37
+}
+],
+"talents": [
+[
+25,
+"-35s Dark Ascension Cooldown"
+],
+[
+20,
+"+15 Strength"
+],
+[
+15,
+"20% Hunter in the Night Status Resistance"
+],
+[
+10,
+"+15 Crippling Fear DPS"
+]
+],
+"best": [],
+"worst": []
+}
+},
+"death_prophet": {
+"2": {
+"pos": 2,
+"matches": 9,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "ward_observer",
+"name": "Observer Ward"
+},
+{
+"key": "tango",
+"name": "Tango"
+},
+{
+"key": "faerie_fire",
+"name": "Faerie Fire"
+},
+{
+"key": "magic_stick",
+"name": "Magic Stick"
+}
+],
+"skills": [
+{
+"key": "death_prophet_carrion_swarm",
+"name": "Crypt Swarm"
+},
+{
+"key": "death_prophet_spirit_siphon",
+"name": "Spirit Siphon"
+},
+{
+"key": "death_prophet_spirit_siphon",
+"name": "Spirit Siphon"
+},
+{
+"key": "death_prophet_carrion_swarm",
+"name": "Crypt Swarm"
+},
+{
+"key": "death_prophet_spirit_siphon",
+"name": "Spirit Siphon"
+},
+{
+"key": "death_prophet_exorcism",
+"name": "Exorcism"
+},
+{
+"key": "death_prophet_carrion_swarm",
+"name": "Crypt Swarm"
+},
+{
+"key": "death_prophet_carrion_swarm",
+"name": "Crypt Swarm"
+},
+{
+"key": "death_prophet_silence",
+"name": "Silence"
+},
+{
+"key": "death_prophet_spirit_siphon",
+"name": "Spirit Siphon"
+}
+],
+"core": [
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 4
+},
+{
+"key": "power_treads",
+"name": "Power Treads",
+"min": 7
+},
+{
+"key": "blink",
+"name": "Blink Dagger",
+"min": 18
+},
+{
+"key": "kaya_and_sange",
+"name": "Kaya and Sange",
+"min": 23
+},
+{
+"key": "black_king_bar",
+"name": "Black King Bar",
+"min": 25
+},
+{
+"key": "ultimate_scepter",
+"name": "Aghanim's Scepter",
+"min": 28
+}
+],
+"later": [
+{
+"key": "phase_boots",
+"name": "Phase Boots",
+"min": 9
+},
+{
+"key": "consecrated_wraps",
+"name": "Consecrated Wraps",
+"min": 14
+},
+{
+"key": "shivas_guard",
+"name": "Shiva's Guard",
+"min": 30
+},
+{
+"key": "wind_waker",
+"name": "Wind Waker",
+"min": 45
+}
+],
+"talents": [
+[
+25,
+"Unslowable During Exorcism"
+],
+[
+20,
+"+110 Crypt Swarm Damage"
+],
+[
+15,
+"+125 Silence AoE"
+],
+[
+10,
+"+200 Health"
+]
+],
+"best": [],
+"worst": []
+}
+},
+"ember_spirit": {
+"2": {
+"pos": 2,
+"matches": 18,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "tango",
+"name": "Tango"
+},
+{
+"key": "ward_observer",
+"name": "Observer Ward"
+},
+{
+"key": "faerie_fire",
+"name": "Faerie Fire"
+}
+],
+"skills": [
+{
+"key": "ember_spirit_flame_guard",
+"name": "Flame Guard"
+},
+{
+"key": "ember_spirit_sleight_of_fist",
+"name": "Sleight of Fist"
+},
+{
+"key": "ember_spirit_flame_guard",
+"name": "Flame Guard"
+},
+{
+"key": "ember_spirit_searing_chains",
+"name": "Searing Chains"
+},
+{
+"key": "ember_spirit_flame_guard",
+"name": "Flame Guard"
+},
+{
+"key": "ember_spirit_fire_remnant",
+"name": "Fire Remnant"
+},
+{
+"key": "ember_spirit_flame_guard",
+"name": "Flame Guard"
+},
+{
+"key": "ember_spirit_searing_chains",
+"name": "Searing Chains"
+},
+{
+"key": "ember_spirit_searing_chains",
+"name": "Searing Chains"
+},
+{
+"key": "ember_spirit_searing_chains",
+"name": "Searing Chains"
+}
+],
+"core": [
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 5
+},
+{
+"key": "phase_boots",
+"name": "Phase Boots",
+"min": 8
+},
+{
+"key": "spirit_vessel",
+"name": "Spirit Vessel",
+"min": 14
+},
+{
+"key": "mage_slayer",
+"name": "Mage Slayer",
+"min": 17
+},
+{
+"key": "black_king_bar",
+"name": "Black King Bar",
+"min": 27
+},
+{
+"key": "ultimate_scepter",
+"name": "Aghanim's Scepter",
+"min": 32
+}
+],
+"later": [
+{
+"key": "cyclone",
+"name": "Eul's Scepter of Divinity",
+"min": 21
+},
+{
+"key": "kaya",
+"name": "Kaya",
+"min": 29
+},
+{
+"key": "shivas_guard",
+"name": "Shiva's Guard",
+"min": 41
+}
+],
+"talents": [
+[
+25,
+"2 Sleight of Fist Charges"
+],
+[
+20,
+"+45 Sleight of Fist Hero Damage"
+],
+[
+15,
+"+70% Flame Guard Damage Per Second"
+],
+[
+10,
+"+165 Flame Guard Barrier Amount"
+]
+],
+"best": [],
+"worst": []
+}
+},
+"earth_spirit": {
+"2": {
+"pos": 2,
+"matches": 17,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "tango",
+"name": "Tango"
+},
+{
+"key": "ward_observer",
+"name": "Observer Ward"
+}
+],
+"skills": [
+{
+"key": "earth_spirit_boulder_smash",
+"name": "Boulder Smash"
+},
+{
+"key": "earth_spirit_geomagnetic_grip",
+"name": "Geomagnetic Grip"
+},
+{
+"key": "earth_spirit_boulder_smash",
+"name": "Boulder Smash"
+},
+{
+"key": "earth_spirit_geomagnetic_grip",
+"name": "Geomagnetic Grip"
+},
+{
+"key": "earth_spirit_boulder_smash",
+"name": "Boulder Smash"
+},
+{
+"key": "earth_spirit_rolling_boulder",
+"name": "Rolling Boulder"
+},
+{
+"key": "earth_spirit_magnetize",
+"name": "Magnetize"
+},
+{
+"key": "earth_spirit_boulder_smash",
+"name": "Boulder Smash"
+},
+{
+"key": "earth_spirit_geomagnetic_grip",
+"name": "Geomagnetic Grip"
+},
+{
+"key": "earth_spirit_geomagnetic_grip",
+"name": "Geomagnetic Grip"
+}
+],
+"core": [
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 4
+},
+{
+"key": "power_treads",
+"name": "Power Treads",
+"min": 8
+},
+{
+"key": "spirit_vessel",
+"name": "Spirit Vessel",
+"min": 14
+},
+{
+"key": "black_king_bar",
+"name": "Black King Bar",
+"min": 23
+},
+{
+"key": "shivas_guard",
+"name": "Shiva's Guard",
+"min": 35
+}
+],
+"later": [
+{
+"key": "kaya_and_sange",
+"name": "Kaya and Sange",
+"min": 30
+},
+{
+"key": "heart",
+"name": "Heart of Tarrasque",
+"min": 31
+},
+{
+"key": "octarine_core",
+"name": "Octarine Core",
+"min": 36
+},
+{
+"key": "bloodstone",
+"name": "Bloodstone",
+"min": 40
+}
+],
+"talents": [
+[
+25,
+"Earth Spirit Magnetizes himself"
+],
+[
+20,
+"+35 Magnetize Damage Per Second"
+],
+[
+15,
+"+80 Boulder Smash Damage"
+],
+[
+10,
+"+150 Rolling Boulder Distance"
+]
+],
+"best": [],
+"worst": []
+}
+},
+"gyrocopter": {
+"1": {
+"pos": 1,
+"matches": 8,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "circlet",
+"name": "Circlet"
+},
+{
+"key": "faerie_fire",
+"name": "Faerie Fire"
+},
+{
+"key": "tango",
+"name": "Tango"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "magic_stick",
+"name": "Magic Stick"
+}
+],
+"skills": [
+{
+"key": "gyrocopter_flak_cannon",
+"name": "Flak Cannon"
+},
+{
+"key": "gyrocopter_rocket_barrage",
+"name": "Rocket Barrage"
+},
+{
+"key": "gyrocopter_rocket_barrage",
+"name": "Rocket Barrage"
+},
+{
+"key": "gyrocopter_flak_cannon",
+"name": "Flak Cannon"
+},
+{
+"key": "gyrocopter_rocket_barrage",
+"name": "Rocket Barrage"
+},
+{
+"key": "gyrocopter_call_down",
+"name": "Call Down"
+},
+{
+"key": "gyrocopter_rocket_barrage",
+"name": "Rocket Barrage"
+},
+{
+"key": "gyrocopter_flak_cannon",
+"name": "Flak Cannon"
+},
+{
+"key": "gyrocopter_flak_cannon",
+"name": "Flak Cannon"
+},
+{
+"key": "gyrocopter_homing_missile",
+"name": "Homing Missile"
+}
+],
+"core": [
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 4
+},
+{
+"key": "falcon_blade",
+"name": "Falcon Blade",
+"min": 7
+},
+{
+"key": "power_treads",
+"name": "Power Treads",
+"min": 7
+},
+{
+"key": "black_king_bar",
+"name": "Black King Bar",
+"min": 24
+}
+],
+"later": [
+{
+"key": "phase_boots",
+"name": "Phase Boots",
+"min": 7
+},
+{
+"key": "dragon_lance",
+"name": "Dragon Lance",
+"min": 14
+},
+{
+"key": "sange_and_yasha",
+"name": "Sange and Yasha",
+"min": 14
+},
+{
+"key": "mjollnir",
+"name": "Mjollnir",
+"min": 16
+},
+{
+"key": "yasha",
+"name": "Yasha",
+"min": 19
+},
+{
+"key": "manta",
+"name": "Manta Style",
+"min": 19
+},
+{
+"key": "ultimate_scepter",
+"name": "Aghanim's Scepter",
+"min": 20
+},
+{
+"key": "monkey_king_bar",
+"name": "Monkey King Bar",
+"min": 25
+}
+],
+"talents": [
+[
+25,
+"-6s Flak Cannon Cooldown"
+],
+[
+20,
+"+3 Flak Cannon Attacks"
+],
+[
+15,
+"+0.3s Homing Missile Stun Duration"
+],
+[
+10,
+"+175 Health"
+]
+],
+"best": [],
+"worst": []
+}
+},
+"disruptor": {
+"5": {
+"pos": 5,
+"matches": 13,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "blood_grenade",
+"name": "Blood Grenade"
+},
+{
+"key": "tango",
+"name": "Tango"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "smoke_of_deceit",
+"name": "Smoke of Deceit"
+},
+{
+"key": "ward_sentry",
+"name": "Sentry Ward"
+},
+{
+"key": "faerie_fire",
+"name": "Faerie Fire"
+},
+{
+"key": "enchanted_mango",
+"name": "Enchanted Mango"
+}
+],
+"skills": [
+{
+"key": "disruptor_thunder_strike",
+"name": "Thunder Strike"
+},
+{
+"key": "disruptor_glimpse",
+"name": "Glimpse"
+},
+{
+"key": "disruptor_glimpse",
+"name": "Glimpse"
+},
+{
+"key": "disruptor_kinetic_field",
+"name": "Kinetic Field"
+},
+{
+"key": "disruptor_glimpse",
+"name": "Glimpse"
+},
+{
+"key": "disruptor_static_storm",
+"name": "Static Storm"
+},
+{
+"key": "disruptor_glimpse",
+"name": "Glimpse"
+},
+{
+"key": "disruptor_kinetic_field",
+"name": "Kinetic Field"
+},
+{
+"key": "disruptor_kinetic_field",
+"name": "Kinetic Field"
+},
+{
+"key": "disruptor_kinetic_field",
+"name": "Kinetic Field"
+}
+],
+"core": [
+{
+"key": "boots",
+"name": "Boots of Speed",
+"min": 7
+},
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 14
+},
+{
+"key": "arcane_boots",
+"name": "Arcane Boots",
+"min": 15
+},
+{
+"key": "blink",
+"name": "Blink Dagger",
+"min": 25
+},
+{
+"key": "ultimate_scepter",
+"name": "Aghanim's Scepter",
+"min": 39
+}
+],
+"later": [],
+"talents": [
+[
+25,
+"2 Glimpse Charges"
+],
+[
+20,
+"+75 Static Storm Radius"
+],
+[
+15,
+"+60 Static Storm Max DPS"
+],
+[
+10,
+"+15 Thunder Strike Damage per Strike"
+]
+],
+"best": [],
+"worst": []
+}
+},
+"rattletrap": {
+"5": {
+"pos": 5,
+"matches": 9,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "blood_grenade",
+"name": "Blood Grenade"
+},
+{
+"key": "tango",
+"name": "Tango"
+},
+{
+"key": "smoke_of_deceit",
+"name": "Smoke of Deceit"
+},
+{
+"key": "ward_dispenser",
+"name": "Observer and Sentry Wards"
+},
+{
+"key": "ward_dispenser",
+"name": "Observer and Sentry Wards"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "faerie_fire",
+"name": "Faerie Fire"
+}
+],
+"skills": [
+{
+"key": "rattletrap_power_cogs",
+"name": "Power Cogs"
+},
+{
+"key": "rattletrap_battery_assault",
+"name": "Battery Assault"
+},
+{
+"key": "rattletrap_power_cogs",
+"name": "Power Cogs"
+},
+{
+"key": "rattletrap_rocket_flare",
+"name": "Rocket Flare"
+},
+{
+"key": "rattletrap_power_cogs",
+"name": "Power Cogs"
+},
+{
+"key": "rattletrap_hookshot",
+"name": "Hookshot"
+},
+{
+"key": "rattletrap_power_cogs",
+"name": "Power Cogs"
+},
+{
+"key": "rattletrap_battery_assault",
+"name": "Battery Assault"
+},
+{
+"key": "rattletrap_rocket_flare",
+"name": "Rocket Flare"
+},
+{
+"key": "rattletrap_rocket_flare",
+"name": "Rocket Flare"
+}
+],
+"core": [
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 10
+},
+{
+"key": "tranquil_boots",
+"name": "Tranquil Boots",
+"min": 13
+},
+{
+"key": "force_staff",
+"name": "Force Staff",
+"min": 39
+}
+],
+"later": [
+{
+"key": "boots",
+"name": "Boots of Speed",
+"min": 8
+},
+{
+"key": "solar_crest",
+"name": "Solar Crest",
+"min": 27
+},
+{
+"key": "blink",
+"name": "Blink Dagger",
+"min": 29
+},
+{
+"key": "consecrated_wraps",
+"name": "Consecrated Wraps",
+"min": 33
+},
+{
+"key": "cyclone",
+"name": "Eul's Scepter of Divinity",
+"min": 38
+},
+{
+"key": "ristuls_devotion",
+"name": "Ristul's Devotion",
+"min": 49
+}
+],
+"talents": [
+[
+25,
+"3 Rocket Flare Charges"
+],
+[
+20,
+"Rocket Flare True Sight"
+],
+[
+15,
+"-8s Hookshot Cooldown"
+],
+[
+10,
+"+2.5s Battery Assault Duration"
+]
+],
+"best": [],
+"worst": []
+}
+},
+"invoker": {
+"2": {
+"pos": 2,
+"matches": 60,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "circlet",
+"name": "Circlet"
+},
+{
+"key": "faerie_fire",
+"name": "Faerie Fire"
+},
+{
+"key": "ward_observer",
+"name": "Observer Ward"
+},
+{
+"key": "tango",
+"name": "Tango"
+},
+{
+"key": "mantle",
+"name": "Mantle of Intelligence"
+}
+],
+"skills": [
+{
+"key": "invoker_exort",
+"name": "Exort"
+},
+{
+"key": "invoker_quas",
+"name": "Quas"
+},
+{
+"key": "invoker_exort",
+"name": "Exort"
+},
+{
+"key": "invoker_quas",
+"name": "Quas"
+},
+{
+"key": "invoker_exort",
+"name": "Exort"
+},
+{
+"key": "invoker_quas",
+"name": "Quas"
+},
+{
+"key": "invoker_exort",
+"name": "Exort"
+},
+{
+"key": "invoker_quas",
+"name": "Quas"
+},
+{
+"key": "invoker_wex",
+"name": "Wex"
+},
+{
+"key": "invoker_exort",
+"name": "Exort"
+}
+],
+"core": [
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 3
+},
+{
+"key": "meteor_hammer",
+"name": "Meteor Hammer",
+"min": 11
+},
+{
+"key": "travel_boots",
+"name": "Boots of Travel",
+"min": 15
+},
+{
+"key": "black_king_bar",
+"name": "Black King Bar",
+"min": 22
+},
+{
+"key": "shivas_guard",
+"name": "Shiva's Guard",
+"min": 33
+},
+{
+"key": "octarine_core",
+"name": "Octarine Core",
+"min": 33
+}
+],
+"later": [
+{
+"key": "blink",
+"name": "Blink Dagger",
+"min": 25
+},
+{
+"key": "ultimate_scepter",
+"name": "Aghanim's Scepter",
+"min": 27
+},
+{
+"key": "starforge",
+"name": "Starforge",
+"min": 34
+},
+{
+"key": "aeon_disk",
+"name": "Aeon Disk",
+"min": 36
+},
+{
+"key": "sheepstick",
+"name": "Scythe of Vyse",
+"min": 38
+}
+],
+"talents": [
+[
+20,
+"2x Quas/Wex/Exort Active Bonuses"
+],
+[
+15,
+"-6s Cold Snap Cooldown"
+],
+[
+10,
+"+40 Ice Wall DPS"
+]
+],
+"best": [],
+"worst": []
+}
+},
+"enigma": {
+"3": {
+"pos": 3,
+"matches": 32,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "tango",
+"name": "Tango"
+},
+{
+"key": "ring_of_regen",
+"name": "Ring of Regen"
+},
+{
+"key": "circlet",
+"name": "Circlet"
+},
+{
+"key": "faerie_fire",
+"name": "Faerie Fire"
+},
+{
+"key": "magic_stick",
+"name": "Magic Stick"
+}
+],
+"skills": [
+{
+"key": "enigma_demonic_conversion",
+"name": "Demonic Summoning"
+},
+{
+"key": "enigma_malefice",
+"name": "Malefice"
+},
+{
+"key": "enigma_demonic_conversion",
+"name": "Demonic Summoning"
+},
+{
+"key": "enigma_malefice",
+"name": "Malefice"
+},
+{
+"key": "enigma_demonic_conversion",
+"name": "Demonic Summoning"
+},
+{
+"key": "enigma_black_hole",
+"name": "Black Hole"
+},
+{
+"key": "enigma_demonic_conversion",
+"name": "Demonic Summoning"
+},
+{
+"key": "enigma_malefice",
+"name": "Malefice"
+},
+{
+"key": "enigma_malefice",
+"name": "Malefice"
+},
+{
+"key": "enigma_midnight_pulse",
+"name": "Midnight Pulse"
+}
+],
+"core": [
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 7
+},
+{
+"key": "ancient_janggo",
+"name": "Drum of Endurance",
+"min": 7
+},
+{
+"key": "boots",
+"name": "Boots of Speed",
+"min": 8
+},
+{
+"key": "blink",
+"name": "Blink Dagger",
+"min": 14
+},
+{
+"key": "black_king_bar",
+"name": "Black King Bar",
+"min": 25
+},
+{
+"key": "ultimate_scepter",
+"name": "Aghanim's Scepter",
+"min": 35
+}
+],
+"later": [
+{
+"key": "tranquil_boots",
+"name": "Tranquil Boots",
+"min": 7
+},
+{
+"key": "spirit_vessel",
+"name": "Spirit Vessel",
+"min": 14
+},
+{
+"key": "shivas_guard",
+"name": "Shiva's Guard",
+"min": 34
+},
+{
+"key": "boots_of_bearing",
+"name": "Boots of Bearing",
+"min": 37
+},
+{
+"key": "invis_sword",
+"name": "Shadow Blade",
+"min": 39
+},
+{
+"key": "refresher",
+"name": "Refresher Orb",
+"min": 45
+},
+{
+"key": "octarine_core",
+"name": "Octarine Core",
+"min": 58
+}
+],
+"talents": [
+[
+25,
+"+4 Demonic Summoning Eidolons"
+],
+[
+20,
+"+25 Eidolon Damage"
+],
+[
+15,
+"+250 Health"
+],
+[
+10,
+"+10 Eidolon Attack Speed"
+]
+],
+"best": [],
+"worst": []
+}
+},
+"weaver": {
+"1": {
+"pos": 1,
+"matches": 12,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "faerie_fire",
+"name": "Faerie Fire"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "circlet",
+"name": "Circlet"
+},
+{
+"key": "magic_stick",
+"name": "Magic Stick"
+},
+{
+"key": "tango",
+"name": "Tango"
+}
+],
+"skills": [
+{
+"key": "weaver_shukuchi",
+"name": "Shukuchi"
+},
+{
+"key": "weaver_geminate_attack",
+"name": "Geminate Attack"
+},
+{
+"key": "weaver_the_swarm",
+"name": "The Swarm"
+},
+{
+"key": "weaver_shukuchi",
+"name": "Shukuchi"
+},
+{
+"key": "weaver_shukuchi",
+"name": "Shukuchi"
+},
+{
+"key": "weaver_time_lapse",
+"name": "Time Lapse"
+},
+{
+"key": "weaver_shukuchi",
+"name": "Shukuchi"
+},
+{
+"key": "weaver_geminate_attack",
+"name": "Geminate Attack"
+},
+{
+"key": "weaver_geminate_attack",
+"name": "Geminate Attack"
+},
+{
+"key": "weaver_geminate_attack",
+"name": "Geminate Attack"
+}
+],
+"core": [
+{
+"key": "falcon_blade",
+"name": "Falcon Blade",
+"min": 6
+},
+{
+"key": "power_treads",
+"name": "Power Treads",
+"min": 7
+},
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 8
+},
+{
+"key": "desolator",
+"name": "Desolator",
+"min": 17
+},
+{
+"key": "dragon_lance",
+"name": "Dragon Lance",
+"min": 20
+},
+{
+"key": "black_king_bar",
+"name": "Black King Bar",
+"min": 28
+}
+],
+"later": [
+{
+"key": "mjollnir",
+"name": "Mjollnir",
+"min": 18
+},
+{
+"key": "manta",
+"name": "Manta Style",
+"min": 25
+},
+{
+"key": "hydras_breath",
+"name": "Hydra's Breath",
+"min": 35
+},
+{
+"key": "skadi",
+"name": "Eye of Skadi",
+"min": 36
+},
+{
+"key": "lesser_crit",
+"name": "Crystalys",
+"min": 37
+},
+{
+"key": "sphere",
+"name": "Linken's Sphere",
+"min": 39
+},
+{
+"key": "satanic",
+"name": "Satanic",
+"min": 42
+},
+{
+"key": "moon_shard",
+"name": "Moon Shard",
+"min": 62
+}
+],
+"talents": [
+[
+25,
+"+1 Geminate Attack"
+],
+[
+20,
+"+60 Bonus Damage On Geminate"
+],
+[
+15,
+"+90 Shukuchi Damage"
+],
+[
+10,
+"+50 Shukuchi Movement Speed"
+]
+],
+"best": [],
+"worst": []
+},
+"4": {
+"pos": 4,
+"matches": 26,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "tango",
+"name": "Tango"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "blood_grenade",
+"name": "Blood Grenade"
+},
+{
+"key": "circlet",
+"name": "Circlet"
+},
+{
+"key": "faerie_fire",
+"name": "Faerie Fire"
+},
+{
+"key": "ward_dispenser",
+"name": "Observer and Sentry Wards"
+},
+{
+"key": "ward_dispenser",
+"name": "Observer and Sentry Wards"
+},
+{
+"key": "ward_sentry",
+"name": "Sentry Ward"
+}
+],
+"skills": [
+{
+"key": "weaver_shukuchi",
+"name": "Shukuchi"
+},
+{
+"key": "weaver_geminate_attack",
+"name": "Geminate Attack"
+},
+{
+"key": "weaver_the_swarm",
+"name": "The Swarm"
+},
+{
+"key": "weaver_shukuchi",
+"name": "Shukuchi"
+},
+{
+"key": "weaver_shukuchi",
+"name": "Shukuchi"
+},
+{
+"key": "weaver_time_lapse",
+"name": "Time Lapse"
+},
+{
+"key": "weaver_shukuchi",
+"name": "Shukuchi"
+},
+{
+"key": "weaver_the_swarm",
+"name": "The Swarm"
+},
+{
+"key": "weaver_the_swarm",
+"name": "The Swarm"
+},
+{
+"key": "weaver_the_swarm",
+"name": "The Swarm"
+}
+],
+"core": [
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 8
+},
+{
+"key": "essence_distiller",
+"name": "Essence Distiller",
+"min": 16
+},
+{
+"key": "ultimate_scepter",
+"name": "Aghanim's Scepter",
+"min": 34
+}
+],
+"later": [
+{
+"key": "spirit_vessel",
+"name": "Spirit Vessel",
+"min": 17
+},
+{
+"key": "consecrated_wraps",
+"name": "Consecrated Wraps",
+"min": 22
+},
+{
+"key": "cyclone",
+"name": "Eul's Scepter of Divinity",
+"min": 25
+},
+{
+"key": "blink",
+"name": "Blink Dagger",
+"min": 40
+}
+],
+"talents": [
+[
+25,
+"-3s Shukuchi Cooldown"
+],
+[
+20,
+"+0.5 Swarm Armor Reduction Per Attack"
+],
+[
+15,
+"+1 Swarm Pip Health"
+],
+[
+10,
+"+50 Shukuchi Movement Speed"
+]
+],
+"best": [],
+"worst": []
+}
+},
+"nyx_assassin": {
+"4": {
+"pos": 4,
+"matches": 38,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "tango",
+"name": "Tango"
+},
+{
+"key": "blood_grenade",
+"name": "Blood Grenade"
+},
+{
+"key": "ward_sentry",
+"name": "Sentry Ward"
+},
+{
+"key": "boots",
+"name": "Boots of Speed"
+}
+],
+"skills": [
+{
+"key": "nyx_assassin_impale",
+"name": "Impale"
+},
+{
+"key": "nyx_assassin_spiked_carapace",
+"name": "Spiked Carapace"
+},
+{
+"key": "nyx_assassin_impale",
+"name": "Impale"
+},
+{
+"key": "nyx_assassin_jolt",
+"name": "Mind Flare"
+},
+{
+"key": "nyx_assassin_impale",
+"name": "Impale"
+},
+{
+"key": "nyx_assassin_vendetta",
+"name": "Vendetta"
+},
+{
+"key": "nyx_assassin_impale",
+"name": "Impale"
+},
+{
+"key": "nyx_assassin_spiked_carapace",
+"name": "Spiked Carapace"
+},
+{
+"key": "nyx_assassin_spiked_carapace",
+"name": "Spiked Carapace"
+},
+{
+"key": "nyx_assassin_spiked_carapace",
+"name": "Spiked Carapace"
+}
+],
+"core": [
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 12
+},
+{
+"key": "consecrated_wraps",
+"name": "Consecrated Wraps",
+"min": 26
+},
+{
+"key": "blink",
+"name": "Blink Dagger",
+"min": 36
+}
+],
+"later": [
+{
+"key": "boots",
+"name": "Boots of Speed",
+"min": 5
+},
+{
+"key": "tranquil_boots",
+"name": "Tranquil Boots",
+"min": 12
+},
+{
+"key": "essence_distiller",
+"name": "Essence Distiller",
+"min": 18
+},
+{
+"key": "cyclone",
+"name": "Eul's Scepter of Divinity",
+"min": 34
+},
+{
+"key": "ultimate_scepter",
+"name": "Aghanim's Scepter",
+"min": 36
+},
+{
+"key": "aeon_disk",
+"name": "Aeon Disk",
+"min": 51
+}
+],
+"talents": [
+[
+25,
+"Permanent 2x Scarab Metabolism"
+],
+[
+20,
+"+0.6s Spiked Carapace Stun Duration"
+],
+[
+15,
+"-2s Mind Flare Cooldown"
+],
+[
+10,
+"+0.2s Impale Stun Duration"
+]
+],
+"best": [],
+"worst": []
+}
+},
+"clinkz": {
+"1": {
+"pos": 1,
+"matches": 21,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "faerie_fire",
+"name": "Faerie Fire"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "circlet",
+"name": "Circlet"
+},
+{
+"key": "magic_stick",
+"name": "Magic Stick"
+},
+{
+"key": "tango",
+"name": "Tango"
+}
+],
+"skills": [
+{
+"key": "clinkz_searing_arrows",
+"name": "Searing Arrows"
+},
+{
+"key": "clinkz_death_pact",
+"name": "Death Pact"
+},
+{
+"key": "clinkz_searing_arrows",
+"name": "Searing Arrows"
+},
+{
+"key": "clinkz_death_pact",
+"name": "Death Pact"
+},
+{
+"key": "clinkz_death_pact",
+"name": "Death Pact"
+},
+{
+"key": "clinkz_wind_walk",
+"name": "Skeleton Walk"
+},
+{
+"key": "clinkz_searing_arrows",
+"name": "Searing Arrows"
+},
+{
+"key": "clinkz_searing_arrows",
+"name": "Searing Arrows"
+},
+{
+"key": "clinkz_strafe",
+"name": "Strafe"
+},
+{
+"key": "clinkz_strafe",
+"name": "Strafe"
+}
+],
+"core": [
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 6
+},
+{
+"key": "power_treads",
+"name": "Power Treads",
+"min": 6
+},
+{
+"key": "desolator",
+"name": "Desolator",
+"min": 15
+},
+{
+"key": "hurricane_pike",
+"name": "Hurricane Pike",
+"min": 30
+},
+{
+"key": "black_king_bar",
+"name": "Black King Bar",
+"min": 36
+},
+{
+"key": "greater_crit",
+"name": "Daedalus",
+"min": 36
+}
+],
+"later": [
+{
+"key": "falcon_blade",
+"name": "Falcon Blade",
+"min": 5
+},
+{
+"key": "dragon_lance",
+"name": "Dragon Lance",
+"min": 23
+},
+{
+"key": "ultimate_scepter",
+"name": "Aghanim's Scepter",
+"min": 28
+},
+{
+"key": "sphere",
+"name": "Linken's Sphere",
+"min": 38
+},
+{
+"key": "skadi",
+"name": "Eye of Skadi",
+"min": 48
+},
+{
+"key": "ultimate_scepter_2",
+"name": "Aghanim's Blessing",
+"min": 51
+}
+],
+"talents": [
+[
+25,
+"Searing Arrows Multishot"
+],
+[
+20,
+"+2 Skeleton Walk Skeletons"
+],
+[
+15,
+"+300 Death Pact Bonus Health"
+],
+[
+10,
+"-4s Skeleton Walk Cooldown"
+]
+],
+"best": [],
+"worst": []
+}
+},
+"terrorblade": {
+"1": {
+"pos": 1,
+"matches": 21,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "circlet",
+"name": "Circlet"
+},
+{
+"key": "circlet",
+"name": "Circlet"
+},
+{
+"key": "tango",
+"name": "Tango"
+},
+{
+"key": "faerie_fire",
+"name": "Faerie Fire"
+},
+{
+"key": "quelling_blade",
+"name": "Quelling Blade"
+}
+],
+"skills": [
+{
+"key": "terrorblade_conjure_image",
+"name": "Conjure Image"
+},
+{
+"key": "terrorblade_metamorphosis",
+"name": "Metamorphosis"
+},
+{
+"key": "terrorblade_conjure_image",
+"name": "Conjure Image"
+},
+{
+"key": "terrorblade_metamorphosis",
+"name": "Metamorphosis"
+},
+{
+"key": "terrorblade_conjure_image",
+"name": "Conjure Image"
+},
+{
+"key": "terrorblade_sunder",
+"name": "Sunder"
+},
+{
+"key": "terrorblade_conjure_image",
+"name": "Conjure Image"
+},
+{
+"key": "terrorblade_metamorphosis",
+"name": "Metamorphosis"
+},
+{
+"key": "terrorblade_metamorphosis",
+"name": "Metamorphosis"
+},
+{
+"key": "terrorblade_reflection",
+"name": "Reflection"
+}
+],
+"core": [
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 5
+},
+{
+"key": "power_treads",
+"name": "Power Treads",
+"min": 6
+},
+{
+"key": "falcon_blade",
+"name": "Falcon Blade",
+"min": 8
+},
+{
+"key": "manta",
+"name": "Manta Style",
+"min": 16
+},
+{
+"key": "skadi",
+"name": "Eye of Skadi",
+"min": 27
+},
+{
+"key": "butterfly",
+"name": "Butterfly",
+"min": 33
+}
+],
+"later": [
+{
+"key": "dragon_lance",
+"name": "Dragon Lance",
+"min": 19
+},
+{
+"key": "hurricane_pike",
+"name": "Hurricane Pike",
+"min": 25
+},
+{
+"key": "hydras_breath",
+"name": "Hydra's Breath",
+"min": 37
+},
+{
+"key": "greater_crit",
+"name": "Daedalus",
+"min": 37
+},
+{
+"key": "swift_blink",
+"name": "Swift Blink",
+"min": 45
+},
+{
+"key": "ultimate_scepter_2",
+"name": "Aghanim's Blessing",
+"min": 48
+}
+],
+"talents": [
+[
+25,
+"+30s Metamorphosis Duration"
+],
+[
+20,
+"+8s Conjure Image Duration"
+],
+[
+15,
+"-10s Metamorphosis Cooldown"
+],
+[
+10,
+"-2s Conjure Image Cooldown"
+]
+],
+"best": [],
+"worst": []
+}
+},
+"lycan": {
+"1": {
+"pos": 1,
+"matches": 15,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "circlet",
+"name": "Circlet"
+},
+{
+"key": "circlet",
+"name": "Circlet"
+},
+{
+"key": "faerie_fire",
+"name": "Faerie Fire"
+},
+{
+"key": "tango",
+"name": "Tango"
+},
+{
+"key": "magic_stick",
+"name": "Magic Stick"
+}
+],
+"skills": [
+{
+"key": "lycan_summon_wolves",
+"name": "Summon Wolves"
+},
+{
+"key": "lycan_feral_impulse",
+"name": "Feral Impulse"
+},
+{
+"key": "lycan_summon_wolves",
+"name": "Summon Wolves"
+},
+{
+"key": "lycan_howl",
+"name": "Howl"
+},
+{
+"key": "lycan_summon_wolves",
+"name": "Summon Wolves"
+},
+{
+"key": "lycan_shapeshift",
+"name": "Shapeshift"
+},
+{
+"key": "lycan_summon_wolves",
+"name": "Summon Wolves"
+},
+{
+"key": "lycan_feral_impulse",
+"name": "Feral Impulse"
+},
+{
+"key": "lycan_feral_impulse",
+"name": "Feral Impulse"
+},
+{
+"key": "lycan_feral_impulse",
+"name": "Feral Impulse"
+}
+],
+"core": [
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 4
+},
+{
+"key": "power_treads",
+"name": "Power Treads",
+"min": 6
+},
+{
+"key": "mask_of_madness",
+"name": "Mask of Madness",
+"min": 10
+},
+{
+"key": "armlet",
+"name": "Armlet of Mordiggian",
+"min": 13
+},
+{
+"key": "harpoon",
+"name": "Harpoon",
+"min": 23
+},
+{
+"key": "black_king_bar",
+"name": "Black King Bar",
+"min": 29
+}
+],
+"later": [
+{
+"key": "phase_boots",
+"name": "Phase Boots",
+"min": 6
+},
+{
+"key": "manta",
+"name": "Manta Style",
+"min": 23
+},
+{
+"key": "sange_and_yasha",
+"name": "Sange and Yasha",
+"min": 25
+},
+{
+"key": "blink",
+"name": "Blink Dagger",
+"min": 32
+},
+{
+"key": "nullifier",
+"name": "Nullifier",
+"min": 35
+},
+{
+"key": "basher",
+"name": "Skull Basher",
+"min": 36
+},
+{
+"key": "skadi",
+"name": "Eye of Skadi",
+"min": 36
+},
+{
+"key": "monkey_king_bar",
+"name": "Monkey King Bar",
+"min": 39
+}
+],
+"talents": [
+[
+25,
+"Howl Reduces Total Attack Damage"
+],
+[
+20,
+"+7s Shapeshift Duration"
+],
+[
+15,
+"+375 Summon Wolves Health"
+],
+[
+10,
+"+3 Howl Armor Reduction"
+]
+],
+"best": [],
+"worst": []
+},
+"3": {
+"pos": 3,
+"matches": 22,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "tango",
+"name": "Tango"
+},
+{
+"key": "circlet",
+"name": "Circlet"
+},
+{
+"key": "circlet",
+"name": "Circlet"
+},
+{
+"key": "sobi_mask",
+"name": "Sage's Mask"
+}
+],
+"skills": [
+{
+"key": "lycan_summon_wolves",
+"name": "Summon Wolves"
+},
+{
+"key": "lycan_feral_impulse",
+"name": "Feral Impulse"
+},
+{
+"key": "lycan_summon_wolves",
+"name": "Summon Wolves"
+},
+{
+"key": "lycan_howl",
+"name": "Howl"
+},
+{
+"key": "lycan_summon_wolves",
+"name": "Summon Wolves"
+},
+{
+"key": "lycan_shapeshift",
+"name": "Shapeshift"
+},
+{
+"key": "lycan_summon_wolves",
+"name": "Summon Wolves"
+},
+{
+"key": "lycan_feral_impulse",
+"name": "Feral Impulse"
+},
+{
+"key": "lycan_feral_impulse",
+"name": "Feral Impulse"
+},
+{
+"key": "lycan_feral_impulse",
+"name": "Feral Impulse"
+}
+],
+"core": [
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 4
+},
+{
+"key": "power_treads",
+"name": "Power Treads",
+"min": 8
+},
+{
+"key": "helm_of_the_dominator",
+"name": "Helm of the Dominator",
+"min": 9
+},
+{
+"key": "harpoon",
+"name": "Harpoon",
+"min": 25
+},
+{
+"key": "assault",
+"name": "Assault Cuirass",
+"min": 27
+},
+{
+"key": "black_king_bar",
+"name": "Black King Bar",
+"min": 33
+}
+],
+"later": [
+{
+"key": "ancient_janggo",
+"name": "Drum of Endurance",
+"min": 10
+},
+{
+"key": "armlet",
+"name": "Armlet of Mordiggian",
+"min": 14
+},
+{
+"key": "echo_sabre",
+"name": "Echo Sabre",
+"min": 17
+},
+{
+"key": "orchid",
+"name": "Orchid Malevolence",
+"min": 28
+},
+{
+"key": "nullifier",
+"name": "Nullifier",
+"min": 31
+},
+{
+"key": "ultimate_scepter",
+"name": "Aghanim's Scepter",
+"min": 32
+},
+{
+"key": "manta",
+"name": "Manta Style",
+"min": 35
+},
+{
+"key": "blink",
+"name": "Blink Dagger",
+"min": 43
+}
+],
+"talents": [
+[
+25,
+"-25% Summon Wolves BAT"
+],
+[
+20,
+"+7s Shapeshift Duration"
+],
+[
+15,
+"+375 Summon Wolves Health"
+],
+[
+10,
+"+14 Wolves Damage"
+]
+],
+"best": [],
+"worst": []
+}
+},
+"phoenix": {
+"5": {
+"pos": 5,
+"matches": 34,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "tango",
+"name": "Tango"
+},
+{
+"key": "blood_grenade",
+"name": "Blood Grenade"
+},
+{
+"key": "smoke_of_deceit",
+"name": "Smoke of Deceit"
+},
+{
+"key": "faerie_fire",
+"name": "Faerie Fire"
+},
+{
+"key": "ward_sentry",
+"name": "Sentry Ward"
+},
+{
+"key": "ward_dispenser",
+"name": "Observer and Sentry Wards"
+},
+{
+"key": "ward_dispenser",
+"name": "Observer and Sentry Wards"
+}
+],
+"skills": [
+{
+"key": "phoenix_fire_spirits",
+"name": "Fire Spirits"
+},
+{
+"key": "phoenix_icarus_dive",
+"name": "Icarus Dive"
+},
+{
+"key": "phoenix_fire_spirits",
+"name": "Fire Spirits"
+},
+{
+"key": "phoenix_icarus_dive",
+"name": "Icarus Dive"
+},
+{
+"key": "phoenix_fire_spirits",
+"name": "Fire Spirits"
+},
+{
+"key": "phoenix_supernova",
+"name": "Supernova"
+},
+{
+"key": "phoenix_fire_spirits",
+"name": "Fire Spirits"
+},
+{
+"key": "phoenix_sun_ray",
+"name": "Sun Ray"
+},
+{
+"key": "phoenix_sun_ray",
+"name": "Sun Ray"
+},
+{
+"key": "phoenix_sun_ray",
+"name": "Sun Ray"
+}
+],
+"core": [
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 9
+},
+{
+"key": "tranquil_boots",
+"name": "Tranquil Boots",
+"min": 9
+},
+{
+"key": "shivas_guard",
+"name": "Shiva's Guard",
+"min": 33
+}
+],
+"later": [
+{
+"key": "consecrated_wraps",
+"name": "Consecrated Wraps",
+"min": 20
+},
+{
+"key": "solar_crest",
+"name": "Solar Crest",
+"min": 22
+},
+{
+"key": "refresher",
+"name": "Refresher Orb",
+"min": 38
+},
+{
+"key": "aeon_disk",
+"name": "Aeon Disk",
+"min": 43
+}
+],
+"talents": [
+[
+25,
+"+1000 Icarus Dive Cast Range"
+],
+[
+20,
+"+1.25% Max Health Sun Ray Damage"
+],
+[
+15,
+"+20 Fire Spirits Damage Per Second"
+],
+[
+10,
+"+25% Icarus Dive Slow"
+]
+],
+"best": [],
+"worst": []
+}
+},
+"shadow_demon": {
+"5": {
+"pos": 5,
+"matches": 48,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "blood_grenade",
+"name": "Blood Grenade"
+},
+{
+"key": "tango",
+"name": "Tango"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "smoke_of_deceit",
+"name": "Smoke of Deceit"
+},
+{
+"key": "ward_dispenser",
+"name": "Observer and Sentry Wards"
+},
+{
+"key": "ward_dispenser",
+"name": "Observer and Sentry Wards"
+},
+{
+"key": "faerie_fire",
+"name": "Faerie Fire"
+},
+{
+"key": "ward_sentry",
+"name": "Sentry Ward"
+}
+],
+"skills": [
+{
+"key": "shadow_demon_disruption",
+"name": "Disruption"
+},
+{
+"key": "shadow_demon_shadow_poison",
+"name": "Shadow Poison"
+},
+{
+"key": "shadow_demon_shadow_poison",
+"name": "Shadow Poison"
+},
+{
+"key": "shadow_demon_disruption",
+"name": "Disruption"
+},
+{
+"key": "shadow_demon_shadow_poison",
+"name": "Shadow Poison"
+},
+{
+"key": "shadow_demon_demonic_purge",
+"name": "Demonic Purge"
+},
+{
+"key": "shadow_demon_shadow_poison",
+"name": "Shadow Poison"
+},
+{
+"key": "shadow_demon_disruption",
+"name": "Disruption"
+},
+{
+"key": "shadow_demon_disruption",
+"name": "Disruption"
+},
+{
+"key": "shadow_demon_disseminate",
+"name": "Disseminate"
+}
+],
+"core": [
+{
+"key": "boots",
+"name": "Boots of Speed",
+"min": 8
+},
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 11
+},
+{
+"key": "blink",
+"name": "Blink Dagger",
+"min": 26
+}
+],
+"later": [
+{
+"key": "arcane_boots",
+"name": "Arcane Boots",
+"min": 13
+},
+{
+"key": "solar_crest",
+"name": "Solar Crest",
+"min": 23
+},
+{
+"key": "aeon_disk",
+"name": "Aeon Disk",
+"min": 38
+},
+{
+"key": "aether_lens",
+"name": "Aether Lens",
+"min": 42
+},
+{
+"key": "ultimate_scepter",
+"name": "Aghanim's Scepter",
+"min": 43
+}
+],
+"talents": [
+[
+25,
+"2 Charges of Disruption"
+],
+[
+20,
+"+15% Disseminate Shared Damage"
+],
+[
+15,
+"-1s Shadow Poison Cooldown"
+],
+[
+10,
+"+8 Strength"
+]
+],
+"best": [],
+"worst": []
+},
+"4": {
+"pos": 4,
+"matches": 96,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "tango",
+"name": "Tango"
+},
+{
+"key": "blood_grenade",
+"name": "Blood Grenade"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "faerie_fire",
+"name": "Faerie Fire"
+},
+{
+"key": "circlet",
+"name": "Circlet"
+},
+{
+"key": "ward_sentry",
+"name": "Sentry Ward"
+},
+{
+"key": "ward_dispenser",
+"name": "Observer and Sentry Wards"
+},
+{
+"key": "ward_dispenser",
+"name": "Observer and Sentry Wards"
+}
+],
+"skills": [
+{
+"key": "shadow_demon_disruption",
+"name": "Disruption"
+},
+{
+"key": "shadow_demon_shadow_poison",
+"name": "Shadow Poison"
+},
+{
+"key": "shadow_demon_shadow_poison",
+"name": "Shadow Poison"
+},
+{
+"key": "shadow_demon_disseminate",
+"name": "Disseminate"
+},
+{
+"key": "shadow_demon_shadow_poison",
+"name": "Shadow Poison"
+},
+{
+"key": "shadow_demon_demonic_purge",
+"name": "Demonic Purge"
+},
+{
+"key": "shadow_demon_shadow_poison",
+"name": "Shadow Poison"
+},
+{
+"key": "shadow_demon_disseminate",
+"name": "Disseminate"
+},
+{
+"key": "shadow_demon_disseminate",
+"name": "Disseminate"
+},
+{
+"key": "shadow_demon_disseminate",
+"name": "Disseminate"
+}
+],
+"core": [
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 10
+},
+{
+"key": "blink",
+"name": "Blink Dagger",
+"min": 24
+}
+],
+"later": [
+{
+"key": "boots",
+"name": "Boots of Speed",
+"min": 6
+},
+{
+"key": "arcane_boots",
+"name": "Arcane Boots",
+"min": 12
+},
+{
+"key": "tranquil_boots",
+"name": "Tranquil Boots",
+"min": 14
+},
+{
+"key": "essence_distiller",
+"name": "Essence Distiller",
+"min": 17
+},
+{
+"key": "aether_lens",
+"name": "Aether Lens",
+"min": 32
+}
+],
+"talents": [
+[
+25,
+"2 Charges of Disruption"
+],
+[
+20,
+"+15% Disseminate Shared Damage"
+],
+[
+15,
+"-1s Shadow Poison Cooldown"
+],
+[
+10,
+"+8 Strength"
+]
+],
+"best": [],
+"worst": []
+}
+},
+"rubick": {
+"4": {
+"pos": 4,
+"matches": 92,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "tango",
+"name": "Tango"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "blood_grenade",
+"name": "Blood Grenade"
+},
+{
+"key": "faerie_fire",
+"name": "Faerie Fire"
+},
+{
+"key": "circlet",
+"name": "Circlet"
+},
+{
+"key": "ward_sentry",
+"name": "Sentry Ward"
+},
+{
+"key": "ward_dispenser",
+"name": "Observer and Sentry Wards"
+},
+{
+"key": "ward_dispenser",
+"name": "Observer and Sentry Wards"
+}
+],
+"skills": [
+{
+"key": "rubick_fade_bolt",
+"name": "Fade Bolt"
+},
+{
+"key": "rubick_telekinesis",
+"name": "Telekinesis"
+},
+{
+"key": "rubick_fade_bolt",
+"name": "Fade Bolt"
+},
+{
+"key": "rubick_arcane_supremacy",
+"name": "Arcane Supremacy"
+},
+{
+"key": "rubick_fade_bolt",
+"name": "Fade Bolt"
+},
+{
+"key": "rubick_spell_steal",
+"name": "Spell Steal"
+},
+{
+"key": "rubick_fade_bolt",
+"name": "Fade Bolt"
+},
+{
+"key": "rubick_arcane_supremacy",
+"name": "Arcane Supremacy"
+},
+{
+"key": "rubick_arcane_supremacy",
+"name": "Arcane Supremacy"
+},
+{
+"key": "rubick_arcane_supremacy",
+"name": "Arcane Supremacy"
+}
+],
+"core": [
+{
+"key": "boots",
+"name": "Boots of Speed",
+"min": 6
+},
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 9
+},
+{
+"key": "essence_distiller",
+"name": "Essence Distiller",
+"min": 16
+},
+{
+"key": "blink",
+"name": "Blink Dagger",
+"min": 27
+}
+],
+"later": [
+{
+"key": "arcane_boots",
+"name": "Arcane Boots",
+"min": 12
+},
+{
+"key": "tranquil_boots",
+"name": "Tranquil Boots",
+"min": 18
+},
+{
+"key": "consecrated_wraps",
+"name": "Consecrated Wraps",
+"min": 25
+},
+{
+"key": "aether_lens",
+"name": "Aether Lens",
+"min": 31
+}
+],
+"talents": [
+[
+25,
+"+30% Spell Amp For Stolen Spells"
+],
+[
+20,
+"Telekinesis Landing Deals 300 Damage"
+],
+[
+15,
+"-4s Fade Bolt Cooldown"
+],
+[
+10,
+"+200 Health"
+]
+],
+"best": [],
+"worst": []
+}
+},
+"dark_willow": {
+"4": {
+"pos": 4,
+"matches": 123,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "tango",
+"name": "Tango"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "blood_grenade",
+"name": "Blood Grenade"
+},
+{
+"key": "faerie_fire",
+"name": "Faerie Fire"
+},
+{
+"key": "ward_sentry",
+"name": "Sentry Ward"
+},
+{
+"key": "circlet",
+"name": "Circlet"
+}
+],
+"skills": [
+{
+"key": "dark_willow_shadow_realm",
+"name": "Shadow Realm"
+},
+{
+"key": "dark_willow_bramble_maze",
+"name": "Bramble Maze"
+},
+{
+"key": "dark_willow_bramble_maze",
+"name": "Bramble Maze"
+},
+{
+"key": "dark_willow_cursed_crown",
+"name": "Cursed Crown"
+},
+{
+"key": "dark_willow_bramble_maze",
+"name": "Bramble Maze"
+},
+{
+"key": "dark_willow_terrorize",
+"name": "Terrorize"
+},
+{
+"key": "dark_willow_bramble_maze",
+"name": "Bramble Maze"
+},
+{
+"key": "dark_willow_shadow_realm",
+"name": "Shadow Realm"
+},
+{
+"key": "dark_willow_shadow_realm",
+"name": "Shadow Realm"
+},
+{
+"key": "dark_willow_shadow_realm",
+"name": "Shadow Realm"
+}
+],
+"core": [
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 10
+},
+{
+"key": "tranquil_boots",
+"name": "Tranquil Boots",
+"min": 11
+},
+{
+"key": "essence_distiller",
+"name": "Essence Distiller",
+"min": 18
+},
+{
+"key": "blink",
+"name": "Blink Dagger",
+"min": 34
+}
+],
+"later": [
+{
+"key": "boots",
+"name": "Boots of Speed",
+"min": 6
+},
+{
+"key": "cyclone",
+"name": "Eul's Scepter of Divinity",
+"min": 28
+},
+{
+"key": "consecrated_wraps",
+"name": "Consecrated Wraps",
+"min": 30
+},
+{
+"key": "aeon_disk",
+"name": "Aeon Disk",
+"min": 48
+}
+],
+"talents": [
+[
+25,
+"+2 Bedlam Attack Targets"
+],
+[
+20,
+"-7s Bramble Maze CD"
+],
+[
+15,
+"+30 Bedlam Damage"
+],
+[
+10,
+"+1.0s Bedlam Duration"
+]
+],
+"best": [],
+"worst": []
+}
+},
+"techies": {
+"5": {
+"pos": 5,
+"matches": 86,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "tango",
+"name": "Tango"
+},
+{
+"key": "blood_grenade",
+"name": "Blood Grenade"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "smoke_of_deceit",
+"name": "Smoke of Deceit"
+},
+{
+"key": "faerie_fire",
+"name": "Faerie Fire"
+},
+{
+"key": "ward_dispenser",
+"name": "Observer and Sentry Wards"
+},
+{
+"key": "ward_dispenser",
+"name": "Observer and Sentry Wards"
+},
+{
+"key": "ward_sentry",
+"name": "Sentry Ward"
+}
+],
+"skills": [
+{
+"key": "techies_reactive_tazer",
+"name": "Reactive Tazer"
+},
+{
+"key": "techies_suicide",
+"name": "Blast Off!"
+},
+{
+"key": "techies_reactive_tazer",
+"name": "Reactive Tazer"
+},
+{
+"key": "techies_sticky_bomb",
+"name": "Sticky Bomb"
+},
+{
+"key": "techies_reactive_tazer",
+"name": "Reactive Tazer"
+},
+{
+"key": "techies_land_mines",
+"name": "Proximity Mines"
+},
+{
+"key": "techies_reactive_tazer",
+"name": "Reactive Tazer"
+},
+{
+"key": "techies_suicide",
+"name": "Blast Off!"
+},
+{
+"key": "techies_suicide",
+"name": "Blast Off!"
+},
+{
+"key": "techies_suicide",
+"name": "Blast Off!"
+}
+],
+"core": [
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 8
+},
+{
+"key": "arcane_boots",
+"name": "Arcane Boots",
+"min": 14
+},
+{
+"key": "solar_crest",
+"name": "Solar Crest",
+"min": 25
+}
+],
+"later": [
+{
+"key": "glimmer_cape",
+"name": "Glimmer Cape",
+"min": 27
+},
+{
+"key": "consecrated_wraps",
+"name": "Consecrated Wraps",
+"min": 27
+},
+{
+"key": "force_staff",
+"name": "Force Staff",
+"min": 34
+},
+{
+"key": "octarine_core",
+"name": "Octarine Core",
+"min": 45
+}
+],
+"talents": [
+[
+25,
+"Sticky Bomb 1.5s Stun on Explosion"
+],
+[
+20,
+"-15s Blast Off! Cooldown"
+],
+[
+15,
+"+25% Reactive Tazer Buff and Disarm Duration"
+],
+[
+10,
+"+1 Proximity Mines Max Charges"
+]
+],
+"best": [],
+"worst": []
+},
+"4": {
+"pos": 4,
+"matches": 39,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "tango",
+"name": "Tango"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "blood_grenade",
+"name": "Blood Grenade"
+},
+{
+"key": "faerie_fire",
+"name": "Faerie Fire"
+},
+{
+"key": "circlet",
+"name": "Circlet"
+},
+{
+"key": "ward_dispenser",
+"name": "Observer and Sentry Wards"
+},
+{
+"key": "ward_dispenser",
+"name": "Observer and Sentry Wards"
+},
+{
+"key": "ward_sentry",
+"name": "Sentry Ward"
+}
+],
+"skills": [
+{
+"key": "techies_reactive_tazer",
+"name": "Reactive Tazer"
+},
+{
+"key": "techies_suicide",
+"name": "Blast Off!"
+},
+{
+"key": "techies_suicide",
+"name": "Blast Off!"
+},
+{
+"key": "techies_reactive_tazer",
+"name": "Reactive Tazer"
+},
+{
+"key": "techies_suicide",
+"name": "Blast Off!"
+},
+{
+"key": "techies_land_mines",
+"name": "Proximity Mines"
+},
+{
+"key": "techies_suicide",
+"name": "Blast Off!"
+},
+{
+"key": "techies_reactive_tazer",
+"name": "Reactive Tazer"
+},
+{
+"key": "techies_reactive_tazer",
+"name": "Reactive Tazer"
+},
+{
+"key": "techies_sticky_bomb",
+"name": "Sticky Bomb"
+}
+],
+"core": [
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 11
+},
+{
+"key": "arcane_boots",
+"name": "Arcane Boots",
+"min": 15
+}
+],
+"later": [
+{
+"key": "tranquil_boots",
+"name": "Tranquil Boots",
+"min": 14
+},
+{
+"key": "essence_distiller",
+"name": "Essence Distiller",
+"min": 20
+},
+{
+"key": "solar_crest",
+"name": "Solar Crest",
+"min": 23
+},
+{
+"key": "consecrated_wraps",
+"name": "Consecrated Wraps",
+"min": 28
+},
+{
+"key": "force_staff",
+"name": "Force Staff",
+"min": 31
+},
+{
+"key": "octarine_core",
+"name": "Octarine Core",
+"min": 37
+}
+],
+"talents": [
+[
+25,
+"Sticky Bomb 1.5s Stun on Explosion"
+],
+[
+20,
+"-15s Blast Off! Cooldown"
+],
+[
+15,
+"+25% Reactive Tazer Buff and Disarm Duration"
+],
+[
+10,
+"+1 Proximity Mines Max Charges"
+]
+],
+"best": [],
+"worst": []
+}
+},
+"grimstroke": {
+"4": {
+"pos": 4,
+"matches": 36,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "tango",
+"name": "Tango"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "blood_grenade",
+"name": "Blood Grenade"
+},
+{
+"key": "faerie_fire",
+"name": "Faerie Fire"
+},
+{
+"key": "ward_sentry",
+"name": "Sentry Ward"
+},
+{
+"key": "ward_dispenser",
+"name": "Observer and Sentry Wards"
+},
+{
+"key": "ward_dispenser",
+"name": "Observer and Sentry Wards"
+},
+{
+"key": "magic_stick",
+"name": "Magic Stick"
+}
+],
+"skills": [
+{
+"key": "grimstroke_dark_artistry",
+"name": "Stroke of Fate"
+},
+{
+"key": "grimstroke_spirit_walk",
+"name": "Ink Swell"
+},
+{
+"key": "grimstroke_dark_artistry",
+"name": "Stroke of Fate"
+},
+{
+"key": "grimstroke_ink_creature",
+"name": "Phantom's Embrace"
+},
+{
+"key": "grimstroke_dark_artistry",
+"name": "Stroke of Fate"
+},
+{
+"key": "grimstroke_soul_chain",
+"name": "Soulbind"
+},
+{
+"key": "grimstroke_dark_artistry",
+"name": "Stroke of Fate"
+},
+{
+"key": "grimstroke_ink_creature",
+"name": "Phantom's Embrace"
+},
+{
+"key": "grimstroke_ink_creature",
+"name": "Phantom's Embrace"
+},
+{
+"key": "grimstroke_ink_creature",
+"name": "Phantom's Embrace"
+}
+],
+"core": [
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 10
+},
+{
+"key": "arcane_boots",
+"name": "Arcane Boots",
+"min": 13
+},
+{
+"key": "blink",
+"name": "Blink Dagger",
+"min": 25
+}
+],
+"later": [
+{
+"key": "glimmer_cape",
+"name": "Glimmer Cape",
+"min": 30
+},
+{
+"key": "ultimate_scepter",
+"name": "Aghanim's Scepter",
+"min": 33
+}
+],
+"talents": [
+[
+25,
+"+150 Ink Swell Radius"
+],
+[
+20,
+"+70% Stroke of Fate Damage"
+],
+[
+15,
+"+25.0% Soulbind Spell Damage"
+],
+[
+10,
+"+65 Phantom's Embrace DPS"
+]
+],
+"best": [],
+"worst": []
+},
+"5": {
+"pos": 5,
+"matches": 51,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "blood_grenade",
+"name": "Blood Grenade"
+},
+{
+"key": "tango",
+"name": "Tango"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "smoke_of_deceit",
+"name": "Smoke of Deceit"
+},
+{
+"key": "ward_dispenser",
+"name": "Observer and Sentry Wards"
+},
+{
+"key": "ward_dispenser",
+"name": "Observer and Sentry Wards"
+},
+{
+"key": "faerie_fire",
+"name": "Faerie Fire"
+},
+{
+"key": "ward_sentry",
+"name": "Sentry Ward"
+}
+],
+"skills": [
+{
+"key": "grimstroke_dark_artistry",
+"name": "Stroke of Fate"
+},
+{
+"key": "grimstroke_spirit_walk",
+"name": "Ink Swell"
+},
+{
+"key": "grimstroke_spirit_walk",
+"name": "Ink Swell"
+},
+{
+"key": "grimstroke_ink_creature",
+"name": "Phantom's Embrace"
+},
+{
+"key": "grimstroke_ink_creature",
+"name": "Phantom's Embrace"
+},
+{
+"key": "grimstroke_ink_creature",
+"name": "Phantom's Embrace"
+},
+{
+"key": "grimstroke_soul_chain",
+"name": "Soulbind"
+},
+{
+"key": "grimstroke_spirit_walk",
+"name": "Ink Swell"
+},
+{
+"key": "grimstroke_spirit_walk",
+"name": "Ink Swell"
+},
+{
+"key": "grimstroke_dark_artistry",
+"name": "Stroke of Fate"
+}
+],
+"core": [
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 10
+},
+{
+"key": "arcane_boots",
+"name": "Arcane Boots",
+"min": 15
+},
+{
+"key": "blink",
+"name": "Blink Dagger",
+"min": 27
+}
+],
+"later": [
+{
+"key": "boots",
+"name": "Boots of Speed",
+"min": 7
+},
+{
+"key": "glimmer_cape",
+"name": "Glimmer Cape",
+"min": 30
+},
+{
+"key": "ultimate_scepter",
+"name": "Aghanim's Scepter",
+"min": 37
+}
+],
+"talents": [
+[
+25,
+"+150 Ink Swell Radius"
+],
+[
+20,
+"+70% Stroke of Fate Damage"
+],
+[
+15,
+"+25.0% Soulbind Spell Damage"
+],
+[
+10,
+"+65 Phantom's Embrace DPS"
+]
+],
+"best": [],
+"worst": []
+}
+},
+"winter_wyvern": {
+"5": {
+"pos": 5,
+"matches": 72,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "tango",
+"name": "Tango"
+},
+{
+"key": "blood_grenade",
+"name": "Blood Grenade"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "smoke_of_deceit",
+"name": "Smoke of Deceit"
+},
+{
+"key": "ward_sentry",
+"name": "Sentry Ward"
+},
+{
+"key": "ward_dispenser",
+"name": "Observer and Sentry Wards"
+},
+{
+"key": "ward_dispenser",
+"name": "Observer and Sentry Wards"
+},
+{
+"key": "faerie_fire",
+"name": "Faerie Fire"
+}
+],
+"skills": [
+{
+"key": "winter_wyvern_arctic_burn",
+"name": "Arctic Burn"
+},
+{
+"key": "winter_wyvern_cold_embrace",
+"name": "Cold Embrace"
+},
+{
+"key": "winter_wyvern_arctic_burn",
+"name": "Arctic Burn"
+},
+{
+"key": "winter_wyvern_splinter_blast",
+"name": "Splinter Blast"
+},
+{
+"key": "winter_wyvern_arctic_burn",
+"name": "Arctic Burn"
+},
+{
+"key": "winter_wyvern_winters_curse",
+"name": "Winter's Curse"
+},
+{
+"key": "winter_wyvern_arctic_burn",
+"name": "Arctic Burn"
+},
+{
+"key": "winter_wyvern_arctic_burn",
+"name": "Arctic Burn"
+},
+{
+"key": "winter_wyvern_splinter_blast",
+"name": "Splinter Blast"
+},
+{
+"key": "winter_wyvern_splinter_blast",
+"name": "Splinter Blast"
+}
+],
+"core": [
+{
+"key": "boots",
+"name": "Boots of Speed",
+"min": 7
+},
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 11
+},
+{
+"key": "blink",
+"name": "Blink Dagger",
+"min": 23
+}
+],
+"later": [
+{
+"key": "power_treads",
+"name": "Power Treads",
+"min": 16
+},
+{
+"key": "glimmer_cape",
+"name": "Glimmer Cape",
+"min": 29
+},
+{
+"key": "force_staff",
+"name": "Force Staff",
+"min": 35
+},
+{
+"key": "invis_sword",
+"name": "Shadow Blade",
+"min": 41
+},
+{
+"key": "aeon_disk",
+"name": "Aeon Disk",
+"min": 42
+}
+],
+"talents": [
+[
+25,
+"Splinter Blast 1s Stun"
+],
+[
+20,
+"+90 Splinter Blast Damage"
+],
+[
+15,
+"+175 Splinter Blast Shatter Radius"
+],
+[
+10,
+"+30 Damage"
+]
+],
+"best": [],
+"worst": []
+}
+},
+"ancient_apparition": {
+"5": {
+"pos": 5,
+"matches": 50,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "tango",
+"name": "Tango"
+},
+{
+"key": "blood_grenade",
+"name": "Blood Grenade"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "smoke_of_deceit",
+"name": "Smoke of Deceit"
+},
+{
+"key": "ward_sentry",
+"name": "Sentry Ward"
+},
+{
+"key": "mantle",
+"name": "Mantle of Intelligence"
+},
+{
+"key": "faerie_fire",
+"name": "Faerie Fire"
+}
+],
+"skills": [
+{
+"key": "ancient_apparition_chilling_touch",
+"name": "Chilling Touch"
+},
+{
+"key": "ancient_apparition_cold_feet",
+"name": "Cold Feet"
+},
+{
+"key": "ancient_apparition_cold_feet",
+"name": "Cold Feet"
+},
+{
+"key": "ancient_apparition_ice_vortex",
+"name": "Ice Vortex"
+},
+{
+"key": "ancient_apparition_cold_feet",
+"name": "Cold Feet"
+},
+{
+"key": "ancient_apparition_ice_blast",
+"name": "Ice Blast"
+},
+{
+"key": "ancient_apparition_cold_feet",
+"name": "Cold Feet"
+},
+{
+"key": "ancient_apparition_ice_vortex",
+"name": "Ice Vortex"
+},
+{
+"key": "ancient_apparition_ice_vortex",
+"name": "Ice Vortex"
+},
+{
+"key": "ancient_apparition_ice_vortex",
+"name": "Ice Vortex"
+}
+],
+"core": [
+{
+"key": "boots",
+"name": "Boots of Speed",
+"min": 8
+},
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 11
+}
+],
+"later": [
+{
+"key": "arcane_boots",
+"name": "Arcane Boots",
+"min": 16
+},
+{
+"key": "tranquil_boots",
+"name": "Tranquil Boots",
+"min": 16
+},
+{
+"key": "glimmer_cape",
+"name": "Glimmer Cape",
+"min": 26
+},
+{
+"key": "blink",
+"name": "Blink Dagger",
+"min": 29
+},
+{
+"key": "solar_crest",
+"name": "Solar Crest",
+"min": 31
+},
+{
+"key": "force_staff",
+"name": "Force Staff",
+"min": 39
+}
+],
+"talents": [
+[
+25,
+"+4% Ice Blast Kill Threshold"
+],
+[
+20,
+"+4s Ice Blast Frostbitten Duration"
+],
+[
+15,
+"Bone Chill Slows by 2%"
+],
+[
+10,
+"+150 Cold Feet Break Distance"
+]
+],
+"best": [],
+"worst": []
+}
+},
+"shredder": {
+"3": {
+"pos": 3,
+"matches": 52,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "gauntlets",
+"name": "Gauntlets of Strength"
+},
+{
+"key": "gauntlets",
+"name": "Gauntlets of Strength"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "tango",
+"name": "Tango"
+},
+{
+"key": "circlet",
+"name": "Circlet"
+}
+],
+"skills": [
+{
+"key": "shredder_reactive_armor",
+"name": "Reactive Armor"
+},
+{
+"key": "shredder_whirling_death",
+"name": "Whirling Death"
+},
+{
+"key": "shredder_reactive_armor",
+"name": "Reactive Armor"
+},
+{
+"key": "shredder_whirling_death",
+"name": "Whirling Death"
+},
+{
+"key": "shredder_whirling_death",
+"name": "Whirling Death"
+},
+{
+"key": "shredder_chakram",
+"name": "Chakram"
+},
+{
+"key": "shredder_whirling_death",
+"name": "Whirling Death"
+},
+{
+"key": "shredder_timber_chain",
+"name": "Timber Chain"
+},
+{
+"key": "shredder_timber_chain",
+"name": "Timber Chain"
+},
+{
+"key": "shredder_timber_chain",
+"name": "Timber Chain"
+}
+],
+"core": [
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 5
+},
+{
+"key": "phase_boots",
+"name": "Phase Boots",
+"min": 8
+},
+{
+"key": "kaya_and_sange",
+"name": "Kaya and Sange",
+"min": 17
+},
+{
+"key": "black_king_bar",
+"name": "Black King Bar",
+"min": 24
+},
+{
+"key": "blink",
+"name": "Blink Dagger",
+"min": 25
+},
+{
+"key": "heart",
+"name": "Heart of Tarrasque",
+"min": 32
+}
+],
+"later": [
+{
+"key": "sheepstick",
+"name": "Scythe of Vyse",
+"min": 42
+},
+{
+"key": "overwhelming_blink",
+"name": "Overwhelming Blink",
+"min": 45
+}
+],
+"talents": [
+[
+25,
+"+75% Timber Chain Range/Projectile Speed"
+],
+[
+20,
+"+6% Chakram Slow"
+],
+[
+15,
+"+2% Whirling Death Stat Loss"
+],
+[
+10,
+"+1.5 Mana Regen"
+]
+],
+"best": [],
+"worst": []
+}
+},
+"pangolier": {
+"3": {
+"pos": 3,
+"matches": 14,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "circlet",
+"name": "Circlet"
+},
+{
+"key": "circlet",
+"name": "Circlet"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "tango",
+"name": "Tango"
+},
+{
+"key": "magic_stick",
+"name": "Magic Stick"
+}
+],
+"skills": [
+{
+"key": "pangolier_swashbuckle",
+"name": "Swashbuckle"
+},
+{
+"key": "pangolier_shield_crash",
+"name": "Shield Crash"
+},
+{
+"key": "pangolier_shield_crash",
+"name": "Shield Crash"
+},
+{
+"key": "pangolier_swashbuckle",
+"name": "Swashbuckle"
+},
+{
+"key": "pangolier_swashbuckle",
+"name": "Swashbuckle"
+},
+{
+"key": "pangolier_shield_crash",
+"name": "Shield Crash"
+},
+{
+"key": "pangolier_swashbuckle",
+"name": "Swashbuckle"
+},
+{
+"key": "pangolier_gyroshell",
+"name": "Rolling Thunder"
+},
+{
+"key": "pangolier_shield_crash",
+"name": "Shield Crash"
+},
+{
+"key": "pangolier_lucky_shot",
+"name": "Lucky Shot"
+}
+],
+"core": [
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 5
+},
+{
+"key": "falcon_blade",
+"name": "Falcon Blade",
+"min": 7
+},
+{
+"key": "power_treads",
+"name": "Power Treads",
+"min": 10
+},
+{
+"key": "diffusal_blade",
+"name": "Diffusal Blade",
+"min": 15
+},
+{
+"key": "blink",
+"name": "Blink Dagger",
+"min": 19
+},
+{
+"key": "ultimate_scepter",
+"name": "Aghanim's Scepter",
+"min": 29
+}
+],
+"later": [
+{
+"key": "spirit_vessel",
+"name": "Spirit Vessel",
+"min": 13
+},
+{
+"key": "sphere",
+"name": "Linken's Sphere",
+"min": 25
+},
+{
+"key": "disperser",
+"name": "Disperser",
+"min": 36
+},
+{
+"key": "shivas_guard",
+"name": "Shiva's Guard",
+"min": 39
+},
+{
+"key": "nullifier",
+"name": "Nullifier",
+"min": 44
+},
+{
+"key": "abyssal_blade",
+"name": "Abyssal Blade",
+"min": 45
+},
+{
+"key": "octarine_core",
+"name": "Octarine Core",
+"min": 45
+},
+{
+"key": "basher",
+"name": "Skull Basher",
+"min": 48
+}
+],
+"talents": [
+[
+25,
+"+20% Attack Damage as Swashbuckle Damage"
+],
+[
+20,
+"-1.5s Shield Crash Cooldown"
+],
+[
+15,
+"+125 Shield Crash Barrier"
+],
+[
+10,
+"+200 Swashbuckle Slash Range"
+]
+],
+"best": [],
+"worst": []
+},
+"2": {
+"pos": 2,
+"matches": 40,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "tango",
+"name": "Tango"
+},
+{
+"key": "ward_observer",
+"name": "Observer Ward"
+}
+],
+"skills": [
+{
+"key": "pangolier_swashbuckle",
+"name": "Swashbuckle"
+},
+{
+"key": "pangolier_shield_crash",
+"name": "Shield Crash"
+},
+{
+"key": "pangolier_shield_crash",
+"name": "Shield Crash"
+},
+{
+"key": "pangolier_swashbuckle",
+"name": "Swashbuckle"
+},
+{
+"key": "pangolier_swashbuckle",
+"name": "Swashbuckle"
+},
+{
+"key": "pangolier_shield_crash",
+"name": "Shield Crash"
+},
+{
+"key": "pangolier_swashbuckle",
+"name": "Swashbuckle"
+},
+{
+"key": "pangolier_shield_crash",
+"name": "Shield Crash"
+},
+{
+"key": "pangolier_gyroshell",
+"name": "Rolling Thunder"
+},
+{
+"key": "pangolier_lucky_shot",
+"name": "Lucky Shot"
+}
+],
+"core": [
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 4
+},
+{
+"key": "power_treads",
+"name": "Power Treads",
+"min": 9
+},
+{
+"key": "diffusal_blade",
+"name": "Diffusal Blade",
+"min": 12
+},
+{
+"key": "blink",
+"name": "Blink Dagger",
+"min": 19
+},
+{
+"key": "ultimate_scepter",
+"name": "Aghanim's Scepter",
+"min": 25
+}
+],
+"later": [
+{
+"key": "basher",
+"name": "Skull Basher",
+"min": 31
+},
+{
+"key": "sphere",
+"name": "Linken's Sphere",
+"min": 33
+},
+{
+"key": "shivas_guard",
+"name": "Shiva's Guard",
+"min": 35
+},
+{
+"key": "octarine_core",
+"name": "Octarine Core",
+"min": 39
+},
+{
+"key": "disperser",
+"name": "Disperser",
+"min": 40
+}
+],
+"talents": [
+[
+25,
+"+20% Attack Damage as Swashbuckle Damage"
+],
+[
+20,
+"-1.5s Shield Crash Cooldown"
+],
+[
+15,
+"+125 Shield Crash Barrier"
+],
+[
+10,
+"+200 Swashbuckle Slash Range"
+]
+],
+"best": [],
+"worst": []
+}
+},
+"enchantress": {
+"5": {
+"pos": 5,
+"matches": 36,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "blood_grenade",
+"name": "Blood Grenade"
+},
+{
+"key": "tango",
+"name": "Tango"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "smoke_of_deceit",
+"name": "Smoke of Deceit"
+},
+{
+"key": "faerie_fire",
+"name": "Faerie Fire"
+},
+{
+"key": "ward_dispenser",
+"name": "Observer and Sentry Wards"
+},
+{
+"key": "ward_dispenser",
+"name": "Observer and Sentry Wards"
+},
+{
+"key": "ward_sentry",
+"name": "Sentry Ward"
+}
+],
+"skills": [
+{
+"key": "enchantress_natures_attendants",
+"name": "Nature's Attendants"
+},
+{
+"key": "enchantress_enchant",
+"name": "Enchant"
+},
+{
+"key": "enchantress_enchant",
+"name": "Enchant"
+},
+{
+"key": "enchantress_natures_attendants",
+"name": "Nature's Attendants"
+},
+{
+"key": "enchantress_enchant",
+"name": "Enchant"
+},
+{
+"key": "enchantress_untouchable",
+"name": "Untouchable"
+},
+{
+"key": "enchantress_enchant",
+"name": "Enchant"
+},
+{
+"key": "enchantress_natures_attendants",
+"name": "Nature's Attendants"
+},
+{
+"key": "enchantress_natures_attendants",
+"name": "Nature's Attendants"
+},
+{
+"key": "enchantress_impetus",
+"name": "Impetus"
+}
+],
+"core": [
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 8
+},
+{
+"key": "power_treads",
+"name": "Power Treads",
+"min": 23
+},
+{
+"key": "ultimate_scepter",
+"name": "Aghanim's Scepter",
+"min": 27
+}
+],
+"later": [
+{
+"key": "boots",
+"name": "Boots of Speed",
+"min": 11
+},
+{
+"key": "ancient_janggo",
+"name": "Drum of Endurance",
+"min": 16
+},
+{
+"key": "dragon_lance",
+"name": "Dragon Lance",
+"min": 30
+},
+{
+"key": "force_staff",
+"name": "Force Staff",
+"min": 32
+},
+{
+"key": "hurricane_pike",
+"name": "Hurricane Pike",
+"min": 35
+}
+],
+"talents": [
+[
+25,
+"+6.5% Impetus Damage"
+],
+[
+20,
+"+200 Health / +30 Damage for Enchantress and her units"
+],
+[
+15,
+"+30 Attack Speed for Enchantress and her units"
+],
+[
+10,
+"+5 Armor for Enchantress and her units"
+]
+],
+"best": [],
+"worst": []
+},
+"4": {
+"pos": 4,
+"matches": 13,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "blood_grenade",
+"name": "Blood Grenade"
+},
+{
+"key": "tango",
+"name": "Tango"
+},
+{
+"key": "ward_sentry",
+"name": "Sentry Ward"
+},
+{
+"key": "faerie_fire",
+"name": "Faerie Fire"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+}
+],
+"skills": [
+{
+"key": "enchantress_natures_attendants",
+"name": "Nature's Attendants"
+},
+{
+"key": "enchantress_enchant",
+"name": "Enchant"
+},
+{
+"key": "enchantress_enchant",
+"name": "Enchant"
+},
+{
+"key": "enchantress_natures_attendants",
+"name": "Nature's Attendants"
+},
+{
+"key": "enchantress_enchant",
+"name": "Enchant"
+},
+{
+"key": "enchantress_untouchable",
+"name": "Untouchable"
+},
+{
+"key": "enchantress_enchant",
+"name": "Enchant"
+},
+{
+"key": "enchantress_natures_attendants",
+"name": "Nature's Attendants"
+},
+{
+"key": "enchantress_natures_attendants",
+"name": "Nature's Attendants"
+},
+{
+"key": "enchantress_impetus",
+"name": "Impetus"
+}
+],
+"core": [
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 8
+},
+{
+"key": "ultimate_scepter",
+"name": "Aghanim's Scepter",
+"min": 25
+},
+{
+"key": "power_treads",
+"name": "Power Treads",
+"min": 27
+}
+],
+"later": [
+{
+"key": "boots",
+"name": "Boots of Speed",
+"min": 6
+},
+{
+"key": "essence_distiller",
+"name": "Essence Distiller",
+"min": 15
+},
+{
+"key": "consecrated_wraps",
+"name": "Consecrated Wraps",
+"min": 24
+},
+{
+"key": "force_staff",
+"name": "Force Staff",
+"min": 34
+},
+{
+"key": "travel_boots",
+"name": "Boots of Travel",
+"min": 35
+},
+{
+"key": "hurricane_pike",
+"name": "Hurricane Pike",
+"min": 38
+},
+{
+"key": "black_king_bar",
+"name": "Black King Bar",
+"min": 47
+}
+],
+"talents": [
+[
+25,
+"+6.5% Impetus Damage"
+],
+[
+20,
+"+200 Health / +30 Damage for Enchantress and her units"
+],
+[
+15,
+"+30 Attack Speed for Enchantress and her units"
+],
+[
+10,
+"+5 Armor for Enchantress and her units"
+]
+],
+"best": [],
+"worst": []
+}
+},
+"keeper_of_the_light": {
+"4": {
+"pos": 4,
+"matches": 12,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "tango",
+"name": "Tango"
+},
+{
+"key": "blood_grenade",
+"name": "Blood Grenade"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "faerie_fire",
+"name": "Faerie Fire"
+},
+{
+"key": "ward_dispenser",
+"name": "Observer and Sentry Wards"
+},
+{
+"key": "ward_dispenser",
+"name": "Observer and Sentry Wards"
+},
+{
+"key": "magic_stick",
+"name": "Magic Stick"
+},
+{
+"key": "ward_sentry",
+"name": "Sentry Ward"
+}
+],
+"skills": [
+{
+"key": "keeper_of_the_light_illuminate",
+"name": "Illuminate"
+},
+{
+"key": "keeper_of_the_light_chakra_magic",
+"name": "Chakra Magic"
+},
+{
+"key": "keeper_of_the_light_illuminate",
+"name": "Illuminate"
+},
+{
+"key": "keeper_of_the_light_chakra_magic",
+"name": "Chakra Magic"
+},
+{
+"key": "keeper_of_the_light_illuminate",
+"name": "Illuminate"
+},
+{
+"key": "keeper_of_the_light_spirit_form",
+"name": "Spirit Form"
+},
+{
+"key": "keeper_of_the_light_illuminate",
+"name": "Illuminate"
+},
+{
+"key": "keeper_of_the_light_chakra_magic",
+"name": "Chakra Magic"
+},
+{
+"key": "keeper_of_the_light_chakra_magic",
+"name": "Chakra Magic"
+},
+{
+"key": "keeper_of_the_light_blinding_light",
+"name": "Blinding Light"
+}
+],
+"core": [
+{
+"key": "tranquil_boots",
+"name": "Tranquil Boots",
+"min": 7
+},
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 7
+},
+{
+"key": "force_staff",
+"name": "Force Staff",
+"min": 21
+},
+{
+"key": "glimmer_cape",
+"name": "Glimmer Cape",
+"min": 31
+}
+],
+"later": [
+{
+"key": "boots",
+"name": "Boots of Speed",
+"min": 5
+},
+{
+"key": "spirit_vessel",
+"name": "Spirit Vessel",
+"min": 16
+},
+{
+"key": "essence_distiller",
+"name": "Essence Distiller",
+"min": 19
+},
+{
+"key": "travel_boots",
+"name": "Boots of Travel",
+"min": 24
+},
+{
+"key": "ultimate_scepter",
+"name": "Aghanim's Scepter",
+"min": 27
+},
+{
+"key": "sheepstick",
+"name": "Scythe of Vyse",
+"min": 39
+}
+],
+"talents": [
+[
+25,
+"Chakra Magic Strong Dispels"
+],
+[
+20,
+"+15s Spirit Form Duration"
+],
+[
+15,
+"+90 Blinding Light Damage"
+],
+[
+10,
+"+40% Blinding Light Miss"
+]
+],
+"best": [],
+"worst": []
+}
+},
+"dawnbreaker": {
+"3": {
+"pos": 3,
+"matches": 21,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "gauntlets",
+"name": "Gauntlets of Strength"
+},
+{
+"key": "gauntlets",
+"name": "Gauntlets of Strength"
+},
+{
+"key": "circlet",
+"name": "Circlet"
+},
+{
+"key": "tango",
+"name": "Tango"
+}
+],
+"skills": [
+{
+"key": "dawnbreaker_celestial_hammer",
+"name": "Celestial Hammer"
+},
+{
+"key": "dawnbreaker_fire_wreath",
+"name": "Starbreaker"
+},
+{
+"key": "dawnbreaker_celestial_hammer",
+"name": "Celestial Hammer"
+},
+{
+"key": "dawnbreaker_luminosity",
+"name": "Luminosity"
+},
+{
+"key": "dawnbreaker_celestial_hammer",
+"name": "Celestial Hammer"
+},
+{
+"key": "dawnbreaker_solar_guardian",
+"name": "Solar Guardian"
+},
+{
+"key": "dawnbreaker_celestial_hammer",
+"name": "Celestial Hammer"
+},
+{
+"key": "dawnbreaker_fire_wreath",
+"name": "Starbreaker"
+},
+{
+"key": "dawnbreaker_fire_wreath",
+"name": "Starbreaker"
+},
+{
+"key": "dawnbreaker_fire_wreath",
+"name": "Starbreaker"
+}
+],
+"core": [
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 5
+},
+{
+"key": "phase_boots",
+"name": "Phase Boots",
+"min": 9
+},
+{
+"key": "harpoon",
+"name": "Harpoon",
+"min": 23
+},
+{
+"key": "black_king_bar",
+"name": "Black King Bar",
+"min": 24
+}
+],
+"later": [
+{
+"key": "orchid",
+"name": "Orchid Malevolence",
+"min": 16
+},
+{
+"key": "heart",
+"name": "Heart of Tarrasque",
+"min": 33
+},
+{
+"key": "assault",
+"name": "Assault Cuirass",
+"min": 35
+},
+{
+"key": "skadi",
+"name": "Eye of Skadi",
+"min": 36
+},
+{
+"key": "satanic",
+"name": "Satanic",
+"min": 41
+},
+{
+"key": "nullifier",
+"name": "Nullifier",
+"min": 51
+}
+],
+"talents": [
+[
+25,
+"+80% Celestial Hammer Cast Range/Speed"
+],
+[
+20,
+"+150 Solar Guardian Radius"
+],
+[
+15,
+"+40% Celestial Hammer Trail/Hammer Damage"
+],
+[
+10,
+"Celestial Hammer Trail Grants Movement Speed to Allies"
+]
+],
+"best": [],
+"worst": []
+}
+},
+"obsidian_destroyer": {
+"1": {
+"pos": 1,
+"matches": 8,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "tango",
+"name": "Tango"
+},
+{
+"key": "circlet",
+"name": "Circlet"
+},
+{
+"key": "faerie_fire",
+"name": "Faerie Fire"
+},
+{
+"key": "magic_stick",
+"name": "Magic Stick"
+}
+],
+"skills": [
+{
+"key": "obsidian_destroyer_astral_imprisonment",
+"name": "Astral Imprisonment"
+},
+{
+"key": "obsidian_destroyer_arcane_orb",
+"name": "Arcane Orb"
+},
+{
+"key": "obsidian_destroyer_objurgation",
+"name": "Objurgation"
+},
+{
+"key": "obsidian_destroyer_arcane_orb",
+"name": "Arcane Orb"
+},
+{
+"key": "obsidian_destroyer_arcane_orb",
+"name": "Arcane Orb"
+},
+{
+"key": "obsidian_destroyer_sanity_eclipse",
+"name": "Sanity's Eclipse"
+},
+{
+"key": "obsidian_destroyer_arcane_orb",
+"name": "Arcane Orb"
+},
+{
+"key": "obsidian_destroyer_astral_imprisonment",
+"name": "Astral Imprisonment"
+},
+{
+"key": "obsidian_destroyer_objurgation",
+"name": "Objurgation"
+},
+{
+"key": "obsidian_destroyer_objurgation",
+"name": "Objurgation"
+}
+],
+"core": [
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 6
+},
+{
+"key": "power_treads",
+"name": "Power Treads",
+"min": 6
+},
+{
+"key": "blink",
+"name": "Blink Dagger",
+"min": 17
+},
+{
+"key": "hurricane_pike",
+"name": "Hurricane Pike",
+"min": 23
+},
+{
+"key": "black_king_bar",
+"name": "Black King Bar",
+"min": 32
+},
+{
+"key": "devastator",
+"name": "Parasma",
+"min": 37
+}
+],
+"later": [
+{
+"key": "hand_of_midas",
+"name": "Hand of Midas",
+"min": 10
+},
+{
+"key": "manta",
+"name": "Manta Style",
+"min": 32
+},
+{
+"key": "sphere",
+"name": "Linken's Sphere",
+"min": 39
+},
+{
+"key": "monkey_king_bar",
+"name": "Monkey King Bar",
+"min": 45
+},
+{
+"key": "disperser",
+"name": "Disperser",
+"min": 52
+},
+{
+"key": "assault",
+"name": "Assault Cuirass",
+"min": 63
+},
+{
+"key": "moon_shard",
+"name": "Moon Shard",
+"min": 69
+},
+{
+"key": "ultimate_scepter_2",
+"name": "Aghanim's Blessing",
+"min": 77
+}
+],
+"talents": [
+[
+25,
+"+1.5% Arcane Orb Damage"
+],
+[
+20,
+"-7s Objurgation Cooldown"
+],
+[
+15,
+"+0.8% of Current Mana as Movement Speed"
+],
+[
+10,
+"+200 Mana"
+]
+],
+"best": [],
+"worst": []
+},
+"2": {
+"pos": 2,
+"matches": 8,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "circlet",
+"name": "Circlet"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "ward_observer",
+"name": "Observer Ward"
+},
+{
+"key": "mantle",
+"name": "Mantle of Intelligence"
+},
+{
+"key": "mantle",
+"name": "Mantle of Intelligence"
+},
+{
+"key": "tango",
+"name": "Tango"
+}
+],
+"skills": [
+{
+"key": "obsidian_destroyer_astral_imprisonment",
+"name": "Astral Imprisonment"
+},
+{
+"key": "obsidian_destroyer_arcane_orb",
+"name": "Arcane Orb"
+},
+{
+"key": "obsidian_destroyer_astral_imprisonment",
+"name": "Astral Imprisonment"
+},
+{
+"key": "obsidian_destroyer_objurgation",
+"name": "Objurgation"
+},
+{
+"key": "obsidian_destroyer_astral_imprisonment",
+"name": "Astral Imprisonment"
+},
+{
+"key": "obsidian_destroyer_sanity_eclipse",
+"name": "Sanity's Eclipse"
+},
+{
+"key": "obsidian_destroyer_astral_imprisonment",
+"name": "Astral Imprisonment"
+},
+{
+"key": "obsidian_destroyer_arcane_orb",
+"name": "Arcane Orb"
+},
+{
+"key": "obsidian_destroyer_arcane_orb",
+"name": "Arcane Orb"
+},
+{
+"key": "obsidian_destroyer_arcane_orb",
+"name": "Arcane Orb"
+}
+],
+"core": [
+{
+"key": "power_treads",
+"name": "Power Treads",
+"min": 6
+},
+{
+"key": "blink",
+"name": "Blink Dagger",
+"min": 19
+},
+{
+"key": "hurricane_pike",
+"name": "Hurricane Pike",
+"min": 25
+}
+],
+"later": [
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 4
+},
+{
+"key": "hand_of_midas",
+"name": "Hand of Midas",
+"min": 9
+},
+{
+"key": "oblivion_staff",
+"name": "Oblivion Staff",
+"min": 10
+},
+{
+"key": "orchid",
+"name": "Orchid Malevolence",
+"min": 13
+},
+{
+"key": "witch_blade",
+"name": "Witch Blade",
+"min": 15
+},
+{
+"key": "consecrated_wraps",
+"name": "Consecrated Wraps",
+"min": 18
+},
+{
+"key": "yasha_and_kaya",
+"name": "Yasha and Kaya",
+"min": 21
+},
+{
+"key": "ultimate_scepter",
+"name": "Aghanim's Scepter",
+"min": 31
+}
+],
+"talents": [
+[
+25,
+"+1.5% Arcane Orb Damage"
+],
+[
+20,
+"+12% Astral Imprisonment Mana Capacity Steal"
+],
+[
+15,
+"+0.8% of Current Mana as Movement Speed"
+],
+[
+10,
+"+200 Mana"
+]
+],
+"best": [],
+"worst": []
+}
+},
+"monkey_king": {
+"2": {
+"pos": 2,
+"matches": 20,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "circlet",
+"name": "Circlet"
+},
+{
+"key": "ward_observer",
+"name": "Observer Ward"
+},
+{
+"key": "slippers",
+"name": "Slippers of Agility"
+},
+{
+"key": "slippers",
+"name": "Slippers of Agility"
+},
+{
+"key": "tango",
+"name": "Tango"
+}
+],
+"skills": [
+{
+"key": "monkey_king_boundless_strike",
+"name": "Boundless Strike"
+},
+{
+"key": "monkey_king_jingu_mastery",
+"name": "Jingu Mastery"
+},
+{
+"key": "monkey_king_jingu_mastery",
+"name": "Jingu Mastery"
+},
+{
+"key": "monkey_king_boundless_strike",
+"name": "Boundless Strike"
+},
+{
+"key": "monkey_king_jingu_mastery",
+"name": "Jingu Mastery"
+},
+{
+"key": "monkey_king_wukongs_command",
+"name": "Wukong's Command"
+},
+{
+"key": "monkey_king_jingu_mastery",
+"name": "Jingu Mastery"
+},
+{
+"key": "monkey_king_tree_dance",
+"name": "Tree Dance"
+},
+{
+"key": "monkey_king_boundless_strike",
+"name": "Boundless Strike"
+},
+{
+"key": "monkey_king_boundless_strike",
+"name": "Boundless Strike"
+}
+],
+"core": [
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 7
+},
+{
+"key": "power_treads",
+"name": "Power Treads",
+"min": 7
+},
+{
+"key": "harpoon",
+"name": "Harpoon",
+"min": 21
+},
+{
+"key": "black_king_bar",
+"name": "Black King Bar",
+"min": 24
+},
+{
+"key": "skadi",
+"name": "Eye of Skadi",
+"min": 37
+}
+],
+"later": [
+{
+"key": "phase_boots",
+"name": "Phase Boots",
+"min": 8
+},
+{
+"key": "diffusal_blade",
+"name": "Diffusal Blade",
+"min": 15
+},
+{
+"key": "sange_and_yasha",
+"name": "Sange and Yasha",
+"min": 20
+},
+{
+"key": "disperser",
+"name": "Disperser",
+"min": 27
+},
+{
+"key": "nullifier",
+"name": "Nullifier",
+"min": 38
+},
+{
+"key": "monkey_king_bar",
+"name": "Monkey King Bar",
+"min": 38
+},
+{
+"key": "basher",
+"name": "Skull Basher",
+"min": 42
+},
+{
+"key": "abyssal_blade",
+"name": "Abyssal Blade",
+"min": 44
+}
+],
+"talents": [
+[
+25,
+"Additional Wukong's Command Ring"
+],
+[
+20,
+"+60% Boundless Strike Critical Damage"
+],
+[
+15,
+"+110 Jingu Mastery Damage"
+],
+[
+10,
+"+0.25s Boundless Strike Stun Duration"
+]
+],
+"best": [],
+"worst": []
+},
+"1": {
+"pos": 1,
+"matches": 76,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "magic_stick",
+"name": "Magic Stick"
+},
+{
+"key": "circlet",
+"name": "Circlet"
+},
+{
+"key": "faerie_fire",
+"name": "Faerie Fire"
+},
+{
+"key": "tango",
+"name": "Tango"
+},
+{
+"key": "slippers",
+"name": "Slippers of Agility"
+}
+],
+"skills": [
+{
+"key": "monkey_king_boundless_strike",
+"name": "Boundless Strike"
+},
+{
+"key": "monkey_king_jingu_mastery",
+"name": "Jingu Mastery"
+},
+{
+"key": "monkey_king_jingu_mastery",
+"name": "Jingu Mastery"
+},
+{
+"key": "monkey_king_tree_dance",
+"name": "Tree Dance"
+},
+{
+"key": "monkey_king_tree_dance",
+"name": "Tree Dance"
+},
+{
+"key": "monkey_king_tree_dance",
+"name": "Tree Dance"
+},
+{
+"key": "monkey_king_tree_dance",
+"name": "Tree Dance"
+},
+{
+"key": "monkey_king_wukongs_command",
+"name": "Wukong's Command"
+},
+{
+"key": "monkey_king_boundless_strike",
+"name": "Boundless Strike"
+},
+{
+"key": "monkey_king_boundless_strike",
+"name": "Boundless Strike"
+}
+],
+"core": [
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 5
+},
+{
+"key": "power_treads",
+"name": "Power Treads",
+"min": 6
+},
+{
+"key": "radiance",
+"name": "Radiance",
+"min": 17
+},
+{
+"key": "ultimate_scepter",
+"name": "Aghanim's Scepter",
+"min": 23
+},
+{
+"key": "black_king_bar",
+"name": "Black King Bar",
+"min": 27
+},
+{
+"key": "skadi",
+"name": "Eye of Skadi",
+"min": 35
+}
+],
+"later": [
+{
+"key": "witch_blade",
+"name": "Witch Blade",
+"min": 33
+},
+{
+"key": "greater_crit",
+"name": "Daedalus",
+"min": 36
+},
+{
+"key": "devastator",
+"name": "Parasma",
+"min": 40
+},
+{
+"key": "ultimate_scepter_2",
+"name": "Aghanim's Blessing",
+"min": 48
+}
+],
+"talents": [
+[
+25,
+"Additional Wukong's Command Ring"
+],
+[
+20,
+"+60% Boundless Strike Critical Damage"
+],
+[
+15,
+"+110 Jingu Mastery Damage"
+],
+[
+10,
+"+200 Tree Dance Cast Range"
+]
+],
+"best": [],
+"worst": []
+},
+"4": {
+"pos": 4,
+"matches": 10,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "blood_grenade",
+"name": "Blood Grenade"
+},
+{
+"key": "tango",
+"name": "Tango"
+},
+{
+"key": "faerie_fire",
+"name": "Faerie Fire"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "ward_sentry",
+"name": "Sentry Ward"
+},
+{
+"key": "circlet",
+"name": "Circlet"
+},
+{
+"key": "ward_dispenser",
+"name": "Observer and Sentry Wards"
+},
+{
+"key": "ward_dispenser",
+"name": "Observer and Sentry Wards"
+}
+],
+"skills": [
+{
+"key": "monkey_king_boundless_strike",
+"name": "Boundless Strike"
+},
+{
+"key": "monkey_king_tree_dance",
+"name": "Tree Dance"
+},
+{
+"key": "monkey_king_tree_dance",
+"name": "Tree Dance"
+},
+{
+"key": "monkey_king_boundless_strike",
+"name": "Boundless Strike"
+},
+{
+"key": "monkey_king_tree_dance",
+"name": "Tree Dance"
+},
+{
+"key": "monkey_king_wukongs_command",
+"name": "Wukong's Command"
+},
+{
+"key": "monkey_king_tree_dance",
+"name": "Tree Dance"
+},
+{
+"key": "monkey_king_boundless_strike",
+"name": "Boundless Strike"
+},
+{
+"key": "monkey_king_boundless_strike",
+"name": "Boundless Strike"
+},
+{
+"key": "monkey_king_jingu_mastery",
+"name": "Jingu Mastery"
+}
+],
+"core": [
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 11
+},
+{
+"key": "power_treads",
+"name": "Power Treads",
+"min": 17
+}
+],
+"later": [
+{
+"key": "boots",
+"name": "Boots of Speed",
+"min": 17
+},
+{
+"key": "cyclone",
+"name": "Eul's Scepter of Divinity",
+"min": 28
+},
+{
+"key": "harpoon",
+"name": "Harpoon",
+"min": 29
+},
+{
+"key": "consecrated_wraps",
+"name": "Consecrated Wraps",
+"min": 38
+},
+{
+"key": "ristuls_devotion",
+"name": "Ristul's Devotion",
+"min": 41
+},
+{
+"key": "skadi",
+"name": "Eye of Skadi",
+"min": 51
+}
+],
+"talents": [
+[
+25,
+"Additional Wukong's Command Ring"
+],
+[
+20,
+"+60% Boundless Strike Critical Damage"
+],
+[
+15,
+"+110 Jingu Mastery Damage"
+],
+[
+10,
+"+0.25s Boundless Strike Stun Duration"
+]
+],
+"best": [],
+"worst": []
+}
+},
+"batrider": {
+"3": {
+"pos": 3,
+"matches": 29,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "circlet",
+"name": "Circlet"
+},
+{
+"key": "circlet",
+"name": "Circlet"
+},
+{
+"key": "tango",
+"name": "Tango"
+},
+{
+"key": "faerie_fire",
+"name": "Faerie Fire"
+}
+],
+"skills": [
+{
+"key": "batrider_sticky_napalm",
+"name": "Sticky Napalm"
+},
+{
+"key": "batrider_flamebreak",
+"name": "Flamebreak"
+},
+{
+"key": "batrider_sticky_napalm",
+"name": "Sticky Napalm"
+},
+{
+"key": "batrider_firefly",
+"name": "Firefly"
+},
+{
+"key": "batrider_firefly",
+"name": "Firefly"
+},
+{
+"key": "batrider_firefly",
+"name": "Firefly"
+},
+{
+"key": "batrider_firefly",
+"name": "Firefly"
+},
+{
+"key": "batrider_flaming_lasso",
+"name": "Flaming Lasso"
+},
+{
+"key": "batrider_sticky_napalm",
+"name": "Sticky Napalm"
+},
+{
+"key": "batrider_sticky_napalm",
+"name": "Sticky Napalm"
+}
+],
+"core": [
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 6
+},
+{
+"key": "tranquil_boots",
+"name": "Tranquil Boots",
+"min": 7
+},
+{
+"key": "ancient_janggo",
+"name": "Drum of Endurance",
+"min": 10
+},
+{
+"key": "blink",
+"name": "Blink Dagger",
+"min": 15
+},
+{
+"key": "black_king_bar",
+"name": "Black King Bar",
+"min": 24
+}
+],
+"later": [
+{
+"key": "force_staff",
+"name": "Force Staff",
+"min": 21
+},
+{
+"key": "boots_of_bearing",
+"name": "Boots of Bearing",
+"min": 25
+},
+{
+"key": "hurricane_pike",
+"name": "Hurricane Pike",
+"min": 34
+},
+{
+"key": "sphere",
+"name": "Linken's Sphere",
+"min": 36
+},
+{
+"key": "witch_blade",
+"name": "Witch Blade",
+"min": 38
+}
+],
+"talents": [
+[
+25,
+"Flamebreak applies 3 Sticky Napalm Stacks"
+],
+[
+20,
+"Attacks apply 1 Stack of Sticky Napalm"
+],
+[
+15,
+"+30 Firefly Damage Per Second"
+],
+[
+10,
+"+1s Smoldering Resin Duration"
+]
+],
+"best": [],
+"worst": []
+},
+"2": {
+"pos": 2,
+"matches": 27,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "tango",
+"name": "Tango"
+},
+{
+"key": "ward_observer",
+"name": "Observer Ward"
+}
+],
+"skills": [
+{
+"key": "batrider_sticky_napalm",
+"name": "Sticky Napalm"
+},
+{
+"key": "batrider_sticky_napalm",
+"name": "Sticky Napalm"
+},
+{
+"key": "batrider_flamebreak",
+"name": "Flamebreak"
+},
+{
+"key": "batrider_firefly",
+"name": "Firefly"
+},
+{
+"key": "batrider_firefly",
+"name": "Firefly"
+},
+{
+"key": "batrider_flaming_lasso",
+"name": "Flaming Lasso"
+},
+{
+"key": "batrider_firefly",
+"name": "Firefly"
+},
+{
+"key": "batrider_firefly",
+"name": "Firefly"
+},
+{
+"key": "batrider_sticky_napalm",
+"name": "Sticky Napalm"
+},
+{
+"key": "batrider_sticky_napalm",
+"name": "Sticky Napalm"
+}
+],
+"core": [
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 5
+},
+{
+"key": "blink",
+"name": "Blink Dagger",
+"min": 12
+},
+{
+"key": "black_king_bar",
+"name": "Black King Bar",
+"min": 24
+},
+{
+"key": "hurricane_pike",
+"name": "Hurricane Pike",
+"min": 26
+}
+],
+"later": [
+{
+"key": "power_treads",
+"name": "Power Treads",
+"min": 8
+},
+{
+"key": "travel_boots",
+"name": "Boots of Travel",
+"min": 16
+},
+{
+"key": "boots_of_bearing",
+"name": "Boots of Bearing",
+"min": 25
+},
+{
+"key": "witch_blade",
+"name": "Witch Blade",
+"min": 31
+}
+],
+"talents": [
+[
+25,
+"Flamebreak applies 3 Sticky Napalm Stacks"
+],
+[
+20,
+"Attacks apply 1 Stack of Sticky Napalm"
+],
+[
+15,
+"+30 Firefly Damage Per Second"
+],
+[
+10,
+"+1s Smoldering Resin Duration"
+]
+],
+"best": [],
+"worst": []
+},
+"4": {
+"pos": 4,
+"matches": 22,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "tango",
+"name": "Tango"
+},
+{
+"key": "blood_grenade",
+"name": "Blood Grenade"
+},
+{
+"key": "faerie_fire",
+"name": "Faerie Fire"
+},
+{
+"key": "ward_dispenser",
+"name": "Observer and Sentry Wards"
+},
+{
+"key": "ward_dispenser",
+"name": "Observer and Sentry Wards"
+},
+{
+"key": "circlet",
+"name": "Circlet"
+}
+],
+"skills": [
+{
+"key": "batrider_sticky_napalm",
+"name": "Sticky Napalm"
+},
+{
+"key": "batrider_flamebreak",
+"name": "Flamebreak"
+},
+{
+"key": "batrider_sticky_napalm",
+"name": "Sticky Napalm"
+},
+{
+"key": "batrider_firefly",
+"name": "Firefly"
+},
+{
+"key": "batrider_firefly",
+"name": "Firefly"
+},
+{
+"key": "batrider_flaming_lasso",
+"name": "Flaming Lasso"
+},
+{
+"key": "batrider_firefly",
+"name": "Firefly"
+},
+{
+"key": "batrider_firefly",
+"name": "Firefly"
+},
+{
+"key": "batrider_sticky_napalm",
+"name": "Sticky Napalm"
+},
+{
+"key": "batrider_sticky_napalm",
+"name": "Sticky Napalm"
+}
+],
+"core": [
+{
+"key": "tranquil_boots",
+"name": "Tranquil Boots",
+"min": 9
+},
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 10
+},
+{
+"key": "blink",
+"name": "Blink Dagger",
+"min": 17
+},
+{
+"key": "force_staff",
+"name": "Force Staff",
+"min": 27
+}
+],
+"later": [
+{
+"key": "boots",
+"name": "Boots of Speed",
+"min": 7
+},
+{
+"key": "consecrated_wraps",
+"name": "Consecrated Wraps",
+"min": 23
+},
+{
+"key": "black_king_bar",
+"name": "Black King Bar",
+"min": 40
+},
+{
+"key": "ultimate_scepter",
+"name": "Aghanim's Scepter",
+"min": 41
+}
+],
+"talents": [
+[
+25,
+"Flamebreak applies 3 Sticky Napalm Stacks"
+],
+[
+20,
+"Attacks apply 1 Stack of Sticky Napalm"
+],
+[
+15,
+"+30 Firefly Damage Per Second"
+],
+[
+10,
+"+5% Firefly Max Movement Speed Bonus"
+]
+],
+"best": [],
+"worst": []
+},
+"1": {
+"pos": 1,
+"matches": 21,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "circlet",
+"name": "Circlet"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "faerie_fire",
+"name": "Faerie Fire"
+},
+{
+"key": "tango",
+"name": "Tango"
+},
+{
+"key": "magic_stick",
+"name": "Magic Stick"
+}
+],
+"skills": [
+{
+"key": "batrider_flamebreak",
+"name": "Flamebreak"
+},
+{
+"key": "batrider_sticky_napalm",
+"name": "Sticky Napalm"
+},
+{
+"key": "batrider_sticky_napalm",
+"name": "Sticky Napalm"
+},
+{
+"key": "batrider_firefly",
+"name": "Firefly"
+},
+{
+"key": "batrider_firefly",
+"name": "Firefly"
+},
+{
+"key": "batrider_firefly",
+"name": "Firefly"
+},
+{
+"key": "batrider_firefly",
+"name": "Firefly"
+},
+{
+"key": "batrider_flaming_lasso",
+"name": "Flaming Lasso"
+},
+{
+"key": "batrider_sticky_napalm",
+"name": "Sticky Napalm"
+},
+{
+"key": "batrider_sticky_napalm",
+"name": "Sticky Napalm"
+}
+],
+"core": [
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 6
+},
+{
+"key": "power_treads",
+"name": "Power Treads",
+"min": 7
+},
+{
+"key": "hurricane_pike",
+"name": "Hurricane Pike",
+"min": 16
+},
+{
+"key": "witch_blade",
+"name": "Witch Blade",
+"min": 20
+},
+{
+"key": "black_king_bar",
+"name": "Black King Bar",
+"min": 26
+},
+{
+"key": "blink",
+"name": "Blink Dagger",
+"min": 29
+}
+],
+"later": [
+{
+"key": "sphere",
+"name": "Linken's Sphere",
+"min": 37
+}
+],
+"talents": [
+[
+25,
+"Flamebreak applies 3 Sticky Napalm Stacks"
+],
+[
+20,
+"Attacks apply 1 Stack of Sticky Napalm"
+],
+[
+15,
+"+30 Firefly Damage Per Second"
+],
+[
+10,
+"+1s Smoldering Resin Duration"
+]
+],
+"best": [],
+"worst": []
+}
+},
+"hoodwink": {
+"4": {
+"pos": 4,
+"matches": 46,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "tango",
+"name": "Tango"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "blood_grenade",
+"name": "Blood Grenade"
+},
+{
+"key": "faerie_fire",
+"name": "Faerie Fire"
+},
+{
+"key": "ward_dispenser",
+"name": "Observer and Sentry Wards"
+},
+{
+"key": "ward_dispenser",
+"name": "Observer and Sentry Wards"
+},
+{
+"key": "circlet",
+"name": "Circlet"
+}
+],
+"skills": [
+{
+"key": "hoodwink_bushwhack",
+"name": "Bushwhack"
+},
+{
+"key": "hoodwink_acorn_shot",
+"name": "Acorn Shot"
+},
+{
+"key": "hoodwink_bushwhack",
+"name": "Bushwhack"
+},
+{
+"key": "hoodwink_acorn_shot",
+"name": "Acorn Shot"
+},
+{
+"key": "hoodwink_bushwhack",
+"name": "Bushwhack"
+},
+{
+"key": "hoodwink_sharpshooter",
+"name": "Sharpshooter"
+},
+{
+"key": "hoodwink_bushwhack",
+"name": "Bushwhack"
+},
+{
+"key": "hoodwink_acorn_shot",
+"name": "Acorn Shot"
+},
+{
+"key": "hoodwink_acorn_shot",
+"name": "Acorn Shot"
+},
+{
+"key": "hoodwink_scurry",
+"name": "Scurry"
+}
+],
+"core": [
+{
+"key": "boots",
+"name": "Boots of Speed",
+"min": 6
+},
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 9
+},
+{
+"key": "essence_distiller",
+"name": "Essence Distiller",
+"min": 17
+},
+{
+"key": "blink",
+"name": "Blink Dagger",
+"min": 28
+}
+],
+"later": [
+{
+"key": "arcane_boots",
+"name": "Arcane Boots",
+"min": 13
+},
+{
+"key": "consecrated_wraps",
+"name": "Consecrated Wraps",
+"min": 26
+},
+{
+"key": "force_staff",
+"name": "Force Staff",
+"min": 28
+},
+{
+"key": "glimmer_cape",
+"name": "Glimmer Cape",
+"min": 33
+},
+{
+"key": "sheepstick",
+"name": "Scythe of Vyse",
+"min": 43
+}
+],
+"talents": [
+[
+25,
+"2 Acorn Shot Charges"
+],
+[
+20,
+"Sharpshooter Provides Vision While Charging"
+],
+[
+15,
+"+1 Scurry Ability Charge"
+],
+[
+10,
+"+200 Health"
+]
+],
+"best": [],
+"worst": []
+},
+"5": {
+"pos": 5,
+"matches": 12,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "blood_grenade",
+"name": "Blood Grenade"
+},
+{
+"key": "tango",
+"name": "Tango"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "smoke_of_deceit",
+"name": "Smoke of Deceit"
+},
+{
+"key": "faerie_fire",
+"name": "Faerie Fire"
+},
+{
+"key": "circlet",
+"name": "Circlet"
+},
+{
+"key": "ward_sentry",
+"name": "Sentry Ward"
+},
+{
+"key": "ward_dispenser",
+"name": "Observer and Sentry Wards"
+}
+],
+"skills": [
+{
+"key": "hoodwink_bushwhack",
+"name": "Bushwhack"
+},
+{
+"key": "hoodwink_acorn_shot",
+"name": "Acorn Shot"
+},
+{
+"key": "hoodwink_acorn_shot",
+"name": "Acorn Shot"
+},
+{
+"key": "hoodwink_bushwhack",
+"name": "Bushwhack"
+},
+{
+"key": "hoodwink_acorn_shot",
+"name": "Acorn Shot"
+},
+{
+"key": "hoodwink_sharpshooter",
+"name": "Sharpshooter"
+},
+{
+"key": "hoodwink_acorn_shot",
+"name": "Acorn Shot"
+},
+{
+"key": "hoodwink_bushwhack",
+"name": "Bushwhack"
+},
+{
+"key": "hoodwink_bushwhack",
+"name": "Bushwhack"
+},
+{
+"key": "hoodwink_scurry",
+"name": "Scurry"
+}
+],
+"core": [
+{
+"key": "boots",
+"name": "Boots of Speed",
+"min": 6
+},
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 10
+},
+{
+"key": "arcane_boots",
+"name": "Arcane Boots",
+"min": 16
+},
+{
+"key": "essence_distiller",
+"name": "Essence Distiller",
+"min": 16
+},
+{
+"key": "blink",
+"name": "Blink Dagger",
+"min": 30
+}
+],
+"later": [
+{
+"key": "solar_crest",
+"name": "Solar Crest",
+"min": 22
+},
+{
+"key": "glimmer_cape",
+"name": "Glimmer Cape",
+"min": 32
+},
+{
+"key": "force_staff",
+"name": "Force Staff",
+"min": 34
+}
+],
+"talents": [
+[
+20,
+"+2 Acorn Shot Bounces"
+],
+[
+15,
+"+1 Scurry Ability Charge"
+],
+[
+10,
+"+200 Health"
+]
+],
+"best": [],
+"worst": []
+}
+},
+"brewmaster": {
+"3": {
+"pos": 3,
+"matches": 89,
+"patch": "7.42",
+"source": "pro",
+"start": [
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "circlet",
+"name": "Circlet"
+},
+{
+"key": "circlet",
+"name": "Circlet"
+},
+{
+"key": "tango",
+"name": "Tango"
+},
+{
+"key": "faerie_fire",
+"name": "Faerie Fire"
+}
+],
+"skills": [
+{
+"key": "brewmaster_thunder_clap",
+"name": "Thunder Clap"
+},
+{
+"key": "brewmaster_drunken_brawler",
+"name": "Drunken Brawler"
+},
+{
+"key": "brewmaster_thunder_clap",
+"name": "Thunder Clap"
+},
+{
+"key": "brewmaster_drunken_brawler",
+"name": "Drunken Brawler"
+},
+{
+"key": "brewmaster_thunder_clap",
+"name": "Thunder Clap"
+},
+{
+"key": "brewmaster_primal_split",
+"name": "Primal Split"
+},
+{
+"key": "brewmaster_thunder_clap",
+"name": "Thunder Clap"
+},
+{
+"key": "brewmaster_drunken_brawler",
+"name": "Drunken Brawler"
+},
+{
+"key": "brewmaster_drunken_brawler",
+"name": "Drunken Brawler"
+},
+{
+"key": "brewmaster_cinder_brew",
+"name": "Cinder Brew"
+}
+],
+"core": [
+{
+"key": "magic_wand",
+"name": "Magic Wand",
+"min": 6
+},
+{
+"key": "phase_boots",
+"name": "Phase Boots",
+"min": 8
+},
+{
+"key": "hand_of_midas",
+"name": "Hand of Midas",
+"min": 13
+},
+{
+"key": "ultimate_scepter",
+"name": "Aghanim's Scepter",
+"min": 21
+},
+{
+"key": "blink",
+"name": "Blink Dagger",
+"min": 25
+},
+{
+"key": "assault",
+"name": "Assault Cuirass",
+"min": 34
+}
+],
+"later": [
+{
+"key": "boots",
+"name": "Boots of Speed",
+"min": 4
+},
+{
+"key": "spirit_vessel",
+"name": "Spirit Vessel",
+"min": 12
+},
+{
+"key": "orchid",
+"name": "Orchid Malevolence",
+"min": 15
+},
+{
+"key": "vladmir",
+"name": "Vladmir's Offering",
+"min": 29
+},
+{
+"key": "aeon_disk",
+"name": "Aeon Disk",
+"min": 36
+},
+{
+"key": "ristuls_devotion",
+"name": "Ristul's Devotion",
+"min": 37
+},
+{
+"key": "black_king_bar",
+"name": "Black King Bar",
+"min": 39
+},
+{
+"key": "refresher",
+"name": "Refresher Orb",
+"min": 40
+}
+],
+"talents": [
+[
+25,
+"1.5x Drunken Brawler Stance Bonuses"
+],
+[
+20,
+"+110 Attack Speed"
+],
+[
+15,
+"+600 Brewlings Health"
+],
+[
+10,
+"+2/1s Drunken Brawler Brew Up / Extend Duration"
+]
+],
+"best": [],
+"worst": []
+}
 }
 }
