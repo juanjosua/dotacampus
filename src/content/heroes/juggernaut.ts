@@ -29,8 +29,8 @@ const hero: HeroInput = {
       takeaway: "Spin when the enemy is already committed in melee range, not to chase. Blade Fury is your escape too, so keep mana for it.",
       meta: { patch: "7.42", evergreen: true, lastUpdated: "2026-12-18" },
       steps: [
-        { title: "Wait for them to come close", text: "Let the enemy offlaner walk into you for a hit.", tokens: [{ id: "j", kind: "ally", hero: "juggernaut", at: [70, 92] }, { id: "e3", kind: "enemy", hero: "axe", at: [76, 90] }, { id: "s5", kind: "ally", label: "5", at: [66, 88] }] },
-        { title: "Spin and stick", text: "Spin on them. Your support adds a stun. Stay on top of them until Blade Fury ends.", tokens: [{ id: "j", kind: "ally", hero: "juggernaut", at: [75, 90] }], focus: [76, 90] },
+        { title: "Wait for them to come close", text: "Let the enemy offlaner walk into you for a hit.", tokens: [{ id: "j", kind: "ally", hero: "juggernaut", at: [78, 80.9] }, { id: "e3", kind: "enemy", hero: "axe", at: [82, 72.7] }, { id: "s5", kind: "ally", label: "5", at: [77.7, 81.1] }] },
+        { title: "Spin and stick", text: "Spin on them. Your support adds a stun. Stay on top of them until Blade Fury ends.", tokens: [{ id: "j", kind: "ally", hero: "juggernaut", at: [81, 73.3] }], focus: [82, 72.7] },
       ],
     },
     {
@@ -40,8 +40,8 @@ const hero: HeroInput = {
       takeaway: "Omnislash is strongest on an isolated target. Wait for enemy creeps and summons to die, or find the hero standing apart.",
       meta: { patch: "7.42", evergreen: true, lastUpdated: "2026-12-18" },
       steps: [
-        { title: "Look for isolation", text: "Most enemies are clumped with creeps. Their Pos 5 stands apart.", tokens: [{ id: "j", kind: "ally", hero: "juggernaut", at: [42, 56] }, { id: "e5", kind: "enemy", hero: "crystal_maiden", at: [58, 42] }, { id: "ec", kind: "enemyCreeps", at: [52, 48] }, { id: "e1", kind: "enemy", label: "1", at: [53, 50] }] },
-        { title: "Slash the support", text: "Every slash hits the support. Then your team cleans up the rest.", tokens: [{ id: "j", kind: "ally", hero: "juggernaut", at: [57, 44] }], arrows: [{ from: [42, 56], to: [57, 44] }], focus: [58, 42] },
+        { title: "Look for isolation", text: "Most enemies are clumped with creeps. Their Pos 5 stands apart.", tokens: [{ id: "j", kind: "ally", hero: "juggernaut", at: [42.5, 53.5] }, { id: "e5", kind: "enemy", hero: "crystal_maiden", at: [50, 48] }, { id: "ec", kind: "enemyCreeps", at: [48.5, 49.5] }, { id: "e1", kind: "enemy", label: "1", at: [49.5, 51.5] }] },
+        { title: "Slash the support", text: "Every slash hits the support. Then your team cleans up the rest.", tokens: [{ id: "j", kind: "ally", hero: "juggernaut", at: [50.5, 48.7] }], arrows: [{ from: [42.5, 53.5], to: [50.5, 48.7] }], focus: [50, 48] },
       ],
     },
   ],

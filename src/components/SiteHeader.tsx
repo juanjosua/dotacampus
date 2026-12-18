@@ -20,6 +20,9 @@ export function SiteHeader({ lang }: { lang: Lang }) {
           <Link href={href(lang, "/heroes/")} className="rounded-full px-3 py-1.5 transition hover:bg-white/5 hover:text-white">
             {t.navHeroes}
           </Link>
+          <Link href={href(lang, "/map/")} className="rounded-full px-3 py-1.5 transition hover:bg-white/5 hover:text-white">
+            {t.navMap}
+          </Link>
         </nav>
         <div className="ml-auto flex items-center gap-2">
           <span

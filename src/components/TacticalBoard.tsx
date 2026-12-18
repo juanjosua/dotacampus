@@ -3,7 +3,8 @@
 import { useEffect, useId, useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { Scenario, Token } from "@/schemas/guide.schema";
-import { POI, pt } from "@/lib/map";
+import { pt } from "@/lib/map";
+import { MapBase } from "./MapBase";
 import { fill } from "@/i18n/fill";
 import type { UIStrings } from "@/i18n";
 
@@ -241,68 +242,6 @@ function TokenShape({ t, uid }: { t: Token; uid: string }) {
   );
 }
 
-const Tower = ({ at, side }: { at: string; side: "rad" | "dire" }) => {
-  const [x, y] = POI[at];
-  return <rect x={x - 1} y={y - 1} width="2" height="2" rx=".4" transform={`rotate(45 ${x} ${y})`} fill={side === "rad" ? "#c9952f" : "#a3271f"} />;
-};
-
-function MapBase({ uid }: { uid: string }) {
-  const towers = Object.keys(POI).filter((k) => /T\d$/.test(k));
-  return (
-    <g>
-      <defs>
-        <linearGradient id={`${uid}-sides`} x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0" stopColor="#f2b33d" stopOpacity=".10" />
-          <stop offset=".48" stopColor="#f2b33d" stopOpacity="0" />
-          <stop offset=".52" stopColor="#9e1f1f" stopOpacity="0" />
-          <stop offset="1" stopColor="#9e1f1f" stopOpacity=".22" />
-        </linearGradient>
-        <pattern id={`${uid}-grid`} width="5" height="5" patternUnits="userSpaceOnUse">
-          <path d="M5 0H0V5" fill="none" stroke="#fff" strokeOpacity=".035" strokeWidth=".15" />
-        </pattern>
-      </defs>
-      <rect width="100" height="100" fill={`url(#${uid}-sides)`} />
-      <rect width="100" height="100" fill={`url(#${uid}-grid)`} />
-      {/* river */}
-      <path d="M0 16 C30 32 66 70 84 100" fill="none" stroke="#3b3d44" strokeOpacity=".75" strokeWidth="7" strokeLinecap="round" />
-      <path d="M0 16 C30 32 66 70 84 100" fill="none" stroke="#a3a5ae" strokeOpacity=".3" strokeWidth=".4" strokeDasharray="2 2" />
-      {/* lanes */}
-      <g fill="none" stroke="#fff" strokeOpacity=".09" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M11 80 L8 12 Q8 8 12 8 L80 10" />
-        <path d="M20 90 L88 92 Q92 92 92 88 L90 20" />
-        <path d="M21 79 L79 21" />
-      </g>
-      {/* bases */}
-      <circle cx="13" cy="87" r="11" fill="#f2b33d" opacity=".08" />
-      <circle cx="87" cy="13" r="11" fill="#9e1f1f" opacity=".18" />
-      <path d="M13 83.5 L16.5 87 L13 90.5 L9.5 87z" fill="#f2b33d" opacity=".85" />
-      <path d="M87 9.5 L90.5 13 L87 16.5 L83.5 13z" fill="#e3402a" opacity=".85" />
-      {towers.map((k) => (
-        <Tower key={k} at={k} side={k.startsWith("rad") ? "rad" : "dire"} />
-      ))}
-      {/* objectives */}
-      {(["roshTop", "roshBot"] as const).map((k) => (
-        <g key={k} transform={`translate(${POI[k].join(" ")})`}>
-          <circle r="2.6" fill="#121114" stroke="#f58220" strokeOpacity=".75" strokeWidth=".35" />
-          <text textAnchor="middle" dominantBaseline="central" fontSize="2.2" fill="#f58220" fontWeight="700">R</text>
-        </g>
-      ))}
-      {(["tormentorSE", "tormentorNW"] as const).map((k) => (
-        <g key={k} transform={`translate(${POI[k].join(" ")})`}>
-          <path d="M0 -2.4 L2.4 0 L0 2.4 L-2.4 0z" fill="#121114" stroke="#a3a5ae" strokeOpacity=".8" strokeWidth=".35" />
-          <circle r=".7" fill="#a3a5ae" />
-        </g>
-      ))}
-      {(["lotusTop", "lotusBot"] as const).map((k) => (
-        <circle key={k} cx={POI[k][0]} cy={POI[k][1]} r="1.3" fill="#f58220" opacity=".4" />
-      ))}
-      {(["runeTop", "runeBot"] as const).map((k) => (
-        <circle key={k} cx={POI[k][0]} cy={POI[k][1]} r="1.1" fill="none" stroke="#fff1d6" strokeWidth=".4" />
-      ))}
-    </g>
-  );
-}
-
 function Legend({ t }: { t: UIStrings }) {
   const items: [string, string][] = [
     ["#ffd98a", t.legendAlly],
@@ -310,6 +249,7 @@ function Legend({ t }: { t: UIStrings }) {
     ["#f58220", t.legendRosh],
     ["#fff1d6", t.legendWard],
     ["#a3a5ae", t.legendTormentor],
+    ["#6fa8dc", t.legendCamp],
   ];
   return (
     <div className="flex flex-wrap gap-x-3 gap-y-1 border-t border-line px-3 py-2 text-[10px] text-muted">

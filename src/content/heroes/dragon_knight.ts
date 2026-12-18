@@ -28,8 +28,8 @@ const hero: HeroInput = {
       takeaway: "Use dragon form to push quickly while enemies are not around. Towers are your best reward.",
       meta: { patch: "7.42", evergreen: true, lastUpdated: "2026-12-18" },
       steps: [
-        { title: "Push mid", text: "Hit the wave and tower in dragon form.", tokens: [{ id: "dk", kind: "ally", hero: "dragon_knight", at: [56, 44] }, { id: "w", kind: "allyCreeps", at: [58, 42] }], focus: "direMidT1" },
-        { title: "Retreat on sight", text: "If enemies show up, go back. The tower damage is already done.", tokens: [{ id: "dk", kind: "ally", hero: "dragon_knight", at: [46, 54] }, { id: "e4", kind: "enemy", label: "4", at: [62, 36] }], arrows: [{ from: [56, 44], to: [46, 54], dashed: true }] },
+        { title: "Push mid", text: "Hit the wave and tower in dragon form.", tokens: [{ id: "dk", kind: "ally", hero: "dragon_knight", at: [50.1, 48.1] }, { id: "w", kind: "allyCreeps", at: [50, 48] }], focus: "direMidT1" },
+        { title: "Retreat on sight", text: "If enemies show up, go back. The tower damage is already done.", tokens: [{ id: "dk", kind: "ally", hero: "dragon_knight", at: [43.5, 54.5] }, { id: "e4", kind: "enemy", label: "4", at: [53.7, 42.5] }], arrows: [{ from: [50.1, 48.1], to: [43.5, 54.5], dashed: true }] },
       ],
     },
     {
@@ -39,8 +39,8 @@ const hero: HeroInput = {
       takeaway: "DK wins long trades thanks to armor and regen. Trade when you have the advantage, but don't overcommit.",
       meta: { patch: "7.42", evergreen: true, lastUpdated: "2026-12-18" },
       steps: [
-        { title: "Trade hits", text: "Stand your ground; you win long exchanges.", tokens: [{ id: "dk", kind: "ally", hero: "dragon_knight", at: [48, 52] }, { id: "em", kind: "enemy", label: "2", at: [52, 48] }] },
-        { title: "Stun when they flee", text: "Use Dragon Tail when they try to escape.", tokens: [{ id: "dk", kind: "ally", hero: "dragon_knight", at: [51, 49] }], focus: [52, 48] },
+        { title: "Trade hits", text: "Stand your ground; you win long exchanges.", tokens: [{ id: "dk", kind: "ally", hero: "dragon_knight", at: [44.6, 53.4] }, { id: "em", kind: "enemy", label: "2", at: [48.5, 49.5] }] },
+        { title: "Stun when they flee", text: "Use Dragon Tail when they try to escape.", tokens: [{ id: "dk", kind: "ally", hero: "dragon_knight", at: [47.5, 50.5] }], focus: [48.5, 49.5] },
       ],
     },
   ],

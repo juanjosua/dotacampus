@@ -28,8 +28,8 @@ const hero: HeroInput = {
       takeaway: "Blink in when you can hit at least two heroes and your team is close behind. A lone call with no follow-up is a dead Axe.",
       meta: { patch: "7.42", evergreen: true, lastUpdated: "2026-12-18" },
       steps: [
-        { title: "Wait in the fog", text: "Hide in trees until enemies stand close together.", tokens: [{ id: "ax", kind: "ally", hero: "axe", at: [46, 30] }, { id: "e1", kind: "enemy", label: "1", at: [56, 20] }, { id: "e4", kind: "enemy", label: "4", at: [58, 18] }, { id: "a2", kind: "ally", label: "2", at: [44, 34] }] },
-        { title: "Blink and call", text: "Blink into the middle and call. Your team follows.", tokens: [{ id: "ax", kind: "ally", hero: "axe", at: [57, 19] }, { id: "a2", kind: "ally", label: "2", at: [52, 24] }], arrows: [{ from: [46, 30], to: [57, 19] }], focus: [57, 19] },
+        { title: "Wait in the fog", text: "Hide in trees until enemies stand close together.", tokens: [{ id: "ax", kind: "ally", hero: "axe", at: [40.2, 34.7] }, { id: "e1", kind: "enemy", label: "1", at: [51.2, 26.9] }, { id: "e4", kind: "enemy", label: "4", at: [51.6, 25] }, { id: "a2", kind: "ally", label: "2", at: [41.1, 37.2] }] },
+        { title: "Blink and call", text: "Blink into the middle and call. Your team follows.", tokens: [{ id: "ax", kind: "ally", hero: "axe", at: [51.5, 26] }, { id: "a2", kind: "ally", label: "2", at: [47.2, 30.8] }], arrows: [{ from: [40.2, 34.7], to: [51.5, 26] }], focus: [51.5, 26] },
       ],
     },
     {
@@ -39,8 +39,8 @@ const hero: HeroInput = {
       takeaway: "Culling Blade kills heroes under its threshold instantly. Use it to finish low enemies and gain speed for your team.",
       meta: { patch: "7.42", evergreen: true, lastUpdated: "2026-12-18" },
       steps: [
-        { title: "Watch health bars", text: "The enemy support is under the Culling Blade threshold.", tokens: [{ id: "ax", kind: "ally", hero: "axe", at: [50, 50] }, { id: "e5", kind: "enemy", label: "5", at: [56, 46] }] },
-        { title: "Execute", text: "Cull and chase the next target with the speed buff.", tokens: [{ id: "ax", kind: "ally", hero: "axe", at: [55, 47] }], focus: [56, 46] },
+        { title: "Watch health bars", text: "The enemy support is under the Culling Blade threshold.", tokens: [{ id: "ax", kind: "ally", hero: "axe", at: [46.5, 51.5] }, { id: "e5", kind: "enemy", label: "5", at: [51.2, 48.9] }] },
+        { title: "Execute", text: "Cull and chase the next target with the speed buff.", tokens: [{ id: "ax", kind: "ally", hero: "axe", at: [51, 49] }], focus: [51.2, 48.9] },
       ],
     },
   ],

@@ -28,8 +28,8 @@ const hero: HeroInput = {
       takeaway: "Hex the hero who decides the fight: initiators before they act, carries before they hit.",
       meta: { patch: "7.42", evergreen: true, lastUpdated: "2026-12-18" },
       steps: [
-        { title: "Initiator comes in", text: "Enemy Axe blinks in.", tokens: [{ id: "li", kind: "ally", hero: "lion", at: [44, 60] }, { id: "e3", kind: "enemy", hero: "axe", at: [48, 56] }, { id: "a1", kind: "ally", label: "1", at: [46, 54] }] },
-        { title: "Hex him", text: "Hex Axe before his allies arrive.", tokens: [{ id: "li", kind: "ally", hero: "lion", at: [44, 58] }], focus: [48, 56] },
+        { title: "Initiator comes in", text: "Enemy Axe blinks in.", tokens: [{ id: "li", kind: "ally", hero: "lion", at: [45, 56.8] }, { id: "e3", kind: "enemy", hero: "axe", at: [45.6, 56.1] }, { id: "a1", kind: "ally", label: "1", at: [43.5, 54.5] }] },
+        { title: "Hex him", text: "Hex Axe before his allies arrive.", tokens: [{ id: "li", kind: "ally", hero: "lion", at: [44.5, 55.3] }], focus: [45.6, 56.1] },
       ],
     },
     {
@@ -39,8 +39,8 @@ const hero: HeroInput = {
       takeaway: "Line up Earth Spike to hit several enemies at once.",
       meta: { patch: "7.42", evergreen: true, lastUpdated: "2026-12-18" },
       steps: [
-        { title: "Enemies in a line", text: "Two enemies run in a line.", tokens: [{ id: "li", kind: "ally", hero: "lion", at: [40, 70] }, { id: "e2", kind: "enemy", label: "2", at: [46, 66] }, { id: "e4", kind: "enemy", label: "4", at: [50, 62] }] },
-        { title: "Spike", text: "Cast along their path; both are stunned.", tokens: [{ id: "li", kind: "ally", hero: "lion", at: [42, 68] }], arrows: [{ from: [40, 70], to: [52, 60] }], focus: [48, 64] },
+        { title: "Enemies in a line", text: "Two enemies run in a line.", tokens: [{ id: "li", kind: "ally", hero: "lion", at: [40.7, 66.1] }, { id: "e2", kind: "enemy", label: "2", at: [46.6, 62.1] }, { id: "e4", kind: "enemy", label: "4", at: [48.6, 58.5] }] },
+        { title: "Spike", text: "Cast along their path; both are stunned.", tokens: [{ id: "li", kind: "ally", hero: "lion", at: [43, 64.2] }], arrows: [{ from: [40.7, 66.1], to: [49.6, 57] }], focus: [47.8, 60.3] },
       ],
     },
   ],

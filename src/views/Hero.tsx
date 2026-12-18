@@ -41,8 +41,8 @@ export function HeroView({ lang, id }: { lang: Lang; id: string }) {
             <h1 className="mt-3 font-display text-5xl font-semibold tracking-tight">{info.name}</h1>
             <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-muted">
               <PatchBadge meta={hero.meta} lang={lang} showDate />
-              <span className="rounded-full border border-line px-2.5 py-0.5">{ATTR[info.attr] ? t[ATTR[info.attr]] : info.attr}</span>
-              <span className="rounded-full border border-line px-2.5 py-0.5">{info.attack in t ? t[info.attack as keyof UIStrings] : info.attack}</span>
+              <span className="rounded-full border border-line px-2.5 py-0.5">{ATTR[info.attr] ? (t[ATTR[info.attr]] as string) : info.attr}</span>
+              <span className="rounded-full border border-line px-2.5 py-0.5">{info.attack in t ? (t[info.attack as keyof UIStrings] as string) : info.attack}</span>
               <span className="rounded-full border border-line px-2.5 py-0.5">{fill(t.toLearn, { level: hero.difficulty })}</span>
             </div>
             <p className="mt-5 max-w-xl leading-relaxed text-white/75">{hero.identity}</p>

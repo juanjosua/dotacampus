@@ -28,8 +28,8 @@ const hero: HeroInput = {
       takeaway: "Pick up your ally in Snowball so you arrive together; the enemy sees two heroes at once.",
       meta: { patch: "7.42", evergreen: true, lastUpdated: "2026-12-18" },
       steps: [
-        { title: "Gather", text: "Stand next to your mid.", tokens: [{ id: "tu", kind: "ally", hero: "tusk", at: [52, 72] }, { id: "m", kind: "ally", label: "2", at: [54, 74] }, { id: "e3", kind: "enemy", label: "3", at: [70, 90] }] },
-        { title: "Roll in", text: "Snowball onto the target, then Ice Shards to block escape.", tokens: [{ id: "tu", kind: "ally", hero: "tusk", at: [68, 88] }, { id: "m", kind: "ally", label: "2", at: [67, 90] }], arrows: [{ from: [52, 72], to: [68, 88] }], focus: [70, 90] },
+        { title: "Gather", text: "Stand next to your mid.", tokens: [{ id: "tu", kind: "ally", hero: "tusk", at: [53.9, 65.6] }, { id: "m", kind: "ally", label: "2", at: [57.7, 67.4] }, { id: "e3", kind: "enemy", label: "3", at: [77.8, 79.5] }] },
+        { title: "Roll in", text: "Snowball onto the target, then Ice Shards to block escape.", tokens: [{ id: "tu", kind: "ally", hero: "tusk", at: [77.3, 80.2] }, { id: "m", kind: "ally", label: "2", at: [78.5, 82.5] }], arrows: [{ from: [53.9, 65.6], to: [77.3, 80.2] }], focus: [77.8, 79.5] },
       ],
     },
     {
@@ -39,8 +39,8 @@ const hero: HeroInput = {
       takeaway: "Throw Ice Shards ahead of the target so they are trapped between shards and your team.",
       meta: { patch: "7.42", evergreen: true, lastUpdated: "2026-12-18" },
       steps: [
-        { title: "Predict path", text: "The enemy flees down a narrow jungle path.", tokens: [{ id: "tu", kind: "ally", hero: "tusk", at: [40, 70] }, { id: "e2", kind: "enemy", label: "2", at: [46, 66] }], arrows: [{ from: [46, 66], to: [52, 60], tone: "enemy" }] },
-        { title: "Trap", text: "Shards in front; your team catches up.", tokens: [{ id: "tu", kind: "ally", hero: "tusk", at: [44, 68] }], focus: [50, 62] },
+        { title: "Predict path", text: "The enemy flees down a narrow jungle path.", tokens: [{ id: "tu", kind: "ally", hero: "tusk", at: [40.7, 66.1] }, { id: "e2", kind: "enemy", label: "2", at: [46.6, 62.1] }], arrows: [{ from: [46.6, 62.1], to: [49.6, 57], tone: "enemy" }] },
+        { title: "Trap", text: "Shards in front; your team catches up.", tokens: [{ id: "tu", kind: "ally", hero: "tusk", at: [45, 64] }], focus: [48.6, 58.5] },
       ],
     },
   ],
