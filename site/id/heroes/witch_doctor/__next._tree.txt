@@ -1,8 +1,8 @@
-:HL["/_next/static/chunks/3ew-fl975fhfn.css","style"]
+:HL["/_next/static/chunks/24by8vzl22r81.css","style"]
 :HL["/_next/static/media/237858b39a32779d-s.p.2cyn07wtgehh0.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/5f7025a340c0f0da-s.p.27fa3ydrbgk29.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 4:[["children",{"s":"__PAGE__","h":160}]]
 3:[["children",{"s":{"n":"hero","t":"d","k":"witch_doctor","s":[]},"h":131168,"c":"$Q4"}]]
 2:[["children",{"s":"heroes","h":262240,"c":"$Q3"}]]
 1:[["children",{"s":"id","h":262256,"c":"$Q2"}]]
-0:{"b":"Ivn4LGMYHoXVgSQ5ZTaWq","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"7zaF3JhQTMZe9V5AZT3Ns","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
