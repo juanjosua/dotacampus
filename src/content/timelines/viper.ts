@@ -4,54 +4,59 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 const timeline: TimelinePhase[] = [
   {
     "title": "Poison Attack mid",
-    "goal": "Win the mid lane with Poison Attack and Nethertoxin, and keep the enemy mid away from creeps.",
-    "loop": "Poison Attack the enemy mid every time they come to last hit. Nethertoxin breaks passives and hurts heroes in the area.",
+    "goal": "Win the mid lane with Poison Attack harass, and buy Power Treads (pros: about 7 minutes).",
+    "loop": "Last hit, Poison Attack the enemy mid whenever they walk up, and keep them away from creeps with Nethertoxin.",
     "tips": [
-      "Power Treads (pros: about 7 minutes).",
-      "Corrosive Skin slows heroes who hit you and resists magic.",
-      "Viper Strike at level 6 slows a hero a lot."
+      "Poison Attack slows and hurts the hero you hit.",
+      "Nethertoxin breaks passives and hurts enemies inside it.",
+      "Corrosive Skin slows and poisons enemies who hit you.",
+      "A Magic Wand is common early (pros: about 6 minutes)."
     ],
-    "avoid": "Using all your mana on harass and having no Viper Strike for a gank.",
-    "ahead": "Push the tower and rotate with Viper Strike.",
-    "behind": "Farm the wave and stay near your tower."
+    "avoid": "Pushing the wave to their tower early. Viper is slow and easy to gank.",
+    "ahead": "Gank a side lane with Viper Strike after level 6, then come back for the mid wave.",
+    "behind": "Farm the wave under your tower and harass with Poison Attack when they walk up."
   },
   {
     "title": "Aghanim's Scepter and tower push",
-    "goal": "Aghanim's Scepter (pros: about 20 minutes) for stronger fights and pushes.",
-    "loop": "Push lanes and towers with Poison Attack, and Viper Strike the hero who comes to defend.",
+    "goal": "Buy Aghanim's Scepter (pros: about 20 minutes) and Hurricane Pike (pros: about 23 minutes), and push towers with your team.",
+    "loop": "Push lanes with your team, hit heroes with Poison Attack, and Viper Strike the one who tries to run.",
     "tips": [
-      "Hurricane Pike (pros: about 23 minutes) gives range and escape.",
-      "Viper is very strong in mid game; fight now.",
-      "Nethertoxin on heroes with strong passives."
+      "Viper Strike slows a hero a lot and hurts them over time.",
+      "Hurricane Pike pushes jumpers away and lets you keep hitting.",
+      "Ward their jungle before you gank so you can find a target.",
+      "Corrosive Skin hurts and slows heroes who fight you."
     ],
-    "avoid": "Farming alone for a late item. Viper is strongest now; every minute you wait helps their carry.",
-    "ahead": "Group with your team and take a tower each time Viper Strike is ready.",
-    "behind": "Farm the lanes near your towers and fight there, where enemies must walk into your poison."
+    "avoid": "Chasing heroes alone into the fog. Viper is slow without items and easy to catch.",
+    "ahead": "Take towers with your team after every won fight, and push the next lane before they can defend.",
+    "behind": "Defend towers with your team and harass the divers with Poison Attack from range."
   },
   {
     "title": "Black King Bar and fights",
-    "goal": "Black King Bar (pros: about 31 minutes) so you can stay in the fight.",
-    "loop": "Hit from the back, Viper Strike their key hero, and Nethertoxin the group.",
+    "goal": "Buy Black King Bar (pros: about 31 minutes) and stay in long fights with Corrosive Skin.",
+    "loop": "Stand near your team, Poison Attack their key hero, Nethertoxin their group, and Viper Strike the one who runs.",
     "tips": [
-      "Manta Style (pros: about 25 minutes) helps you survive.",
-      "Hit the hero your team attacks.",
-      "Push buildings after fights."
+      "Black King Bar stops their stuns while you hit.",
+      "Nethertoxin breaks their passives, such as evasion or spell shields.",
+      "Ward around Roshan before your team goes there.",
+      "Viper Strike their carry so they cannot run or chase."
     ],
-    "avoid": "Walking first into fog. You are tough, but you have no escape if four heroes jump on you.",
-    "ahead": "Take Roshan and push high ground; poison makes their heroes slow to defend.",
-    "behind": "Defend high ground with Poison Attack on the ramp."
+    "avoid": "Fighting without Black King Bar against many stuns. Viper has no escape spell.",
+    "ahead": "Take Roshan after a won fight and push high ground with the Aegis.",
+    "behind": "Fight only near your towers and poison the heroes who walk up first."
   },
   {
     "title": "Finish before the late game",
-    "goal": "Eye of Skadi (pros: about 38 minutes) to slow and survive.",
-    "loop": "Fight with your team and Viper Strike their carry.",
+    "goal": "End the game before their late carries are done, and buy Mage Slayer or Eye of Skadi, common late items.",
+    "loop": "Push lanes with your team, hit every hero with Poison Attack, and Viper Strike their carry in fights.",
     "tips": [
-      "Keep buyback gold.",
-      "End the game before their carry catches up."
+      "Keep buyback gold in the late game.",
+      "Viper is strongest before their late carries finish items.",
+      "Push lanes before every fight so they must defend.",
+      "Viper Strike the hero who tries to escape."
     ],
-    "avoid": "Waiting for the late game. Viper is strongest before 35 minutes.",
-    "ahead": "End the game now; every minute you wait helps their carry more than you.",
-    "behind": "Defend your base and look for one good fight."
+    "avoid": "Waiting too long to end. Their late carries grow past Viper's damage and win long fights.",
+    "ahead": "End the game while their heroes are dead, and push every building you can reach.",
+    "behind": "Defend your base and poison the first hero who walks up the ramp."
   }
 ];
 

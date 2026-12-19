@@ -4,54 +4,59 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 const timeline: TimelinePhase[] = [
   {
     "title": "Chilling Touch and Cold Feet lane",
-    "goal": "Harass the enemy laners from far, protect your carry, and stun with Cold Feet.",
-    "loop": "Hit the enemy with Chilling Touch for extra damage from range. Cold Feet a hero who stays near; it stuns if they do not walk away.",
+    "goal": "Harass the enemy laners with Chilling Touch and Cold Feet, and buy Boots of Speed (pros: about 8 minutes).",
+    "loop": "Chilling Touch the enemy laner who walks up, Cold Feet them when they must stand still, and pull the small camp.",
     "tips": [
-      "Boots of Speed (pros: about 8 minutes).",
-      "Ice Vortex slows and makes enemies take more magic damage.",
-      "Cold Feet works best after a teammate stuns or slows the hero."
+      "Chilling Touch adds damage to your hits from long range.",
+      "Cold Feet stuns a hero if they do not walk away from it.",
+      "Ice Vortex slows enemies and makes them take more magic damage.",
+      "A Magic Wand is common early (pros: about 11 minutes)."
     ],
-    "avoid": "Standing in front of your creeps. Ancient Apparition is slow and fragile.",
-    "ahead": "Rotate to mid with Cold Feet and Ice Vortex.",
-    "behind": "Stay near your tower, ward, and keep your carry farming."
+    "avoid": "Standing too far forward. Ancient Apparition is slow and fragile, and dies to any gank.",
+    "ahead": "Rotate to mid at level 6 and gank with Ice Blast and Cold Feet.",
+    "behind": "Stay near your tower, harass from range with Chilling Touch, and pull waves."
   },
   {
     "title": "Ice Blast and fights",
-    "goal": "Arcane Boots or Tranquil Boots (pros: about 16 minutes) and wards around the map.",
-    "loop": "Ward before fights, Ice Vortex the group, and Ice Blast where the fight is; it stops healing and kills low heroes.",
+    "goal": "Use Ice Blast at level 6 to stop their healing and kill heroes who are low.",
+    "loop": "Fight with your team, Ice Vortex their group, and Ice Blast when their heroes are low.",
     "tips": [
-      "Ice Blast can be cast from anywhere on the map.",
-      "Heroes under a set health are killed by Ice Blast.",
-      "Ice Blast stops all healing; use it on heroes who heal a lot."
+      "Ice Blast stops healing and kills heroes who drop below a small part of their health.",
+      "You can cast Ice Blast from very far away.",
+      "Ward their jungle before you gank so you can find a target.",
+      "Ice Vortex makes your team's spells hit harder."
     ],
-    "avoid": "Casting Ice Blast too late, after the fight is lost.",
-    "ahead": "Help your team take towers and Ice Blast heroes who defend.",
-    "behind": "Defend near your towers and Ice Blast the group that dives."
+    "avoid": "Casting Ice Blast too early. Wait until their heroes are low so the shatter kills them.",
+    "ahead": "Take towers with your team after every won fight, and keep ganking with Ice Blast.",
+    "behind": "Defend towers with your team and Ice Blast the divers when they are low."
   },
   {
     "title": "Glimmer Cape and safe casting",
-    "goal": "Glimmer Cape (pros: about 26 minutes) and Blink Dagger (about 29) to stay alive.",
-    "loop": "Stand at the back, Ice Blast the fight, and Glimmer yourself or an ally who is focused.",
+    "goal": "Buy Glimmer Cape or Force Staff, common items here, and cast your spells from far away in every fight.",
+    "loop": "Stand far behind your team, Ice Vortex their group, and Ice Blast when their heroes drop low.",
     "tips": [
-      "Glimmer Cape makes you invisible and resists magic.",
-      "Ward around Roshan before the fight.",
-      "Cold Feet a hero who tries to run."
+      "Glimmer Cape keeps you hidden from their jumpers.",
+      "Ice Blast is strong against heroes who heal a lot.",
+      "Ward around Roshan before your team goes there.",
+      "Cold Feet the hero who jumps on you, then walk away."
     ],
-    "avoid": "Walking into fog alone to ward.",
-    "ahead": "Take Roshan with your team and Ice Blast their group.",
-    "behind": "Defend high ground and Ice Blast them on the ramp."
+    "avoid": "Standing in front of your team. Ancient Apparition is slow and easy to kill.",
+    "ahead": "Take Roshan after a won fight and push high ground with the Aegis.",
+    "behind": "Fight only near your towers and Ice Blast the heroes who push too deep."
   },
   {
     "title": "Late game support",
-    "goal": "Solar Crest and Force Staff (pros: about 31-39 minutes) to help your carry.",
-    "loop": "Ward, walk with your team, Ice Blast every fight, and save your carry with Force Staff.",
+    "goal": "Stop their healing with Ice Blast in every big fight, and buy Blink Dagger or Solar Crest, common late items.",
+    "loop": "Stand far behind your team, Ice Vortex their group, and Ice Blast as soon as their heroes are low.",
     "tips": [
-      "Keep buyback gold.",
-      "Ice Blast their carry when they are low."
+      "Keep buyback gold in the late game.",
+      "Ice Blast stops heals from items and spells.",
+      "Cast Ice Blast from the fog so they do not see it coming.",
+      "Cold Feet the hero who jumps on you."
     ],
-    "avoid": "Dying first in a fight. Stay behind your team until the enemy shows where it will attack.",
-    "ahead": "End the game while their heroes are dead.",
-    "behind": "Defend your base and Ice Blast them on the ramp."
+    "avoid": "Dying first before you cast Ice Blast. You can cast it from far away, so stay back.",
+    "ahead": "End the game while their heroes are dead, with Ice Blast ready for their buybacks.",
+    "behind": "Defend your base and Ice Blast the heroes who push up your ramp."
   }
 ];
 

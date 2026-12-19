@@ -4,55 +4,59 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 const timeline: TimelinePhase[] = [
   {
     "title": "Glaives in lane",
-    "goal": "Harass with Glaives of Wisdom and keep your carry safe in lane.",
-    "loop": "Hit the enemy laner with Glaives of Wisdom when they last hit, and Arcane Curse them when they cast.",
+    "goal": "Harass the enemy laners with Glaives of Wisdom and Arcane Curse, and buy Power Treads, the common first boots here.",
+    "loop": "Hit the enemy laner with Glaives of Wisdom when they walk up, Arcane Curse both laners, and pull the small camp.",
     "tips": [
-      "Power Treads are the most common first boots.",
-      "Arcane Curse lasts longer when they cast spells.",
-      "Last Word silences a hero who casts near you."
+      "Glaives of Wisdom adds damage to your hits based on your intelligence.",
+      "Arcane Curse hurts enemies over time and lasts longer when they cast spells.",
+      "Last Word silences a hero and hurts them if they cast a spell.",
+      "Hand of Midas is a common early item for this hero."
     ],
-    "avoid": "Trading hits under the enemy tower. Harass when they come to last hit.",
-    "ahead": "Rotate to mid and silence the enemy mid so your mid can kill them.",
-    "behind": "Stay near your tower, pull waves, and Last Word the hero who dives your carry."
+    "avoid": "Spending all your mana on Glaives early. Keep enough for Last Word when they dive.",
+    "ahead": "Rotate to mid once your lane is safe, and gank with Last Word and Arcane Curse.",
+    "behind": "Stay near your tower, Last Word the hero who dives your carry, and pull waves."
   },
   {
     "title": "Global Silence fights",
-    "goal": "Global Silence at level 6 and fights with your team.",
-    "loop": "Join your team, wait for them to start, and Global Silence so their spells fail.",
+    "goal": "Use Global Silence at level 6 to stop their whole team from casting in a fight.",
+    "loop": "Fight with your team, wait for their team to commit, then cast Global Silence so they cannot answer.",
     "tips": [
-      "Silence after they commit, not before.",
-      "Arcane Curse the group before the fight.",
-      "Force Staff is common to save allies."
+      "Global Silence silences every enemy hero on the map.",
+      "Cast it right before your team uses its spells.",
+      "Ward their jungle before you gank so you can find a target.",
+      "Force Staff and Glimmer Cape keep you and your allies safe."
     ],
-    "avoid": "Using Global Silence before the fight starts. They wait it out and then fight.",
-    "ahead": "Take towers with your team after every won fight.",
-    "behind": "Defend towers and silence their dive so your team can turn it."
+    "avoid": "Casting Global Silence before the fight starts. Wait until both teams are in.",
+    "ahead": "Take towers with your team after every won fight, and keep harassing with Glaives.",
+    "behind": "Defend towers with your team and Global Silence when they dive under your tower."
   },
   {
     "title": "Save and silence",
-    "goal": "Force Staff and Glimmer Cape are common items to save yourself and allies.",
-    "loop": "Stay behind your team, silence their key fight, and save allies with items.",
+    "goal": "Save allies with Force Staff and Glimmer Cape, common items here, and silence their key hero with Last Word.",
+    "loop": "Stand behind your team, Last Word their spell user, and Global Silence when the big fight starts.",
     "tips": [
-      "Glimmer Cape hides an ally.",
-      "Last Word stops a caster.",
-      "Ward before fights."
+      "Last Word their best spell user before the fight.",
+      "Glaives of Wisdom hits harder as your intelligence grows.",
+      "Ward around Roshan before your team goes there.",
+      "Solar Crest helps your carry win fights."
     ],
-    "avoid": "Standing in front of your team. You have little health.",
-    "ahead": "Take Roshan with your team, then push high ground with Global Silence ready.",
-    "behind": "Defend high ground and silence them when they climb the ramp."
+    "avoid": "Standing in front of your team. Silencer is easy to kill when caught.",
+    "ahead": "Take Roshan after a won fight and push high ground with the Aegis.",
+    "behind": "Fight only near your towers and Global Silence the group that walks up."
   },
   {
     "title": "Late game silence",
-    "goal": "Refresher Orb is common to cast Global Silence twice in one fight.",
-    "loop": "Keep Global Silence for the big fight, and silence their whole team when they commit.",
+    "goal": "Stop their team from casting in every big fight, and buy Refresher Orb or Aghanim's Scepter, common late items.",
+    "loop": "Stay behind your team, Last Word their jumper, and Global Silence when their team commits.",
     "tips": [
-      "Keep buyback gold if you can.",
-      "Glaives hurt more with more intelligence.",
-      "Scythe of Vyse is a common late item."
+      "Keep buyback gold in the late game.",
+      "Refresher Orb gives you a second Global Silence in one fight.",
+      "Hit their supports with Glaives in long fights.",
+      "Hurricane Pike pushes jumpers away from you."
     ],
-    "avoid": "Dying first in the fight before you cast Global Silence.",
-    "ahead": "End the game while their heroes are dead.",
-    "behind": "Defend your base and silence them on the ramp."
+    "avoid": "Dying first before you cast Global Silence. Stay behind your team until they commit.",
+    "ahead": "End the game while their heroes are dead, with Global Silence ready for their buybacks.",
+    "behind": "Defend your base and Global Silence when they walk up the ramp."
   }
 ];
 

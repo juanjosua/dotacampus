@@ -4,55 +4,59 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 const timeline: TimelinePhase[] = [
   {
     "title": "Creeps and pulls",
-    "goal": "Take jungle creeps with Holy Persuasion, pull waves, and keep your carry safe.",
-    "loop": "Take a big creep with a useful spell, pull the wave with it, and Penitence a hero your carry can hit.",
+    "goal": "Take neutral creeps with Holy Persuasion, help your lane, and pull camps for your carry.",
+    "loop": "Persuade a strong neutral creep, use its skills on the enemy laners, and pull the small camp to fix the lane.",
     "tips": [
-      "Pick creeps with a stun, a slow or an aura.",
-      "Send creeps to stack camps for your carry.",
-      "Divine Favor heals your carry in lane."
+      "Holy Persuasion takes control of a creep and makes it stronger.",
+      "Penitence slows a hero and makes your team hit them harder.",
+      "Divine Favor heals your allies over time.",
+      "A Magic Wand is common early (pros: about 10 minutes)."
     ],
-    "avoid": "Losing your creeps by sending them alone into enemy heroes.",
-    "ahead": "Push the enemy tower early with your creeps.",
-    "behind": "Stack camps with your creeps so your carry can farm them, and keep your carry alive."
+    "avoid": "Taking weak creeps. Pick creeps with stuns, slows, or auras that help your team fight.",
+    "ahead": "Rotate to other lanes with your creeps and gank heroes who stand alone.",
+    "behind": "Stay near your tower, pull waves, and heal your carry with Divine Favor."
   },
   {
     "title": "Creep army push",
-    "goal": "Push towers with your creeps while the enemy heroes are weak.",
-    "loop": "Gather your creeps with your team, push a tower, and Penitence the hero who defends.",
+    "goal": "Push towers with your creep army and gank lanes, and buy Solar Crest (pros: about 23 minutes).",
+    "loop": "Send creeps to push lanes, gank with Penitence, and heal your team with Divine Favor.",
     "tips": [
-      "Your creeps are strong early; push now.",
-      "Hand of God heals every ally on the map.",
-      "Solar Crest (pros: about 23 minutes) helps your carry."
+      "Creeps push towers while your team farms.",
+      "Penitence their carry so your team can catch them.",
+      "Ward their jungle before you gank so you can find a target.",
+      "Replace creeps that die with new ones."
     ],
-    "avoid": "Waiting for the late game. Your creeps fall off.",
-    "ahead": "Take towers and the enemy jungle while your creeps are still stronger than their heroes.",
-    "behind": "Defend towers with your creeps and Hand of God."
+    "avoid": "Fighting five heroes with only creeps. Your creeps die fast without your team.",
+    "ahead": "Take towers with your creeps and team after every won fight, and send creeps to far lanes.",
+    "behind": "Defend towers with your team, keep your creeps alive, and heal allies with Divine Favor."
   },
   {
     "title": "Heals and auras",
-    "goal": "Guardian Greaves (pros: about 28 minutes) and Vladmir's Offering (about 32).",
-    "loop": "Stay with your team, send creeps first, and Hand of God when allies are low.",
+    "goal": "Buy Guardian Greaves (pros: about 28 minutes) and Vladmir's Offering (pros: about 32 minutes), and keep your team alive.",
+    "loop": "Stand behind your team, heal them with Divine Favor, and save the ally they focus with Hand of God.",
     "tips": [
-      "Take ancient creeps now; they are stronger.",
-      "Penitence the hero who chases your carry.",
-      "Divine Favor protects your front line."
+      "Hand of God heals every ally on the map.",
+      "Guardian Greaves heals your team and removes debuffs from you.",
+      "Ward around Roshan before your team goes there.",
+      "Pipe of Insight blocks magic damage for your team."
     ],
-    "avoid": "Using Hand of God too early, before your team takes damage.",
-    "ahead": "Take Roshan with your creeps; a big creep army kills it fast.",
-    "behind": "Defend high ground, send creeps first on the ramp, and heal your team with Hand of God."
+    "avoid": "Standing in front of your team. Chen is easy to kill, and your team needs Hand of God.",
+    "ahead": "Take Roshan after a won fight and push high ground with your creeps.",
+    "behind": "Fight only near your towers and heal your team with Hand of God."
   },
   {
     "title": "Late game support",
-    "goal": "Pipe of Insight (pros: about 33 minutes) to protect from magic.",
-    "loop": "Walk with your team, send creeps in, and save Hand of God for the big fight.",
+    "goal": "Keep your team alive with Hand of God and auras in every big fight, and buy Pipe of Insight (pros: about 33 minutes).",
+    "loop": "Stay behind your team, heal them with Divine Favor, and Hand of God when the fight turns.",
     "tips": [
-      "Hand of God can turn a lost fight.",
-      "Keep your creeps alive; they carry auras.",
-      "Ward around Roshan."
+      "Keep buyback gold in the late game.",
+      "Hand of God can save your whole team in one cast.",
+      "Penitence their carry when they jump on your team.",
+      "Your creeps can still push far lanes late."
     ],
-    "avoid": "Dying first in the fight. Your Hand of God decides who wins, so stay at the back.",
-    "ahead": "End the game while their heroes are dead.",
-    "behind": "Defend your base and heal through their push."
+    "avoid": "Dying first before you cast Hand of God. Stay behind your team until they commit.",
+    "ahead": "End the game while their heroes are dead, with Hand of God ready for the next fight.",
+    "behind": "Defend your base and heal your team with Hand of God when they push."
   }
 ];
 

@@ -4,54 +4,59 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 const timeline: TimelinePhase[] = [
   {
     "title": "Burrowstrike mid",
-    "goal": "Last hit, take runes, and stun the enemy mid with Burrowstrike when they walk too close.",
-    "loop": "Sand Storm the wave to farm and hide, Burrowstrike a hero who comes close, and hit them while they are stunned.",
+    "goal": "Win the mid lane with Sand Storm and Burrowstrike, and buy Phase Boots (pros: about 7 minutes).",
+    "loop": "Last hit, Burrowstrike the enemy mid when they walk up, and Sand Storm the wave to push it fast.",
     "tips": [
-      "Bottle and Phase Boots (pros: about 2-7 minutes).",
-      "Burrowstrike is also your escape; save it when you are low.",
-      "Stinger slows and lowers armor."
+      "Burrowstrike stuns every enemy in a line and moves you to the end.",
+      "Sand Storm hurts enemies around you and hides you.",
+      "Caustic Finale makes creeps explode when they die.",
+      "A Bottle is common early (pros: about 2 minutes)."
     ],
-    "avoid": "Burrowstriking into the enemy tower. You are stuck there after the stun.",
-    "ahead": "Rotate to a side lane with Burrowstrike and Epicenter at level 6.",
-    "behind": "Farm the wave with Sand Storm and wait for Blink Dagger."
+    "avoid": "Using Burrowstrike to farm. It is your escape and your stun, and you need it for ganks.",
+    "ahead": "Gank a side lane with Burrowstrike after level 6, then come back for the mid wave.",
+    "behind": "Farm the wave under your tower with Sand Storm and wait for Aghanim's Scepter."
   },
   {
     "title": "Aghanim's Scepter and Epicenter",
-    "goal": "Aghanim's Scepter (pros: about 16 minutes) for a stronger fight.",
-    "loop": "Farm lanes and camps, then join fights: Epicenter, then Burrowstrike into the group.",
+    "goal": "Buy Aghanim's Scepter (pros: about 16 minutes) and start fights with Epicenter.",
+    "loop": "Smoke with your team, channel Epicenter in the fog, then Burrowstrike into their team.",
     "tips": [
-      "Epicenter is a channel; start it in fog before you jump in.",
-      "Sand Storm hides you and hurts enemies near you.",
-      "Rotate to side lanes with your team."
+      "Epicenter sends pulses that hurt and slow enemies around you.",
+      "Channel Epicenter in the fog before you jump in.",
+      "Ward their jungle before you gank so you can find a target.",
+      "Sand Storm keeps you hidden while Epicenter pulses."
     ],
-    "avoid": "Starting Epicenter in front of heroes who can stun you; it stops the channel.",
-    "ahead": "Gank side lanes and take towers.",
-    "behind": "Farm safely and save Epicenter for defending a tower."
+    "avoid": "Channelling Epicenter where they can see you. They will stun you and stop it.",
+    "ahead": "Take towers with your team after every won fight, and keep ganking with Burrowstrike.",
+    "behind": "Defend towers with your team and Epicenter the divers under your tower."
   },
   {
     "title": "Blink Dagger and big fights",
-    "goal": "Blink Dagger and Black King Bar (pros: about 23-26 minutes).",
-    "loop": "Start Epicenter in fog, Blink into the group, Black King Bar, and Burrowstrike them.",
+    "goal": "Buy Blink Dagger (pros: about 23 minutes) and Black King Bar (pros: about 26 minutes), and start fights with Epicenter.",
+    "loop": "Channel Epicenter in the fog, Blink into their team, and Burrowstrike to stun them all.",
     "tips": [
-      "Epicenter pulses hit everyone near you.",
-      "Black King Bar lets you stand in the group and not get stopped.",
-      "Hit as many heroes as you can with Burrowstrike."
+      "Black King Bar stops their stuns while Epicenter pulses.",
+      "Burrowstrike and Blink together reach their whole team.",
+      "Ward around Roshan before your team goes there.",
+      "Sand Storm their group after you land."
     ],
-    "avoid": "Blinking in before your team. Epicenter is strong but does not kill five alone.",
-    "ahead": "Take Roshan and push high ground with Epicenter.",
-    "behind": "Defend high ground and Epicenter the group on the ramp."
+    "avoid": "Blinking in before your team is in range. Epicenter needs your team to follow up.",
+    "ahead": "Take Roshan after a won fight and push high ground with the Aegis.",
+    "behind": "Fight only near your towers and Epicenter the group that walks up."
   },
   {
     "title": "Late game control",
-    "goal": "Octarine Core or Shiva's Guard (pros: about 32 minutes) for more fights.",
-    "loop": "Walk with your team, Epicenter in fog, and Blink into the group.",
+    "goal": "Start every big fight with Epicenter and Burrowstrike, and buy Shiva's Guard or Octarine Core, common late items.",
+    "loop": "Stay hidden near the fight, channel Epicenter, Blink in, and Burrowstrike their group.",
     "tips": [
-      "Keep buyback gold.",
-      "Sand Storm keeps you alive while you hit."
+      "Keep buyback gold in the late game.",
+      "Epicenter their high-ground ramp when your team pushes.",
+      "Burrowstrike out if the fight goes bad.",
+      "Heart of Tarrasque keeps you alive in long fights."
     ],
-    "avoid": "Being seen before the fight starts.",
-    "ahead": "End the game while their heroes are dead.",
-    "behind": "Defend your base and Epicenter them when they group on the ramp."
+    "avoid": "Dying first before Epicenter pulses. Wait for their stuns to land on someone else.",
+    "ahead": "End the game while their heroes are dead, with Epicenter ready for their buybacks.",
+    "behind": "Defend your base and Epicenter the group that walks up the ramp."
   }
 ];
 
