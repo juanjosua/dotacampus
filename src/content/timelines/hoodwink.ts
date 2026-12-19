@@ -4,54 +4,59 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 const timeline: TimelinePhase[] = [
   {
     "title": "Acorn Shot and Bushwhack lane",
-    "goal": "Harass with Acorn Shot and root heroes to trees with Bushwhack.",
-    "loop": "Acorn Shot bounces between enemies; aim it at a hero near creeps. Bushwhack a hero standing near a tree to stun them.",
+    "goal": "Help your lane with Acorn Shot harass and Bushwhack traps, and buy Boots of Speed (pros: about 6 minutes).",
+    "loop": "Acorn Shot the enemy laners when they walk up, Bushwhack them when they stand near trees, and pull the small camp.",
     "tips": [
-      "Boots of Speed (pros: about 6 minutes).",
-      "Scurry lets you walk through trees and dodge attacks.",
-      "Sharpshooter at level 6 shoots a big arrow across the map."
+      "Acorn Shot bounces between enemies and plants a tree.",
+      "Bushwhack nets enemies to nearby trees and stuns them.",
+      "Scurry makes you run faster for a short time, which is your way out.",
+      "A Magic Wand is common early (pros: about 9 minutes)."
     ],
-    "avoid": "Using Bushwhack where no trees are close to the hero.",
-    "ahead": "Rotate to mid and kill the enemy mid with Bushwhack and Sharpshooter.",
-    "behind": "Stay near your tower, ward, and keep your carry farming."
+    "avoid": "Casting Bushwhack where there are no trees. Plant one with Acorn Shot first.",
+    "ahead": "Rotate to mid at level 6 and gank with Sharpshooter and Bushwhack.",
+    "behind": "Stay near your tower and the trees, and Bushwhack the hero who dives your carry."
   },
   {
     "title": "Ganks in the trees",
-    "goal": "Arcane Boots (pros: about 13 minutes) and Essence Distiller (about 17).",
-    "loop": "Hide in trees, Bushwhack a hero near trees, and Sharpshooter them while they are stunned.",
+    "goal": "Gank with Bushwhack and Sharpshooter, and buy Essence Distiller (pros: about 17 minutes).",
+    "loop": "Smoke into a lane, plant a tree with Acorn Shot, Bushwhack the target, and fire Sharpshooter while they are stuck.",
     "tips": [
-      "Sharpshooter takes time to charge; aim it after a stun.",
-      "Scurry to escape through trees.",
-      "Ward the enemy jungle."
+      "Sharpshooter charges a big shot that does more damage the longer it charges.",
+      "Fire Sharpshooter at a stuck hero so it cannot miss.",
+      "Ward their jungle before you gank so you can find a target.",
+      "Scurry away when they come for you."
     ],
-    "avoid": "Charging Sharpshooter in the open.",
-    "ahead": "Keep ganking with your team and take the tower after each kill.",
-    "behind": "Defend towers and Bushwhack heroes who dive."
+    "avoid": "Charging Sharpshooter in the open where they can reach you. You cannot move fast while it charges.",
+    "ahead": "Take towers with your team after every won fight, and plant trees near their tower to Bushwhack defenders.",
+    "behind": "Defend towers and Bushwhack the divers when they stand near the trees beside your tower."
   },
   {
     "title": "Blink Dagger and fights",
-    "goal": "Blink Dagger (pros: about 28 minutes) to place Bushwhack well.",
-    "loop": "Stand in trees near the fight, Bushwhack the group near trees, and Sharpshooter.",
+    "goal": "Buy Blink Dagger (pros: about 28 minutes) and land Bushwhack on many heroes at once.",
+    "loop": "Blink to a group standing near trees, Bushwhack them, and shoot Sharpshooter at the stuck heroes.",
     "tips": [
-      "Force Staff (pros: about 28 minutes) saves an ally.",
-      "Ward around Roshan.",
-      "Scurry to dodge hits."
+      "Bushwhack catches many heroes along a tree line.",
+      "Force Staff and Glimmer Cape keep you safe after you cast.",
+      "Ward around Roshan; the pit has trees nearby for Bushwhack.",
+      "Scurry away when they jump on you."
     ],
-    "avoid": "Walking into fog alone to ward. One stun and you are dead before your team can help.",
-    "ahead": "Take Roshan with your team and push high ground with the Aegis.",
-    "behind": "Defend high ground and Bushwhack them on the ramp."
+    "avoid": "Blinking in before your team can follow. Bushwhack holds them only for a moment.",
+    "ahead": "Take Roshan after a won fight and push high ground with the Aegis.",
+    "behind": "Fight only near your towers and the trees, where Bushwhack is easy to land."
   },
   {
     "title": "Late game support",
-    "goal": "Glimmer Cape (pros: about 33 minutes) to stay alive.",
-    "loop": "Ward, fight from the trees, and Sharpshooter their carry.",
+    "goal": "Bushwhack their team in every big fight and finish heroes with Sharpshooter from far away.",
+    "loop": "Stay near trees behind your team, Bushwhack their group when they walk close to trees, and Sharpshooter the stuck heroes.",
     "tips": [
-      "Keep buyback gold.",
-      "Scythe of Vyse (pros: about 43 minutes) stops a key hero."
+      "Keep buyback gold in the late game.",
+      "Scythe of Vyse is a common late item.",
+      "Plant trees with Acorn Shot to set up Bushwhack anywhere.",
+      "Keep Scurry ready for when they jump on you, and run into the trees."
     ],
-    "avoid": "Dying first in a fight. Stay behind your team until the enemy shows where it will attack.",
-    "ahead": "End the game while their heroes are dead.",
-    "behind": "Defend your base, keep wards near the ramp, and wait for them to make a mistake."
+    "avoid": "Dying first before you cast Bushwhack. Stay hidden in the trees until they commit.",
+    "ahead": "End the game while their heroes are dead, with Sharpshooter on the heroes who buy back.",
+    "behind": "Defend your base and Bushwhack them against the trees beside your ramp."
   }
 ];
 

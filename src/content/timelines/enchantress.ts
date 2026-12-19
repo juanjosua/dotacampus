@@ -4,54 +4,59 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 const timeline: TimelinePhase[] = [
   {
     "title": "Impetus harass and creep army",
-    "goal": "Harass from far with Impetus, keep your carry healthy, and take a big creep with Enchant.",
-    "loop": "Hit the enemy with Impetus; it hurts more the farther they are from you. Enchant a big neutral creep to fight for you, or Enchant a hero to slow them.",
+    "goal": "Harass the enemy laners with Impetus and take control of a neutral creep with Enchant.",
+    "loop": "Hit the enemy laners from range with Impetus, Enchant a strong neutral creep to fight for you, and pull the small camp.",
     "tips": [
+      "Impetus does more damage the farther away the target is.",
+      "Enchant slows a hero, or takes control of a neutral creep.",
       "Nature's Attendants heals you and allies near you.",
-      "Untouchable slows the attacks of heroes who hit you.",
-      "Enchanted creeps keep their spells; take one with a stun or aura."
+      "A Magic Wand is common early (pros: about 8 minutes)."
     ],
-    "avoid": "Standing close to the enemy. Impetus is strongest from far away.",
-    "ahead": "Push the lane with your creeps and harass the enemy support.",
-    "behind": "Stay back, heal your carry with Nature's Attendants, and ward."
+    "avoid": "Standing close to the enemy laners. Impetus is strongest at long range, and you are fragile up close.",
+    "ahead": "Rotate to mid with your creep and gank with Enchant slows and Impetus.",
+    "behind": "Stay near your tower, heal your carry with Nature's Attendants, and pull waves."
   },
   {
     "title": "Creeps and pick offs",
-    "goal": "Drum of Endurance (pros: about 16 minutes) to move fast with your team.",
-    "loop": "Walk with a creep army, harass heroes from range with Impetus, and Enchant a hero who runs.",
+    "goal": "Pick off heroes with Impetus and Enchant slows, and buy Power Treads (pros: about 23 minutes).",
+    "loop": "Take a strong creep, roam with your team, slow a hero with Enchant, and hit them with Impetus from range.",
     "tips": [
-      "Impetus kills heroes who run from you.",
-      "Heal your team in long fights.",
-      "Ward the enemy jungle."
+      "Enchant a creep with a useful spell, like a stun or an aura.",
+      "Heal your team with Nature's Attendants after fights.",
+      "Stand at max range so Impetus hits hard.",
+      "Ward their jungle before you roam so you can find a target."
     ],
-    "avoid": "Diving the enemy alone.",
-    "ahead": "Take towers with your team and creeps.",
-    "behind": "Defend towers and heal your team."
+    "avoid": "Chasing heroes into the fog. Enchantress is fragile when caught, and her creeps cannot save her.",
+    "ahead": "Take towers with your team after every won fight, with your creeps hitting the tower.",
+    "behind": "Defend towers from long range with Impetus, and heal your team with Nature's Attendants after each fight."
   },
   {
     "title": "Aghanim's Scepter and range",
-    "goal": "Power Treads and Aghanim's Scepter (pros: about 23-27 minutes).",
-    "loop": "Stand at the back, Impetus the enemy from far, and heal your team.",
+    "goal": "Buy Aghanim's Scepter (pros: about 27 minutes) and hit their team from far away in every fight.",
+    "loop": "Stand far behind your team, hit their key hero with Impetus, and slow anyone who jumps on you with Enchant.",
     "tips": [
-      "Dragon Lance (pros: about 30 minutes) gives more range.",
-      "Untouchable stops carries from hitting you fast.",
-      "Ward around Roshan."
+      "Aghanim's Scepter is the common next item for this hero.",
+      "Force Staff and Hurricane Pike help you stay far away.",
+      "Ward around Roshan before your team goes there.",
+      "Heal your team with Nature's Attendants between fights."
     ],
-    "avoid": "Being first in fights. Let a tough hero lead and take the stuns.",
-    "ahead": "Take Roshan with your team and push high ground with the Aegis.",
-    "behind": "Defend high ground and hit them with Impetus as they climb."
+    "avoid": "Walking into their team to hit someone. Stay at max range, where Impetus hits hardest.",
+    "ahead": "Take Roshan after a won fight and push high ground with the Aegis.",
+    "behind": "Fight only near your towers, hitting heroes who push too far with Impetus."
   },
   {
     "title": "Late game range",
-    "goal": "Hurricane Pike (pros: about 35 minutes) to keep heroes away.",
-    "loop": "Hit from the back with Impetus, heal your team, and Hurricane Pike away from jumpers.",
+    "goal": "Hit their key heroes with Impetus from far away in every big fight and keep your team healed.",
+    "loop": "Stand far behind your team, Impetus their carry or support, and slow the hero who jumps on you.",
     "tips": [
-      "Keep buyback gold.",
-      "Impetus hits hard from far."
+      "Keep buyback gold in the late game.",
+      "Hurricane Pike pushes a jumper away from you.",
+      "Nature's Attendants keeps your team healthy in long fights.",
+      "Hit the hero farthest from you for the most Impetus damage."
     ],
-    "avoid": "Getting caught by a jumper.",
-    "ahead": "End the game while their heroes are dead.",
-    "behind": "Defend your base and hit them with Impetus as they climb the ramp."
+    "avoid": "Being caught alone. Enchantress dies fast to any hero who reaches her.",
+    "ahead": "End the game while their heroes are dead, with your creeps on their buildings.",
+    "behind": "Defend your base from range, hitting the first hero who walks up the ramp."
   }
 ];
 

@@ -4,54 +4,59 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 const timeline: TimelinePhase[] = [
   {
     "title": "Brain Sap and Enfeeble lane",
-    "goal": "Keep your carry alive, harass with Brain Sap, and set up kills with Nightmare.",
-    "loop": "Brain Sap an enemy to hurt them and heal yourself. Nightmare a hero who dives your carry; it puts them to sleep.",
+    "goal": "Win the lane with Brain Sap and Enfeeble, and keep your carry safe with Nightmare.",
+    "loop": "Brain Sap the enemy laner who walks up, Enfeeble their carry so their hits do less, and Nightmare the hero who dives your carry.",
     "tips": [
-      "Magic Wand and Arcane Boots (pros: about 7-12 minutes).",
-      "Enfeeble lowers the enemy's damage; use it on the hero who hits your carry.",
-      "Fiend's Grip at level 6 holds and drains a hero; it is a channel."
+      "Brain Sap hurts an enemy and heals you.",
+      "Enfeeble lowers the damage of the target.",
+      "Nightmare puts a hero to sleep; any hit wakes them.",
+      "A Magic Wand is common early (pros: about 7 minutes)."
     ],
-    "avoid": "Using Fiend's Grip when another enemy can stun you.",
-    "ahead": "Rotate to mid with Nightmare and Fiend's Grip.",
-    "behind": "Stay near your tower, ward, and keep your carry farming."
+    "avoid": "Using Nightmare on a hero your carry is hitting. The first hit wakes them.",
+    "ahead": "Rotate to mid after your carry's lane is safe, and gank with Nightmare and Brain Sap.",
+    "behind": "Stay near your tower and Nightmare the hero who dives your carry."
   },
   {
     "title": "Fiend's Grip and ganks",
-    "goal": "Arcane Boots (pros: about 12 minutes) and Tranquil Boots (about 15) so your team has mana.",
-    "loop": "Ward before fights, Nightmare a hero, then Fiend's Grip their carry while your team hits.",
+    "goal": "Use Fiend's Grip at level 6 to hold one hero while your team kills them, and buy Arcane Boots (pros: about 12 minutes).",
+    "loop": "Smoke with your team, Nightmare the target to stop them from running, then Fiend's Grip them while your team hits.",
     "tips": [
-      "Fiend's Grip stops the hero from acting.",
-      "Nightmare can save an ally from a dive.",
-      "Stand behind trees while you channel."
+      "Fiend's Grip holds a hero and drains their mana while you keep channelling.",
+      "Stand where their team cannot reach you to stop the channel.",
+      "Ward their jungle before you gank so you can find a lone hero.",
+      "Brain Sap heals you when you are low after a fight."
     ],
-    "avoid": "Starting Fiend's Grip in front of a hero who can stun you.",
-    "ahead": "Help your team take towers and ward ahead so nobody gets caught.",
-    "behind": "Defend under your towers and save allies with Nightmare."
+    "avoid": "Channelling Fiend's Grip where their team can stun you. The hold breaks and the target walks away.",
+    "ahead": "Take towers with your team after every won fight, and keep ganking the lane with the weakest heroes.",
+    "behind": "Defend towers with your team and Nightmare the first hero who dives, so the dive stops."
   },
   {
     "title": "Aether Lens and big grips",
-    "goal": "Aether Lens (pros: about 24 minutes) for more range.",
-    "loop": "Stand back, wait for their carry to show, and Fiend's Grip them from far.",
+    "goal": "Buy Aether Lens or Glimmer Cape, common items here, and Grip their carry from far away in every fight.",
+    "loop": "Stand behind your team, wait for their carry to show up, Fiend's Grip them, and Nightmare the hero who jumps on you.",
     "tips": [
-      "Aghanim's Shard (pros: about 26 minutes) gives more power.",
-      "Glimmer Cape keeps you safe while you channel.",
-      "Ward around Roshan."
+      "Aether Lens adds cast range so you can Grip from outside their reach.",
+      "Glimmer Cape protects you or an ally from magic damage.",
+      "Ward around Roshan before your team goes there.",
+      "Enfeeble their carry before the fight to cut their damage."
     ],
-    "avoid": "Walking into fog alone to ward.",
-    "ahead": "Take Roshan with your team and push high ground.",
-    "behind": "Defend high ground and grip the hero who climbs first."
+    "avoid": "Standing in front of your team. Bane is the easiest hero on your team to kill.",
+    "ahead": "Take Roshan after a won fight and push high ground with the Aegis.",
+    "behind": "Fight only near your towers and Grip the first carry who comes up."
   },
   {
     "title": "Late game control",
-    "goal": "Blink Dagger (pros: about 29 minutes) to grip from fog.",
-    "loop": "Hide near the fight, blink in, and Fiend's Grip their carry.",
+    "goal": "Hold their carry with Fiend's Grip in every big fight and stay alive until the fight starts.",
+    "loop": "Stand behind your team, Nightmare their first jumper, and Fiend's Grip their carry when they commit.",
     "tips": [
-      "Keep buyback gold.",
-      "Aghanim's Scepter (pros: about 34 minutes) gives more power."
+      "Keep buyback gold in the late game.",
+      "Aghanim's Scepter is a common late item for this hero.",
+      "Grip their carry when their Black King Bar has ended.",
+      "Nightmare the hero who jumps on you, then step away."
     ],
-    "avoid": "Gripping a hero their team can save easily.",
-    "ahead": "End the game while their heroes are dead.",
-    "behind": "Defend your base and grip their carry on the ramp."
+    "avoid": "Dying first before you cast Fiend's Grip. Their team will try to catch you first.",
+    "ahead": "End the game while their heroes are dead, with Grip ready for their buybacks.",
+    "behind": "Defend your base and Grip the first core who walks up the ramp."
   }
 ];
 
