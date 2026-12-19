@@ -4,55 +4,59 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 const timeline: TimelinePhase[] = [
   {
     "title": "Safe farm",
-    "goal": "Last hit every creep and stay alive. Spectre is weak now and strong later.",
-    "loop": "Hit creeps, Spectral Dagger to escape ganks, and stay close to your tower.",
+    "goal": "Farm the safe lane with Spectral Dagger and Dispersion, and buy Power Treads, the common first boots here.",
+    "loop": "Last hit, Spectral Dagger the enemy laner who walks up, and stay near your tower when they gank.",
     "tips": [
-      "Hand of Midas is common to grow faster.",
-      "Spectral Dagger lets you walk through trees and cliffs.",
-      "Dispersion sends back part of the damage you take."
+      "Spectral Dagger slows enemies on its path and lets you walk through anything.",
+      "Desolate adds damage when you hit a hero who is alone.",
+      "Dispersion sends back part of the damage you take.",
+      "Hand of Midas is a common early item for this hero."
     ],
-    "avoid": "Fighting early. You lose fights now, so farm and wait for items.",
-    "ahead": "Farm the lane and push the wave into their tower when it is safe.",
-    "behind": "Farm the jungle near your tower and stay away from their heroes."
+    "avoid": "Fighting early with few items. Spectre is weak before Radiance and loses most early trades.",
+    "ahead": "Push your wave and farm the nearby camps between waves, so Radiance comes sooner.",
+    "behind": "Farm the wave under your tower and wait for Radiance before you fight."
   },
   {
     "title": "Radiance and Haunt",
-    "goal": "Radiance is a common item to farm fast and burn enemies near you.",
-    "loop": "Farm lanes and camps with Radiance, and Haunt into fights only when your team needs you.",
+    "goal": "Finish Radiance, a common item for this hero, and join fights anywhere with Haunt.",
+    "loop": "Farm lanes and camps with Radiance, watch the map, and Haunt into any fight your team starts.",
     "tips": [
-      "Haunt reaches every enemy hero.",
-      "Desolate hurts heroes who are alone.",
-      "Manta Style is a common next item."
+      "Haunt sends an illusion to every enemy hero.",
+      "Shadow Step lets you jump to one Haunt illusion.",
+      "Radiance burns every enemy near you, so camps die as you pass.",
+      "Ward the jungle so you see their movement."
     ],
-    "avoid": "Haunting into fights your team is already losing. You arrive and die too.",
-    "ahead": "Take towers with your team while you keep farming between fights.",
-    "behind": "Farm safely and let your team buy time until you have items."
+    "avoid": "Using Haunt before your team has started the fight. Wait for their stuns to be used.",
+    "ahead": "Take towers with your team after every won fight, and farm their jungle while they defend.",
+    "behind": "Farm safe camps near your towers and Haunt into fights only when your team is close."
   },
   {
     "title": "Haunt fights",
-    "goal": "Manta Style and Blade Mail are common items for fights.",
-    "loop": "Farm, then Haunt into every fight your team starts and step to the best target.",
+    "goal": "Buy Manta Style and Blade Mail, common items here, and join every fight with Haunt.",
+    "loop": "Wait for your team to start, Haunt their team, Shadow Step to their carry, and keep hitting with Desolate.",
     "tips": [
-      "Blade Mail sends back damage.",
-      "Step to their carry or a lone support.",
-      "Take Roshan with your team."
+      "Blade Mail and Dispersion send damage back to their team.",
+      "Manta Style removes many debuffs, such as slows and silences.",
+      "Ward around Roshan before your team goes there.",
+      "Desolate hurts more on a hero who stands alone."
     ],
-    "avoid": "Haunting before your team starts. Wait until their spells are used.",
-    "ahead": "Take Roshan with your team, then push high ground with the Aegis.",
-    "behind": "Defend high ground and Haunt the heroes who climb the ramp."
+    "avoid": "Shadow Stepping into their whole team. Step to a hero standing alone.",
+    "ahead": "Take Roshan after a won fight and push high ground with the Aegis.",
+    "behind": "Fight only near your towers and Haunt the heroes who push too far."
   },
   {
     "title": "Late game carry",
-    "goal": "Spectre is strongest now; fight with your team every time.",
-    "loop": "Haunt into fights, kill their key heroes, and push buildings after.",
+    "goal": "Win the late game with big items like Eye of Skadi and Abyssal Blade, common late items.",
+    "loop": "Stand in the middle of fights, Haunt their team, and let Dispersion and Radiance hurt them while you hit.",
     "tips": [
-      "Keep buyback gold for the last fights.",
-      "Push buildings after every won fight.",
-      "Avoid Ice Blast."
+      "Keep buyback gold in the late game.",
+      "Spectre grows stronger the longer the game goes.",
+      "Haunt catches heroes who try to run.",
+      "Dispersion hurts more the more they hit you."
     ],
-    "avoid": "Getting caught alone in a side lane before the big fight.",
-    "ahead": "End the game while their heroes are dead.",
-    "behind": "Defend your base and Haunt the heroes who climb the ramp."
+    "avoid": "Being caught alone before your items are done. Wait for your team.",
+    "ahead": "End the game while their heroes are dead, with Haunt ready for their buybacks.",
+    "behind": "Defend your base and Haunt the heroes who walk up the ramp."
   }
 ];
 

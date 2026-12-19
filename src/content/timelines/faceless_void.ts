@@ -4,55 +4,59 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 const timeline: TimelinePhase[] = [
   {
     "title": "Farm with Time Walk as your escape",
-    "goal": "Last hit every creep you can and survive until Battle Fury.",
-    "loop": "Hit creeps and back off when the enemy trades. Time Walk away if they jump on you; it undoes the damage you just took.",
+    "goal": "Farm the safe lane, win short trades, and buy Power Treads (pros: about 7 minutes).",
+    "loop": "Last hit, hit the enemy laner when they walk up, and Time Walk away from ganks or to undo the damage you took.",
     "tips": [
-      "Power Treads (pros: about 7 minutes).",
-      "Time Lock bashes; it helps you win short trades.",
-      "Farm the camps near your lane when the wave is pushed."
+      "Time Walk moves you a short way and gives back the health you lost in the last few seconds.",
+      "Time Lock sometimes freezes the target and hits them again.",
+      "Time Dilation freezes enemy cooldowns and slows them.",
+      "A Magic Wand is common early (pros: about 7 minutes)."
     ],
-    "avoid": "Using Time Walk to chase. Save it to escape until you have items.",
-    "ahead": "Push your lane a bit and farm the enemy small camp.",
-    "behind": "Farm the jungle near your tower until Battle Fury."
+    "avoid": "Using Time Walk to chase in lane. It is your escape and your heal.",
+    "ahead": "Push your wave and farm the nearby camps, then start Battle Fury.",
+    "behind": "Farm the wave under your tower and keep Time Walk ready to escape every gank."
   },
   {
     "title": "Battle Fury and fast farm",
-    "goal": "Battle Fury (pros: about 15 minutes), then clear waves and camps.",
-    "loop": "Clear a wave, Time Walk to the next camp, and join fights near you with Chronosphere ready.",
+    "goal": "Finish Battle Fury (pros: about 15 minutes) and farm the map fast.",
+    "loop": "Farm lanes and camps with Battle Fury, join fights near you, and Chronosphere only when you can win the fight.",
     "tips": [
-      "Chronosphere stops everyone inside but you; it is the strongest spell you have.",
-      "Time Dilation makes enemy cooldowns slower and slows them.",
-      "Manta Style is your next item."
+      "Battle Fury lets you clear camps and waves in a few hits.",
+      "Chronosphere freezes everyone inside except you for a few seconds.",
+      "Ward the jungle so you see their movement.",
+      "Time Walk out of a fight that turns bad."
     ],
-    "avoid": "Using Chronosphere on one hero. It has a long cooldown.",
-    "ahead": "Fight near towers and take them with your team.",
-    "behind": "Farm safely and save Chronosphere for defending a tower."
+    "avoid": "Using Chronosphere on one support. Keep it for their carry or a group.",
+    "ahead": "Take towers with your team after every won fight, and farm their jungle while they defend.",
+    "behind": "Farm safe camps near your towers and wait for Manta Style before you fight."
   },
   {
     "title": "Chronosphere fights",
-    "goal": "Manta Style and Black King Bar (pros: about 22-28 minutes).",
-    "loop": "Wait for the enemy to group, then Black King Bar, Time Walk in, and Chronosphere their carry with two more heroes.",
+    "goal": "Buy Manta Style (pros: about 22 minutes) and Black King Bar (pros: about 28 minutes), and win fights with Chronosphere.",
+    "loop": "Wait for their team to group, Time Walk in, Chronosphere their group, and hit their carry while they are frozen.",
     "tips": [
-      "Do not catch your own team inside Chronosphere, unless they are ranged heroes who can hit inside it.",
-      "Aghanim's Scepter (pros: about 30 minutes) gives you more control.",
-      "Tell your team before you Chronosphere so they are ready."
+      "Your team inside Chronosphere is frozen too, so place it carefully.",
+      "Black King Bar stops their stuns before and after Chronosphere.",
+      "Ward around Roshan before your team goes there.",
+      "Time Dilation stops their saves from coming back."
     ],
-    "avoid": "Chronosphere when your team is far. The enemy wakes up and you are alone.",
-    "ahead": "Take Roshan and push high ground with the Aegis.",
-    "behind": "Defend high ground; their heroes stand close on the ramp."
+    "avoid": "Catching your own team in Chronosphere. Place it where only their heroes are.",
+    "ahead": "Take Roshan after a won fight and push high ground with the Aegis.",
+    "behind": "Fight only near your towers and Chronosphere the group that walks up."
   },
   {
     "title": "End the game with one Chronosphere",
-    "goal": "Butterfly (pros: about 41 minutes) so you survive long fights.",
-    "loop": "Fight with your team, wait for their carry to show, and Chronosphere them where your team can hit.",
+    "goal": "End the game with a big Chronosphere, and buy Aghanim's Scepter (pros: about 30 minutes) or Butterfly.",
+    "loop": "Stay near your team, wait for their saves to be used, then Chronosphere their group and kill their carry.",
     "tips": [
-      "Late, even one hero caught in Chronosphere can win the fight.",
-      "Keep buyback gold.",
-      "Fight near Roshan or their towers, where they must stand together."
+      "Keep buyback gold in the late game.",
+      "A good Chronosphere on three heroes can end the game.",
+      "Butterfly is a common late item that keeps you alive while you hit.",
+      "Kill their supports in Chronosphere if their carry has Black King Bar."
     ],
-    "avoid": "Walking alone in fog. If you die first, you lose your biggest spell.",
-    "ahead": "End the game while their key heroes are dead.",
-    "behind": "Defend high ground and wait for them to climb into your Chronosphere."
+    "avoid": "Casting Chronosphere when their Black King Bars are up. Bait them out first.",
+    "ahead": "End the game while their heroes are dead, with Chronosphere ready for their buybacks.",
+    "behind": "Defend your base and Chronosphere the group that walks up the ramp."
   }
 ];
 

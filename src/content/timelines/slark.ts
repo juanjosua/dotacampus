@@ -4,54 +4,59 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 const timeline: TimelinePhase[] = [
   {
     "title": "Steal stats in lane",
-    "goal": "Last hit, and hit enemy laners to steal their stats with Essence Shift.",
-    "loop": "Pounce onto a hero who walks up, hit them while they are leashed, and Dark Pact to remove slows and stuns.",
+    "goal": "Farm the safe lane, steal agility with Essence Shift, and buy Power Treads (pros: about 7 minutes).",
+    "loop": "Last hit, hit the enemy laner when they walk up to steal stats, and Dark Pact to remove their slows or stuns.",
     "tips": [
-      "Power Treads (pros: about 7 minutes).",
-      "Saltwater Shiv slows the hero you hit and helps you catch them.",
-      "Dark Pact removes most debuffs; time it before the stun lands."
+      "Essence Shift takes stats from the hero you hit and gives you agility.",
+      "Dark Pact hurts enemies around you and removes most debuffs.",
+      "Pounce leaps forward and leashes the first hero you hit.",
+      "A Magic Wand is common early (pros: about 6 minutes)."
     ],
-    "avoid": "Pouncing in when you cannot kill and they have stuns ready.",
-    "ahead": "Gank mid or the other side lane with Pounce.",
-    "behind": "Farm the jungle near your tower and wait for Diffusal Blade."
+    "avoid": "Pouncing into their lane when their support is missing. Slark dies fast when stunned early.",
+    "ahead": "Push your wave and farm the nearby camps, then look for kills with Pounce.",
+    "behind": "Farm the wave under your tower and wait for Diffusal Blade before you fight."
   },
   {
     "title": "Diffusal Blade and pick offs",
-    "goal": "Diffusal Blade (pros: about 13 minutes) to burn mana and slow.",
-    "loop": "Farm lanes and camps, and kill heroes who stand alone with Pounce and Diffusal Blade.",
+    "goal": "Finish Diffusal Blade (pros: about 13 minutes) and kill heroes who walk alone.",
+    "loop": "Farm lanes and camps, find a lone hero, Pounce them, and keep hitting until Essence Shift wins the fight.",
     "tips": [
-      "Shadow Dance makes you invisible and heals you fast.",
-      "Fight in the fog where they have no vision.",
-      "Steal stats in every fight; you get stronger each one."
+      "Diffusal Blade burns mana and slows the hero you hit.",
+      "Shadow Dance hides you and heals you fast.",
+      "Ward their jungle before you gank so you can find a target.",
+      "Dark Pact removes the slow that stops your chase."
     ],
-    "avoid": "Fighting in the open against heroes with Dust or true sight.",
-    "ahead": "Keep killing supports and take towers.",
-    "behind": "Farm and pick off only lone heroes near your side."
+    "avoid": "Fighting five heroes at once. Slark wins by killing one at a time.",
+    "ahead": "Take towers with your team after every won fight, and keep picking off lone heroes.",
+    "behind": "Farm safe camps near your towers and catch heroes who walk too far."
   },
   {
     "title": "Aghanim's Scepter and fights",
-    "goal": "Aghanim's Scepter and Black King Bar (pros: about 23-29 minutes).",
-    "loop": "Wait in fog, Pounce onto a support when the fight starts, kill them, and Shadow Dance to heal.",
+    "goal": "Buy Aghanim's Scepter (pros: about 23 minutes) and Black King Bar (pros: about 29 minutes), and join fights late.",
+    "loop": "Wait at the edge of the fight for their stuns, then Pounce in, steal stats, and Shadow Dance when you are low.",
     "tips": [
-      "Shadow Dance in the middle of a fight lets you heal and keep hitting.",
-      "Black King Bar stops stuns that would kill you.",
-      "Hit the hero your team is already attacking."
+      "Join fights after their stuns are used.",
+      "Shadow Dance heals you while they cannot see you.",
+      "Ward around Roshan before your team goes there.",
+      "Black King Bar stops their stuns while you hit."
     ],
-    "avoid": "Starting fights yourself. Come in after the stuns are used.",
+    "avoid": "Being the first hero in a fight. Let their stuns land on someone else first.",
     "ahead": "Take Roshan after a won fight and push high ground with the Aegis.",
-    "behind": "Defend high ground and pick off heroes from fog."
+    "behind": "Fight only near your towers and catch heroes who chase too far."
   },
   {
     "title": "Late game stat thief",
-    "goal": "Disperser and Eye of Skadi (pros: about 36-38 minutes) to chase and survive.",
-    "loop": "Fight with your team, steal stats from their carry, and Shadow Dance to heal back.",
+    "goal": "Win the late game by stealing stats in long fights, and buy Disperser (pros: about 38 minutes) or Eye of Skadi.",
+    "loop": "Wait for their stuns, then jump on their weakest hero, steal stats, and keep fighting until you are much stronger.",
     "tips": [
-      "Keep buyback gold.",
-      "Pounce a hero who tries to run."
+      "Keep buyback gold in the late game.",
+      "Bloodthorn and Eye of Skadi are common late items.",
+      "Kill their supports first in long fights.",
+      "Shadow Dance lets you heal between fights."
     ],
-    "avoid": "Walking into their vision alone.",
-    "ahead": "End the game while their heroes are dead.",
-    "behind": "Defend your base and kill heroes who come too close."
+    "avoid": "Being caught alone without Dark Pact ready. It is your answer to stuns.",
+    "ahead": "End the game while their heroes are dead, and steal stats from the ones who buy back.",
+    "behind": "Defend your base and catch the first hero who walks up the ramp alone."
   }
 ];
 

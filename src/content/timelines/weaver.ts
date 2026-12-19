@@ -4,54 +4,59 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 const timeline: TimelinePhase[] = [
   {
     "title": "Geminate Attack lane",
-    "goal": "Last hit and harass with Geminate Attack.",
-    "loop": "Hit enemies when they come to last hit; Geminate Attack hits twice. Shukuchi makes you invisible and fast to escape or gank.",
+    "goal": "Farm the safe lane with Geminate Attack, harass the enemy laner, and buy Power Treads (pros: about 7 minutes).",
+    "loop": "Last hit, hit the enemy laner when Geminate Attack is ready, and Shukuchi away from ganks.",
     "tips": [
-      "Falcon Blade and Power Treads (pros: about 6-7 minutes).",
-      "The Swarm lowers armor and gives vision.",
-      "Time Lapse returns you to where you were a few seconds ago."
+      "Geminate Attack sends a second attack for free.",
+      "Shukuchi makes you invisible and fast, and hurts enemies you pass.",
+      "The Swarm puts bugs on enemies that hit them and lower their armor.",
+      "A Falcon Blade is common early (pros: about 6 minutes)."
     ],
-    "avoid": "Using Shukuchi to chase when you need it to escape.",
-    "ahead": "Push the lane and kill the enemy support.",
-    "behind": "Farm the jungle and wait for Desolator."
+    "avoid": "Using Shukuchi to farm. It is your escape, and you need it ready for every gank.",
+    "ahead": "Push your wave and farm the nearby camps, then look for kills with Shukuchi.",
+    "behind": "Farm the wave under your tower and keep Shukuchi ready to escape every gank."
   },
   {
     "title": "Desolator and ganks",
-    "goal": "Desolator (pros: about 17 minutes) to kill supports fast.",
-    "loop": "Farm, Shukuchi to a support, hit them with Geminate Attack, and Time Lapse if you get caught.",
+    "goal": "Finish Desolator (pros: about 17 minutes) and Dragon Lance (pros: about 20 minutes), and gank lanes.",
+    "loop": "Farm, Shukuchi into a lane, Swarm the target, and kill them with Desolator hits.",
     "tips": [
-      "Mjollnir (pros: about 18 minutes) makes you farm fast.",
-      "Push towers with Desolator after kills.",
-      "The Swarm on many heroes before a fight."
+      "Desolator lowers armor, so your hits hurt more.",
+      "Time Lapse sends you back a few seconds and heals the damage you took.",
+      "Ward their jungle before you gank so you can find a target.",
+      "The Swarm gives vision of the heroes it hits."
     ],
-    "avoid": "Fighting without Time Lapse ready.",
-    "ahead": "Keep killing supports and take towers.",
-    "behind": "Farm safely and pick off lone heroes."
+    "avoid": "Using Time Lapse too early. It is your second life in fights.",
+    "ahead": "Take towers with your team after every won fight, and keep ganking lanes with Shukuchi.",
+    "behind": "Farm safe camps near your towers and catch heroes who walk too far."
   },
   {
     "title": "Black King Bar and fights",
-    "goal": "Dragon Lance and Black King Bar (pros: about 20-28 minutes).",
-    "loop": "Shukuchi in when the fight starts, hit the closest key target, and Time Lapse out when you are low.",
+    "goal": "Buy Black King Bar (pros: about 28 minutes) and hit their carry in every fight.",
+    "loop": "Wait for their stuns, Shukuchi into the fight, Black King Bar, and keep hitting their key hero.",
     "tips": [
-      "Manta Style removes slows.",
-      "Stay at the back and hit from range.",
-      "Time Lapse heals you and removes debuffs."
+      "Black King Bar stops their stuns while you hit.",
+      "Time Lapse saves you when the fight goes bad.",
+      "Ward around Roshan before your team goes there.",
+      "Swarm their team to lower their armor."
     ],
-    "avoid": "Being first in fights. Let the enemy use stuns on your front line, then Shukuchi in.",
-    "ahead": "Take Roshan and push high ground; you hit towers fast with Desolator.",
-    "behind": "Defend high ground and pick off heroes who climb it first."
+    "avoid": "Being the first hero in a fight. Let their stuns land on someone else first.",
+    "ahead": "Take Roshan after a won fight and push high ground with the Aegis.",
+    "behind": "Fight only near your towers and catch heroes who chase too far."
   },
   {
     "title": "Late game damage",
-    "goal": "Eye of Skadi or Satanic (pros: about 36-42 minutes).",
-    "loop": "Fight with your team, hit the closest key target, and Time Lapse when you are low.",
+    "goal": "Win the late game with Satanic, Mjollnir or Moon Shard, common late items, and hit their key heroes.",
+    "loop": "Stay near your team, hit their key hero, and Time Lapse when you are in danger.",
     "tips": [
-      "Keep buyback gold.",
-      "Push buildings after fights."
+      "Keep buyback gold in the late game.",
+      "Time Lapse is your second life in the late game.",
+      "Swarm their team before fights to lower their armor.",
+      "Use Shukuchi to reach their supports at the back of the fight."
     ],
-    "avoid": "Getting caught while Time Lapse is on cooldown. It is what keeps you alive in every fight.",
-    "ahead": "Push the last buildings while their heroes are dead; Geminate Attack takes towers fast.",
-    "behind": "Defend high ground, Shukuchi onto heroes who walk up first, and Time Lapse back out."
+    "avoid": "Being caught alone without Time Lapse ready. It is the only thing that saves you late.",
+    "ahead": "End the game while their heroes are dead, with Shukuchi to reach the ones who buy back.",
+    "behind": "Defend your base and catch the first hero who walks up the ramp alone."
   }
 ];
 

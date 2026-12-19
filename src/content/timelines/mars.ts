@@ -4,54 +4,59 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 const timeline: TimelinePhase[] = [
   {
     "title": "Spear of Mars offlane",
-    "goal": "Take experience, harass with God's Rebuke, and stun with Spear of Mars.",
-    "loop": "God's Rebuke the enemy and the wave, and Spear of Mars a hero toward a tree or a wall to stun them.",
+    "goal": "Survive the offlane with Bulwark, hit heroes with Spear of Mars, and buy Phase Boots (pros: about 8 minutes).",
+    "loop": "Hit the enemy laners with God's Rebuke when they are close, Spear them into a tree or wall, and stay near the wave.",
     "tips": [
-      "Phase Boots (pros: about 8 minutes).",
-      "Bulwark blocks damage from the front.",
-      "Arena of Blood at level 6 traps heroes inside."
+      "Spear of Mars hits a hero and stuns them if they hit a tree, wall or building.",
+      "God's Rebuke hits enemies in front of you and knocks them back.",
+      "Bulwark blocks part of the damage from attacks that hit your front.",
+      "A Magic Wand is common early (pros: about 5 minutes)."
     ],
-    "avoid": "Throwing Spear of Mars into open ground. It stuns only when it pins a hero to a wall or tree.",
-    "ahead": "Kill the enemy support with Spear of Mars and God's Rebuke.",
-    "behind": "Farm the camps near your lane and stay alive with Bulwark."
+    "avoid": "Throwing Spear into the open where there are no trees. It only stuns against a wall.",
+    "ahead": "Push their T1 with your support and take their jungle camps while their carry is in lane.",
+    "behind": "Stay near the wave, use Bulwark to block their hits, and wait for Arena of Blood."
   },
   {
     "title": "Blink Dagger and Arena of Blood",
-    "goal": "Blink Dagger (pros: about 15 minutes) to start fights.",
-    "loop": "Blink in, Arena of Blood the group, and Spear of Mars a hero into the arena wall.",
+    "goal": "Buy Blink Dagger (pros: about 15 minutes) and trap their team in Arena of Blood.",
+    "loop": "Blink in, cast Arena of Blood around their team, and Spear them into the Arena wall.",
     "tips": [
-      "The arena wall stops heroes from leaving; Spear stuns on it.",
-      "God's Rebuke hits everyone in front of you.",
-      "Eul's Scepter (pros: about 16 minutes) helps set up."
+      "Arena of Blood makes a wall that enemies cannot cross.",
+      "Spear of Mars into the Arena wall stuns the hero it carries.",
+      "Ward their jungle before you gank so you can find a target.",
+      "God's Rebuke knocks them back into the arena."
     ],
-    "avoid": "Arena of Blood on one hero.",
-    "ahead": "Smoke with your team and catch them in their jungle.",
-    "behind": "Farm safely and save Arena to defend a tower."
+    "avoid": "Casting Arena on one hero when their team is far. Trap a group.",
+    "ahead": "Take towers with your team after every won fight, and keep ganking lanes with Blink.",
+    "behind": "Defend towers with your team and Arena their divers so they are stuck under your tower."
   },
   {
     "title": "Black King Bar and fights",
-    "goal": "Black King Bar (pros: about 24 minutes) to fight in the arena.",
-    "loop": "Blink in, Black King Bar, Arena of Blood, and Spear and Rebuke the group.",
+    "goal": "Buy Black King Bar (pros: about 24 minutes) and stand in the middle of fights.",
+    "loop": "Blink in, Black King Bar, Arena their team, and keep hitting them with God's Rebuke.",
     "tips": [
-      "Aghanim's Scepter (pros: about 28 minutes) gives more power.",
-      "Bulwark protects you from the front.",
-      "Fight near Roshan; enemies stand close."
+      "Black King Bar stops their stuns while you fight inside the Arena.",
+      "Bulwark blocks part of their hits when you face them.",
+      "Ward around Roshan before your team goes there.",
+      "Spear the hero who tries to run."
     ],
-    "avoid": "Blinking in before your team. Wait until they are close enough to follow you in.",
+    "avoid": "Going in before your team is close. You are tanky, but you cannot win a fight alone.",
     "ahead": "Take Roshan after a won fight and push high ground with the Aegis.",
-    "behind": "Defend high ground and Arena them on the ramp."
+    "behind": "Fight only near your towers and Arena the group that walks up."
   },
   {
     "title": "Late game control",
-    "goal": "Shiva's Guard (pros: about 33 minutes) to fight longer.",
-    "loop": "Walk with your team, blink in, and Arena of Blood their group.",
+    "goal": "Trap their team with Arena of Blood in every big fight, and buy Shiva's Guard or Refresher Orb, common late items.",
+    "loop": "Stay near your team, Blink in, Arena their group, and Spear the hero who tries to run.",
     "tips": [
-      "Keep buyback gold.",
-      "Scythe of Vyse (pros: about 37 minutes) stops a key hero."
+      "Keep buyback gold in the late game.",
+      "Refresher Orb gives you a second Arena in one fight.",
+      "Arena their ramp so they cannot come down.",
+      "Eul's Scepter and Aeon Disk keep you alive."
     ],
-    "avoid": "Showing yourself before the fight. If they see you, they spread out and your big spell catches only one hero.",
-    "ahead": "End the game while their heroes are dead.",
-    "behind": "Defend your base and Arena them on the ramp."
+    "avoid": "Dying first before you cast Arena. Wait for their stuns to land on someone else.",
+    "ahead": "End the game while their heroes are dead, with Arena ready for their buybacks.",
+    "behind": "Defend your base and Arena the group that walks up the ramp."
   }
 ];
 
