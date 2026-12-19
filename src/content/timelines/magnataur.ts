@@ -11,8 +11,8 @@ const timeline: TimelinePhase[] = [
       "Pros finish Power Treads at about 7 minutes.",
       "Pull the enemy wave into your jungle when you cannot stay in lane."
     ],
-    "avoid": "Walking forward alone without Skewer ready.",
-    "ahead": "Push the lane to their tower and kill the enemy support.",
+    "avoid": "Walking forward alone without Skewer ready. You have no other escape early.",
+    "ahead": "Push the lane to their tower and kill the enemy support with Shockwave and your carry.",
     "behind": "Take experience from the wave and farm the camps near your lane."
   },
   {
@@ -21,12 +21,12 @@ const timeline: TimelinePhase[] = [
     "loop": "Farm with Mask of Madness and Empower, then blink in when the enemy stands close together. Reverse Polarity, then Skewer them to your team.",
     "tips": [
       "Wait in fog or behind trees; the enemy must not see you before you blink.",
-      "Empower your carry before the fight.",
+      "Empower your carry before the fight for cleave damage.",
       "Pros buy Mask of Madness at about 11 minutes for fast farm."
     ],
     "avoid": "Blinking in on one hero. Reverse Polarity is worth the most on three or more.",
-    "ahead": "Smoke with your team and catch them in their jungle.",
-    "behind": "Farm safely and save Reverse Polarity to defend a tower."
+    "ahead": "Smoke with your team and catch them in their jungle with Blink and Reverse Polarity.",
+    "behind": "Farm safely and save Reverse Polarity to defend a tower when they dive."
   },
   {
     "title": "Fight for Roshan",
@@ -37,9 +37,9 @@ const timeline: TimelinePhase[] = [
       "Skewer a key enemy into your team after the stun.",
       "Use Shockwave on the group while they are stunned."
     ],
-    "avoid": "Starting a fight when your team is far away.",
-    "ahead": "Push high ground after a won fight.",
-    "behind": "Defend high ground; they walk up a narrow ramp."
+    "avoid": "Starting a fight when your team is far away. They cannot follow up your stun.",
+    "ahead": "Push high ground after a won fight, and keep Reverse Polarity for their defence.",
+    "behind": "Defend high ground; they must walk up a narrow ramp right into Reverse Polarity."
   },
   {
     "title": "Save Reverse Polarity for the deciding fight",

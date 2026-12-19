@@ -7,7 +7,7 @@ const timeline: TimelinePhase[] = [
     "goal": "Last hit with you and the bear, and win trades with two units at once.",
     "loop": "You and the bear both last hit. Send the bear at the enemy laner when they come close to your wave.",
     "tips": [
-      "Power Treads (pros: about 6 minutes).",
+      "Power Treads is your first big item (pros: about 6 minutes).",
       "Spirit Link shares lifesteal between you and the bear.",
       "The bear cannot attack if it goes too far from you."
     ],
@@ -26,7 +26,7 @@ const timeline: TimelinePhase[] = [
     ],
     "avoid": "Pushing deep with no vision. They can catch you and the bear together.",
     "ahead": "Take towers and Roshan with your team while the bear is the strongest unit on the map.",
-    "behind": "Farm safely and defend towers with the bear in front."
+    "behind": "Farm safely and defend towers with the bear in front of you, not behind."
   },
   {
     "title": "Aghanim's Scepter fights",
@@ -34,12 +34,12 @@ const timeline: TimelinePhase[] = [
     "loop": "Send the bear onto their weakest core, and keep you and the bear hitting.",
     "tips": [
       "True Form makes you tough enough to fight next to the bear.",
-      "Savage Roar enemies off your carry.",
+      "Savage Roar makes enemies run off your carry.",
       "Keep the bear near you so it can attack."
     ],
-    "avoid": "Fighting where they can burst the bear in seconds.",
+    "avoid": "Fighting where they can burst the bear in seconds. Keep it near you and your team.",
     "ahead": "Take Roshan with your team, then push high ground with the bear in front.",
-    "behind": "Defend high ground with the bear and Roar heroes who climb."
+    "behind": "Defend high ground with the bear and Savage Roar the heroes who climb the ramp."
   },
   {
     "title": "End before late",
@@ -47,12 +47,12 @@ const timeline: TimelinePhase[] = [
     "loop": "Push with the bear and your team, and take every building you can.",
     "tips": [
       "Keep buyback gold for the last fights.",
-      "Push buildings after every won fight.",
+      "Push buildings right after every won fight.",
       "The bear takes buildings fast; send it to towers."
     ],
     "avoid": "Waiting too long. Lone Druid is strongest in the middle of the game.",
-    "ahead": "End the game while their heroes are dead.",
-    "behind": "Defend your base and wait for one good fight."
+    "ahead": "End the game while their heroes are dead, with the bear on their buildings.",
+    "behind": "Defend your base and wait for one good fight before you push out."
   }
 ];
 

@@ -12,7 +12,7 @@ const timeline: TimelinePhase[] = [
       "Chemical Rage at level 6 makes your farm and regen much faster."
     ],
     "avoid": "Throwing Concoction too late. It explodes on you if you hold it too long.",
-    "ahead": "Push the wave and farm the enemy jungle near your lane.",
+    "ahead": "Push the wave and farm the enemy jungle near your lane while their carry is busy.",
     "behind": "Farm the jungle with Chemical Rage and stay away from the river."
   },
   {
@@ -24,9 +24,9 @@ const timeline: TimelinePhase[] = [
       "Blink in with Chemical Rage on so you stay alive.",
       "Your gold lets you buy an Aghanim's Scepter for an ally later."
     ],
-    "avoid": "Diving into five heroes with no Black King Bar.",
-    "ahead": "Group with your team, take towers and force fights around them.",
-    "behind": "Farm hard; Alchemist catches up faster than any other hero."
+    "avoid": "Diving into five heroes with no Black King Bar. Their stuns and slows kill you.",
+    "ahead": "Group with your team, take towers, and force fights around them with Blink Dagger.",
+    "behind": "Farm hard on the safe side; Alchemist catches up faster than any other hero."
   },
   {
     "title": "Black King Bar and the front line",
@@ -37,9 +37,9 @@ const timeline: TimelinePhase[] = [
       "Concoction a hero before you blink; the stun lands as you arrive.",
       "Take Roshan with your team; you kill it fast with Radiance."
     ],
-    "avoid": "Using Black King Bar too early, before they show their spells.",
-    "ahead": "Take Roshan and push high ground with the Aegis.",
-    "behind": "Farm the safe side and defend with Radiance on the ramp."
+    "avoid": "Using Black King Bar too early, before they show their spells. Wait for their first stun.",
+    "ahead": "Take Roshan after a won fight and push high ground with the Aegis.",
+    "behind": "Farm the safe side and defend the ramp with Radiance burning their heroes."
   },
   {
     "title": "Unstoppable late game",
@@ -51,7 +51,7 @@ const timeline: TimelinePhase[] = [
       "Keep buyback gold; you have more than anyone."
     ],
     "avoid": "Waiting too long. Their carry will outscale you if the game drags.",
-    "ahead": "End the game now; your items are ahead of theirs.",
+    "ahead": "End the game now while your items are ahead of theirs and their heroes are dead.",
     "behind": "Defend high ground and look for one good fight to turn it."
   }
 ];

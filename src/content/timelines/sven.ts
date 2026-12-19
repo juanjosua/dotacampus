@@ -4,16 +4,16 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 const timeline: TimelinePhase[] = [
   {
     "title": "Storm Hammer lane",
-    "goal": "Last hit well and stun enemy laners who stand close.",
+    "goal": "Last hit well, stun enemy laners who stand close, and buy Power Treads (pros: about 6 minutes).",
     "loop": "Hit creeps, and when the enemy trades, Storm Hammer and hit them with Great Cleave.",
     "tips": [
-      "Power Treads (pros: about 6 minutes).",
+      "Storm Hammer stuns every enemy near the hero it hits.",
       "Warcry gives armor and speed to you and your team.",
       "Great Cleave hits many creeps at once."
     ],
-    "avoid": "Using Storm Hammer for farm. Keep it for heroes.",
-    "ahead": "Push the lane and kill the enemy support with Storm Hammer.",
-    "behind": "Farm the jungle and wait for Mask of Madness."
+    "avoid": "Using Storm Hammer only for farm. Keep it ready for heroes who walk up.",
+    "ahead": "Push the lane and kill the enemy support with Storm Hammer when they stand close.",
+    "behind": "Farm the jungle camps near your lane and wait for Mask of Madness."
   },
   {
     "title": "Mask of Madness and farm",
@@ -38,20 +38,20 @@ const timeline: TimelinePhase[] = [
       "Warcry right before your team runs in; armor and speed help everyone."
     ],
     "avoid": "Blinking in before your team. Even with Black King Bar, five heroes can still hit you.",
-    "ahead": "Take Roshan and push high ground with the Aegis.",
+    "ahead": "Take Roshan after a won fight and push high ground with the Aegis.",
     "behind": "Defend high ground; cleave hits everyone who climbs the narrow ramp together."
   },
   {
     "title": "Late cleave",
-    "goal": "Satanic (pros: about 37 minutes) to heal back in long fights.",
+    "goal": "Buy Satanic (pros: about 37 minutes) to heal back in long fights, and cleave their whole team.",
     "loop": "Walk with your team, Storm Hammer the group when the fight starts, and cleave the heroes who stand together.",
     "tips": [
       "Keep buyback gold; the last fights decide the game.",
       "After a won fight, cleave the creeps and hit the buildings fast.",
       "Sabatons of Mordiggian or Swift Blink are common last items."
     ],
-    "avoid": "Getting caught in a fight while God's Strength is on cooldown.",
-    "ahead": "End the game while their heroes are dead.",
+    "avoid": "Getting caught in a fight while God's Strength is on cooldown. Wait for it before you go in.",
+    "ahead": "End the game while their heroes are dead, and cleave the creeps on their high ground.",
     "behind": "Defend your base and wait for them to group on the ramp before you blink in."
   }
 ];

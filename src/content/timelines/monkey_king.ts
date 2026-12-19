@@ -4,16 +4,16 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 const timeline: TimelinePhase[] = [
   {
     "title": "Jingu Mastery lane",
-    "goal": "Win the lane with Jingu Mastery hits and Boundless Strike.",
+    "goal": "Win the lane with Jingu Mastery hits and Boundless Strike, and buy Power Treads (pros: about 6 minutes).",
     "loop": "Hit the enemy four times to charge Jingu Mastery, then use the charges for big hits that heal you.",
     "tips": [
       "Tree Dance lets you jump to trees and away from danger.",
       "Boundless Strike stuns in a line; aim it at a hero and the creeps behind them.",
-      "Power Treads (pros: about 6 minutes)."
+      "Jingu Mastery gives you strong hits that heal you."
     ],
     "avoid": "Standing on a tree in front of the enemy; if they hit the tree, you fall and get stunned.",
-    "ahead": "Gank mid with Tree Dance and Boundless Strike.",
-    "behind": "Farm the jungle and wait for Radiance."
+    "ahead": "Gank mid with Tree Dance and Boundless Strike, then come back for your wave.",
+    "behind": "Farm the jungle near your lane and wait for Radiance before you fight."
   },
   {
     "title": "Radiance and the farm route",
@@ -38,8 +38,8 @@ const timeline: TimelinePhase[] = [
       "Fight near Roshan where the pit makes enemies stand close together."
     ],
     "avoid": "Jumping in before your team is close. Wukong's Command does not save you alone.",
-    "ahead": "Take Roshan and push high ground with the Aegis.",
-    "behind": "Defend high ground; the ramp keeps them inside your ring."
+    "ahead": "Take Roshan after a won fight and push high ground with the Aegis.",
+    "behind": "Defend high ground and cast your ring on the narrow ramp where they must walk."
   },
   {
     "title": "Late game fights",
@@ -48,10 +48,10 @@ const timeline: TimelinePhase[] = [
     "tips": [
       "Trees near the high ground let you jump in from fog.",
       "Parasma (pros: about 40 minutes) adds more damage.",
-      "Keep buyback gold."
+      "Keep buyback gold; one death late can lose the game."
     ],
     "avoid": "Getting caught in the open with no trees around you to jump to.",
-    "ahead": "Push the last buildings while their heroes are dead.",
+    "ahead": "Push the last buildings while their heroes are dead, with Wukong's Command ready for buybacks.",
     "behind": "Defend your base with Wukong's Command on the ramp and wait for one good fight."
   }
 ];

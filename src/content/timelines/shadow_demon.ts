@@ -12,12 +12,12 @@ const timeline: TimelinePhase[] = [
       "Demonic Purge at level 6 slows and removes buffs."
     ],
     "avoid": "Releasing Shadow Poison with only one stack. Build stacks first for big damage.",
-    "ahead": "Walk to mid with Disruption and Poison ready.",
-    "behind": "Stay near your tower, ward, and keep your carry farming."
+    "ahead": "Walk to mid with Disruption and Shadow Poison ready, and set up a kill for your mid hero.",
+    "behind": "Stay near your tower, ward your side, and keep your carry farming with Disruption ready."
   },
   {
     "title": "Ganks and saves",
-    "goal": "Solar Crest (pros: about 23 minutes) to help your carry.",
+    "goal": "Buy Solar Crest (pros: about 23 minutes) to help your carry, and gank with your team.",
     "loop": "Disruption an enemy hero, have your team stand where they will appear, then Shadow Poison and Purge them as they come out.",
     "tips": [
       "Disruption illusions of the enemy fight for you.",
@@ -25,8 +25,8 @@ const timeline: TimelinePhase[] = [
       "Ward the enemy jungle before your team moves in."
     ],
     "avoid": "Using Disruption on an enemy who is about to die. It saves them for a few seconds.",
-    "ahead": "Keep ganking with your team and take towers.",
-    "behind": "Defend towers and save your carry with Disruption when they dive."
+    "ahead": "Keep ganking with your team, take towers after every won fight, and ward deeper.",
+    "behind": "Defend towers with your team and save your carry with Disruption when they dive."
   },
   {
     "title": "Blink Dagger and fights",
@@ -38,7 +38,7 @@ const timeline: TimelinePhase[] = [
       "Ward around Roshan before your team starts it."
     ],
     "avoid": "Walking into fog alone to ward. You are your team's save; die last.",
-    "ahead": "Take Roshan with your team and push high ground.",
+    "ahead": "Take Roshan with your team after a won fight and push high ground with the Aegis.",
     "behind": "Defend high ground and Poison the group as they climb the ramp."
   },
   {
@@ -46,13 +46,13 @@ const timeline: TimelinePhase[] = [
     "goal": "Aeon Disk (pros: about 38 minutes) so you survive when they jump on you first.",
     "loop": "Stay near your carry, Disruption them when they are caught, and Purge the enemy carry when the fight starts.",
     "tips": [
-      "Keep buyback gold.",
+      "Keep buyback gold; one death late can lose the game.",
       "Disruption can also save an ally from a big ultimate.",
       "Aether Lens (pros: about 42 minutes) lets you cast from farther away."
     ],
     "avoid": "Dying first in a fight. Stay back until you see who the enemy wants to kill.",
-    "ahead": "End the game while their heroes are dead.",
-    "behind": "Defend your base and save your carry until the fight turns."
+    "ahead": "End the game while their heroes are dead, with Disruption ready for the carry who buys back.",
+    "behind": "Defend your base and save your carry with Disruption until the fight turns your way."
   }
 ];
 
