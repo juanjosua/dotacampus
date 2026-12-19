@@ -97,7 +97,8 @@ Hero pages have a "Game timeline" section (`src/components/TimelinePanel.tsx` on
   - Write a spec with `TIMELINES = {id: [4 phases]}`. Each phase has: title, goal, loop, tips (1–4), avoid, ahead, behind.
   - Run `python scripts/timeline-gen.py spec.py`, then `python scripts/hero-index.py`, then translate as above.
   - Give the late phases real advice, not one-word lines.
-- All 127 heroes with guides have timeline plans. Bex has no guide: no source for its spells was reachable (OpenDota has no ability text for it, and Liquipedia/Fandom refuse automated access).
+- All 128 heroes have guides and timeline plans. Bex's facts came from hotspawn and dota2changer; bo3.gg, Liquipedia and Fandom refuse automated access.
+- Keep timeline lines full: goal, loop, avoid, ahead and behind at 12 words or more, tips at 7 words or more. Check every claim against the hero's real spells and items, and never mention an item you cannot confirm exists.
 
 ## Pro builds
 
@@ -106,6 +107,11 @@ Hero pages have a "Game timeline" section (`src/components/TimelinePanel.tsx` on
 - The cache in `scripts/opendota/cache/` is gitignored and rebuilds itself.
 - Heroes mostly played in public games have too few pro games; they use pub builds (see Stack and layout).
 - dota2protracker.com shows a bot check to automated access. Do not try to get around it.
+
+## Matchup stats
+
+- `python scripts/opendota/matchups.py . 7.42 <YYYY-MM-DD patch date> [first match id]` builds `src/data/matchups.json` from Divine+ public matches in 5M-id chunks. It sleeps through OpenDota 429s, which can last hours (the limit looks daily), so run it in the background.
+- `src/components/MatchupStats.tsx` shows best/worst matchups and best allies on the hero page. It hides itself until the file has at least 10000 games.
 
 ## Deploy
 
