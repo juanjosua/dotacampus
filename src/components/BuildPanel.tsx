@@ -3,13 +3,13 @@ import builds from "@/data/builds.json";
 import { fill, type UIStrings } from "@/i18n";
 
 export type Thing = { key: string; name: string };
-export type Timed = Thing & { min: number };
+export type Timed = Thing & { min?: number };
 export type Build = {
   pos: number;
   matches: number;
   patch: string;
-  /** "pro" = OpenDota tournament games; absent = dota2protracker 7000+ MMR games */
-  source?: "pro";
+  /** "pro" = OpenDota tournament games; "pub" = OpenDota public-game item popularity (items only); absent = dota2protracker 7000+ MMR games */
+  source?: "pro" | "pub";
   start: Thing[];
   skills: Thing[];
   core: Timed[];
@@ -57,11 +57,13 @@ export function BuildPanel({ hero, pos, t }: { hero: string; pos: number; t: UIS
   const b = getBuild(hero, pos);
   if (!b) return null;
   const order = [...new Set(b.skills.map((s) => s.key))];
+  const title = b.source === "pro" ? t.buildTitlePro : b.source === "pub" ? t.buildTitlePub : t.buildTitle;
+  const source = b.source === "pro" ? t.buildSourcePro : b.source === "pub" ? t.buildSourcePub : t.buildSource;
   return (
     <section className="mt-16">
       <span className="eyebrow">{t.buildEyebrow}</span>
-      <h2 className="mb-2 mt-2 font-display text-3xl font-semibold">{b.source === "pro" ? t.buildTitlePro : t.buildTitle}</h2>
-      <p className="mb-6 max-w-2xl text-sm text-muted">{fill(b.source === "pro" ? t.buildSourcePro : t.buildSource, { n: b.matches.toLocaleString("en-US"), pos: b.pos, patch: b.patch })}</p>
+      <h2 className="mb-2 mt-2 font-display text-3xl font-semibold">{title}</h2>
+      <p className="mb-6 max-w-2xl text-sm text-muted">{fill(source, { n: b.matches.toLocaleString("en-US"), pos: b.pos, patch: b.patch })}</p>
       <div className="grid gap-4 lg:grid-cols-2">
         <div className="card p-6">
           <h3 className="text-sm font-semibold text-gold">{t.buildStart}</h3>
@@ -70,6 +72,7 @@ export function BuildPanel({ hero, pos, t }: { hero: string; pos: number; t: UIS
               <Icon key={i} kind="items" t={s} size={34} />
             ))}
           </div>
+          {b.skills.length > 0 && (<>
           <h3 className="mt-7 text-sm font-semibold text-gold">{t.buildSkills}</h3>
           <div className="mt-4 overflow-x-auto">
             <table className="border-separate border-spacing-1 text-center text-xs">
@@ -102,6 +105,7 @@ export function BuildPanel({ hero, pos, t }: { hero: string; pos: number; t: UIS
               </tbody>
             </table>
           </div>
+          </>)}
         </div>
         <div className="card p-6">
           <h3 className="text-sm font-semibold text-gold">{t.buildCore}</h3>
@@ -109,7 +113,7 @@ export function BuildPanel({ hero, pos, t }: { hero: string; pos: number; t: UIS
             {b.core.map((s, i) => (
               <li key={i} className="flex flex-col items-center gap-1">
                 <Icon kind="items" t={s} />
-                <span className="text-xs text-muted">{fill(t.buildMin, { m: s.min })}</span>
+                {s.min !== undefined && <span className="text-xs text-muted">{fill(t.buildMin, { m: s.min })}</span>}
               </li>
             ))}
           </ol>
@@ -120,7 +124,7 @@ export function BuildPanel({ hero, pos, t }: { hero: string; pos: number; t: UIS
                 {b.later.map((s, i) => (
                   <li key={i} className="flex flex-col items-center gap-1">
                     <Icon kind="items" t={s} size={34} />
-                    <span className="text-xs text-muted">{fill(t.buildMin, { m: s.min })}</span>
+                    {s.min !== undefined && <span className="text-xs text-muted">{fill(t.buildMin, { m: s.min })}</span>}
                   </li>
                 ))}
               </ul>

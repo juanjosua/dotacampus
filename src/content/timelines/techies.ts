@@ -8,7 +8,7 @@ const timeline: TimelinePhase[] = [
     "loop": "Sticky Bomb sticks to a hero, slows them, and explodes. Blast Off! jumps you onto heroes, hurts and silences them, but costs your own health.",
     "tips": [
       "Arcane Boots (pros: about 14 minutes).",
-      "Reactive Tazer stuns heroes who hit you.",
+      "Reactive Tazer disarms heroes who hit you and makes you faster.",
       "Proximity Mines at level 6 explode when enemies walk near."
     ],
     "avoid": "Using Blast Off! at low health. It can leave you too low to escape.",

@@ -38,7 +38,7 @@ export function TimelinePanel({ hero, pos, name, text, t }: { hero: string; pos:
   const shownPos = d ? Number(Object.keys(all).find((k) => all[k] === d)) : pos;
   if (!d && !text) return null;
   const b = getBuild(hero, shownPos);
-  const items = b ? [...b.core, ...b.later] : [];
+  const items = b ? [...b.core, ...b.later].filter((it): it is typeof it & { min: number } => it.min !== undefined) : [];
   const phases: PhaseData[] = MARKS.map((min, i) => {
     const done = items.filter((it) => it.min >= FROM[i] && (i === 3 || it.min < MARKS[i]));
     return {
