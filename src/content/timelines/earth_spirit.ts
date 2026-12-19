@@ -4,55 +4,59 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 const timeline: TimelinePhase[] = [
   {
     "title": "Stones and early rotations",
-    "goal": "Last hit, win rune fights, and rotate to side lanes with Rolling Boulder and Boulder Smash.",
-    "loop": "Kick a stone with Boulder Smash to hurt and slow, Rolling Boulder through a stone to stun, and Geomagnetic Grip a stone to silence.",
+    "goal": "Win mid with Boulder Smash and Rolling Boulder, and buy Power Treads (pros: about 8 minutes).",
+    "loop": "Last hit, Smash a Stone Remnant into the enemy mid, and rotate to side lanes with Rolling Boulder.",
     "tips": [
-      "Power Treads (pros: about 8 minutes).",
-      "Stone Remnants make every spell stronger; keep charges for fights.",
-      "Rotate to a side lane after each rune; your stun works best on heroes far from their tower."
+      "Boulder Smash kicks a unit or stone, hurting and slowing enemies.",
+      "Rolling Boulder rolls you forward and stuns the first hero hit.",
+      "Geomagnetic Grip pulls a stone or ally to you and silences enemies.",
+      "A Magic Wand is common early (pros: about 4 minutes)."
     ],
-    "avoid": "Using all your stones on harass. With no stones you have no stun or escape.",
-    "ahead": "Keep rotating with your support and kill heroes in side lanes.",
-    "behind": "Stay mid, take experience, and only rotate with a stun from a teammate."
+    "avoid": "Using all your Stone Remnants in lane. Keep some for ganks and escapes.",
+    "ahead": "Rotate to a side lane, Roll in, Smash them, and Grip them back to your team.",
+    "behind": "Farm the wave under your tower and Roll away when they gank you."
   },
   {
     "title": "Spirit Vessel and team ganks",
-    "goal": "Spirit Vessel (pros: about 14 minutes) to stop enemy healing and finish kills.",
-    "loop": "Smoke with your team, Rolling Boulder onto a lone hero, Boulder Smash them to your team and Geomagnetic Grip to silence.",
+    "goal": "Buy Spirit Vessel (pros: about 14 minutes) and gank with your team.",
+    "loop": "Smoke with your team, Roll in on a hero, Smash them toward your team, and Grip to silence them.",
     "tips": [
-      "Boulder Smash can also kick an ally out of danger.",
-      "Magnetize spreads damage and silences the enemy group.",
-      "Use Spirit Vessel on heroes who heal a lot."
+      "Spirit Vessel lowers their healing and hurts them over time.",
+      "Magnetize hurts and silences heroes over time.",
+      "Ward their jungle before you gank so you can find a target.",
+      "Grip an ally to pull them out of danger."
     ],
-    "avoid": "Rolling into four heroes alone. Your spells set up kills; they do not kill on their own.",
-    "ahead": "Keep ganking and take towers after each kill.",
-    "behind": "Defend with stones and save allies with Boulder Smash."
+    "avoid": "Ganking alone with no stones left. You need them to Roll away when they turn.",
+    "ahead": "Take towers with your team after every won fight, and keep ganking lanes.",
+    "behind": "Defend towers with your team and Smash the divers away from your carry."
   },
   {
     "title": "Black King Bar and fights",
-    "goal": "Black King Bar (pros: about 23 minutes) so you can roll in without being stopped.",
-    "loop": "Black King Bar, roll in, Magnetize the group, then kick and grip heroes into your team.",
+    "goal": "Buy Black King Bar (pros: about 23 minutes) and win fights with Magnetize on their whole team.",
+    "loop": "Roll into their group, Magnetize them, and kick stones through them to keep Magnetize going.",
     "tips": [
-      "Kaya and Sange or Heart of Tarrasque (pros: about 30-31 minutes) keep you alive.",
-      "Silence their spell casters with Geomagnetic Grip.",
-      "Save an ally with Boulder Smash if they get caught."
+      "Black King Bar stops their stuns while you fight.",
+      "A Stone Remnant near a Magnetized hero spreads Magnetize again.",
+      "Ward around Roshan before your team goes there.",
+      "Kick their carry away from your team with Boulder Smash."
     ],
-    "avoid": "Starting fights before your team is close.",
-    "ahead": "Take Roshan and push high ground with your team.",
-    "behind": "Defend high ground and kick heroes who climb the ramp back down."
+    "avoid": "Going in alone before your team can follow. Earth Spirit dies fast with no stones left.",
+    "ahead": "Take Roshan after a won fight and push high ground with the Aegis.",
+    "behind": "Fight only near your towers and Smash the first hero who walks up."
   },
   {
     "title": "Late game control",
-    "goal": "Shiva's Guard (pros: about 35 minutes) to fight longer and slow the enemy.",
-    "loop": "Walk with your team, Magnetize the group in fights, and silence their key casters.",
+    "goal": "Control big fights with Magnetize and stone kicks, and buy Shiva's Guard (pros: about 35 minutes).",
+    "loop": "Stay near your team, Roll into their group when your team is ready, Magnetize, and Smash their carry away.",
     "tips": [
-      "Keep stones for big fights.",
-      "Keep buyback gold.",
-      "Kick their carry into your team at the start of a fight."
+      "Keep buyback gold in the late game.",
+      "Kaya and Sange and Octarine Core are common late items.",
+      "Grip an ally out of a fight they cannot win.",
+      "Kick their carry into your team or away from the fight."
     ],
-    "avoid": "Being the first hero they see in fog. You start fights with your team, not alone.",
-    "ahead": "End the game while their key heroes are dead.",
-    "behind": "Defend your base, kick their key hero into your team, and turn the fight."
+    "avoid": "Dying first before you cast Magnetize. Wait for their stuns to land on someone else.",
+    "ahead": "End the game while their heroes are dead, with stones ready for their buybacks.",
+    "behind": "Defend your base and Magnetize the group that walks up the ramp."
   }
 ];
 

@@ -4,55 +4,59 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 const timeline: TimelinePhase[] = [
   {
     "title": "Astral Spirit harass",
-    "goal": "Harass with Astral Spirit, protect your carry, and help your lane win.",
-    "loop": "Send Astral Spirit through the enemy heroes and the wave; it comes back and makes you faster.",
+    "goal": "Harass the enemy laners with Astral Spirit and Echo Stomp, and buy Phase Boots, the common first boots here.",
+    "loop": "Send Astral Spirit through the enemy laners, Echo Stomp them when your carry can follow, and pull the small camp.",
     "tips": [
-      "Tranquil or Phase Boots are common early.",
-      "Echo Stomp knocks enemies out; hitting them wakes them.",
-      "Natural Order lowers enemy armor around you."
+      "Astral Spirit flies through enemies, hurts them, and makes you faster when it comes back.",
+      "Echo Stomp puts enemies around you to sleep after a short channel.",
+      "Natural Order lowers the armor and magic resistance of enemies near you.",
+      "Mask of Madness is a common early item for this hero."
     ],
-    "avoid": "Channeling Echo Stomp in front of enemy stuns. It can be stopped.",
-    "ahead": "Rotate to mid with Echo Stomp and Astral Spirit to kill the enemy mid.",
-    "behind": "Stay near your tower and harass with the Spirit."
+    "avoid": "Channelling Echo Stomp where they can walk away. Use it when they are stuck or busy.",
+    "ahead": "Rotate to mid and gank with Echo Stomp and Astral Spirit while their mid is low.",
+    "behind": "Stay near your tower and Echo Stomp the heroes who dive your carry."
   },
   {
     "title": "Earth Splitter fights",
-    "goal": "Earth Splitter at level 6 and wards around the map.",
-    "loop": "Ward, send the Spirit to see, then Earth Splitter along the line they walk.",
+    "goal": "Use Earth Splitter at level 6 to slow and hurt their whole team in a line.",
+    "loop": "Fight with your team, Echo Stomp their group, and cast Earth Splitter where they will stand when it lands.",
     "tips": [
-      "Earth Splitter breaks after 3 seconds; aim where they will be.",
-      "Natural Order makes your team hit harder.",
-      "Astral Spirit gives vision."
+      "Earth Splitter cracks the ground, then pulls enemies to the middle, slows them, and hurts them.",
+      "Natural Order makes every spell and hit from your team hurt more.",
+      "Ward their jungle before you gank so you can find a target.",
+      "Cast Earth Splitter a little before they arrive."
     ],
-    "avoid": "Casting Earth Splitter where they can just walk out before it breaks.",
-    "ahead": "Smoke and catch them with Stomp and Splitter.",
-    "behind": "Defend towers and cast Earth Splitter on the heroes who dive them."
+    "avoid": "Casting Earth Splitter where they already stand. It lands after a delay, so aim ahead.",
+    "ahead": "Take towers with your team after every won fight, and keep ganking with Echo Stomp.",
+    "behind": "Defend towers with your team and Earth Splitter the group that dives."
   },
   {
     "title": "Earth Splitter team fights",
-    "goal": "Aghanim's Scepter is a common pick for stronger fights.",
-    "loop": "Send the Spirit in first, Echo Stomp both places, then Splitter the group.",
+    "goal": "Buy Aghanim's Scepter or Solar Crest, common items here, and land Earth Splitter on their whole team.",
+    "loop": "Stand near your team, Echo Stomp their group, and Earth Splitter them while Natural Order lowers their armor.",
     "tips": [
-      "Fight in narrow places; Splitter hits the whole path.",
-      "Stand where Natural Order touches their front line.",
-      "Glimmer Cape or Force Staff keep you alive."
+      "Natural Order helps your carry kill their heroes faster.",
+      "Glimmer Cape keeps you safe while you channel.",
+      "Ward around Roshan before your team goes there.",
+      "Echo Stomp then Earth Splitter is your main combo."
     ],
-    "avoid": "Walking into fog alone to ward. You are slow and die before your team arrives.",
-    "ahead": "Take Roshan with your team, then push high ground with Natural Order on their tanks.",
-    "behind": "Defend high ground with Splitter on the ramp."
+    "avoid": "Standing in front of your team. Elder Titan is slow and easy to catch.",
+    "ahead": "Take Roshan after a won fight and push high ground with the Aegis.",
+    "behind": "Fight only near your towers and Earth Splitter the group that walks up."
   },
   {
     "title": "Late game support",
-    "goal": "Keep Earth Splitter ready for the big fight that decides the game.",
-    "loop": "Walk with your team, wait for them to group, and Splitter them.",
+    "goal": "Slow their whole team with Earth Splitter in every big fight and keep Natural Order on their heroes.",
+    "loop": "Stay near your team, Echo Stomp their group when they commit, and Earth Splitter the line they stand on.",
     "tips": [
-      "Natural Order makes their tanks weak.",
-      "Stomp heroes who chase your carry.",
-      "Ward around Roshan."
+      "Keep buyback gold in the late game.",
+      "Lotus Orb and Force Staff are common late items.",
+      "Earth Splitter their high-ground ramp when your team pushes.",
+      "Stand close to their team so Natural Order hits them."
     ],
-    "avoid": "Dying before you cast Earth Splitter. Stay behind your team until they group.",
-    "ahead": "End the game while their heroes are dead.",
-    "behind": "Defend your base and Splitter them on the ramp."
+    "avoid": "Dying first before you cast Earth Splitter. Wait for their stuns to land on someone else.",
+    "ahead": "End the game while their heroes are dead, with Earth Splitter ready for their buybacks.",
+    "behind": "Defend your base and Earth Splitter the group that walks up the ramp."
   }
 ];
 
