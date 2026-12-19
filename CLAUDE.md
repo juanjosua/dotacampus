@@ -78,6 +78,26 @@ No green, blue or purple.
 
 Write all guide text yourself. Never copy text from other sites; take only facts such as builds and timings.
 
+## Game timeline
+
+Hero pages have a "Game timeline" section (`src/components/TimelinePanel.tsx` on the server, `TimelineView.tsx` in the browser). It has four stretches: 0–10, 10–20, 20–30 and 30+ minutes.
+
+- Numbers come from `src/data/timeline.json`. Each stretch shows the median total gold, level and last hits at its end, for all games, won games ("Ahead") and lost games ("Behind").
+- The laning heat map uses OpenDota's `lane_pos` for the first 10 minutes. Dire games are turned to Radiant's side.
+- Items come from builds.json timings.
+- Data refresh:
+  ```
+  cd scripts/opendota
+  python fetch_timeline.py 7.42 <npc...>
+  python timeline.py ../.. 7.42 <npc...>
+  ```
+  The `lane_pos` to map fit is in `timeline.py`. Re-check it on a new map render.
+- The written plan is in `src/content/timelines/<id>.ts`. It is optional; the page says when one is missing.
+  - Write a spec with `TIMELINES = {id: [4 phases]}`. Each phase has: title, goal, loop, tips (1–4), avoid, ahead, behind.
+  - Run `python scripts/timeline-gen.py spec.py`, then `python scripts/hero-index.py`, then translate as above.
+  - Give the late phases real advice, not one-word lines.
+- Heroes with plans so far: sniper, juggernaut, witch_doctor, magnataur, invoker, luna.
+
 ## Pro builds
 
 - Fetch rows: `python scripts/opendota/fetch.py <npc names>`. It runs one OpenDota explorer query for many heroes, because the explorer rate-limits.

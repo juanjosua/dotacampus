@@ -74,6 +74,18 @@ export const Role = z.object({
 
 const Note = z.object({ hero: z.string(), why: z.string() });
 
+/** One stretch of a game (0-10, 10-20, 20-30, 30+ min, by position in the list). */
+export const TimelinePhase = z.object({
+  title: z.string(),
+  goal: z.string(),
+  /** the spell and farm routine to repeat in this stretch */
+  loop: z.string(),
+  tips: z.array(z.string()).min(1).max(4),
+  avoid: z.string(),
+  ahead: z.string(),
+  behind: z.string(),
+});
+
 export const Hero = z.object({
   id: z.string().regex(/^[a-z_]+$/), // OpenDota short name, e.g. "juggernaut"
   role: Role.shape.id,
@@ -86,6 +98,7 @@ export const Hero = z.object({
   strongAgainst: z.array(Note),
   weakAgainst: z.array(Note),
   synergies: z.array(Note),
+  timeline: z.array(TimelinePhase).length(4).optional(),
   scenarios: z.array(Scenario).min(1),
 });
 
@@ -96,6 +109,7 @@ export type Step = z.infer<typeof Step>;
 export type Scenario = z.infer<typeof Scenario>;
 export type Role = z.infer<typeof Role>;
 export type Hero = z.infer<typeof Hero>;
+export type TimelinePhase = z.infer<typeof TimelinePhase>;
 // content files are written against the input shape (defaults optional)
 export type RoleInput = z.input<typeof Role>;
 export type HeroInput = z.input<typeof Hero>;

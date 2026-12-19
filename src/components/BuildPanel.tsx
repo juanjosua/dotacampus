@@ -2,8 +2,8 @@ import { existsSync } from "node:fs";
 import builds from "@/data/builds.json";
 import { fill, type UIStrings } from "@/i18n";
 
-type Thing = { key: string; name: string };
-type Timed = Thing & { min: number };
+export type Thing = { key: string; name: string };
+export type Timed = Thing & { min: number };
 export type Build = {
   pos: number;
   matches: number;
@@ -28,7 +28,7 @@ export function getBuild(hero: string, pos?: number): Build | undefined {
 }
 
 
-function Icon({ kind, t, size = 40 }: { kind: "items" | "abilities"; t: Thing; size?: number }) {
+export function Icon({ kind, t, size = 40 }: { kind: "items" | "abilities"; t: Thing; size?: number }) {
   const w = kind === "items" ? Math.round(size * 1.36) : size;
   // icons are downloaded by scripts/sync-icons.py; a brand-new item may not have one yet
   if (!existsSync(`public/${kind}/${t.key}.png`))

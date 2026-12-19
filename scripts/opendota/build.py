@@ -1,7 +1,7 @@
 """od/<npc>.json (patch pro player rows from fetch.py) -> builds merged into src/data/builds.json.
 Usage: python scripts/opendota/build.py <project dir> <patch> npc...   (keeps existing D2PT builds unless --replace)"""
 import json, os, sys
-from consts import CACHE, load
+from consts import CACHE, load, pos_of
 from collections import Counter, defaultdict
 from statistics import median
 proj, patch, *npcs = sys.argv[1:]
@@ -20,11 +20,6 @@ def major(k):
     it = items.get(k, {})
     return k not in CONSUMABLE and not k.startswith("recipe") and (k in BOOTS or (it.get("cost") or 0) >= 1000 and it.get("components") or (it.get("cost") or 0) >= 2000)
 def comps(k): return set(items.get(k, {}).get("components") or [])
-
-def pos_of(r):
-    if r["nw_rank"] <= 3:
-        return {1: 1, 2: 2, 3: 3}.get(r["lane_role"])
-    return {3: 4, 1: 5}.get(r["lane_role"], 4 if r["nw_rank"] == 4 else 5)
 
 def build(rows, npc):
     n = len(rows)

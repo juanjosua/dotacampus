@@ -8,6 +8,7 @@ import { PowerCurve } from "@/components/PowerCurve";
 import { ScenarioExplorer } from "@/components/ScenarioExplorer";
 import { HeroChip } from "@/components/HeroChip";
 import { BuildPanel } from "@/components/BuildPanel";
+import { TimelinePanel } from "@/components/TimelinePanel";
 import { fill, href, loc, ui, type Lang, type UIStrings } from "@/i18n";
 
 export const heroParams = () => heroes.map((h) => ({ hero: h.id }));
@@ -84,6 +85,8 @@ export function HeroView({ lang, id }: { lang: Lang; id: string }) {
         </section>
 
         <BuildPanel hero={hero.id} pos={role.pos} t={t} />
+
+        <TimelinePanel hero={hero.id} pos={role.pos} name={info.name} text={hero.timeline} t={t} />
 
         <section className="mt-16">
           <span className="eyebrow">{t.tfEyebrow}</span>

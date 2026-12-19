@@ -1,5 +1,5 @@
 // Every guide is parsed with Zod at import, so a malformed guide fails `next build`.
-import { Role, Hero, type PatchMeta, type Step, type Token } from "@/schemas/guide.schema";
+import { Role, Hero, type HeroInput, type PatchMeta, type Step, type Token } from "@/schemas/guide.schema";
 import { CURRENT_PATCH } from "@/config/patch";
 import heroData from "@/data/heroes.json";
 import { pt } from "@/lib/map";
@@ -9,11 +9,11 @@ import pos3 from "@/content/roles/pos3";
 import pos4 from "@/content/roles/pos4";
 import pos5 from "@/content/roles/pos5";
 import heroGuides from "@/content/heroes";
+import timelines from "@/content/timelines";
 
 export const roles = [pos1, pos2, pos3, pos4, pos5].map((r) => Role.parse(r));
-export const heroes = heroGuides.map((h) =>
-  Hero.parse(h),
-);
+const TL = timelines as Record<string, HeroInput["timeline"]>;
+export const heroes = heroGuides.map((h) => Hero.parse({ ...h, timeline: TL[h.id] }));
 
 export type HeroInfo = { name: string; attr: string; attack: string; roles: string[] };
 const info = heroData as Record<string, HeroInfo>;
