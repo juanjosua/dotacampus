@@ -96,7 +96,7 @@ Hero pages have a "Game timeline" section (`src/components/TimelinePanel.tsx` on
   - Write a spec with `TIMELINES = {id: [4 phases]}`. Each phase has: title, goal, loop, tips (1–4), avoid, ahead, behind.
   - Run `python scripts/timeline-gen.py spec.py`, then `python scripts/hero-index.py`, then translate as above.
   - Give the late phases real advice, not one-word lines.
-- Heroes with plans so far: sniper, juggernaut, witch_doctor, magnataur, invoker, luna.
+- All 84 heroes have timeline plans.
 
 ## Pro builds
 
