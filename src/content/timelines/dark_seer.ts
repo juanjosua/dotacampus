@@ -4,55 +4,59 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 const timeline: TimelinePhase[] = [
   {
     "title": "Ion Shell lane",
-    "goal": "Farm with Ion Shell, take experience, and stay safe with Surge.",
-    "loop": "Ion Shell a creep in your wave; it burns the enemy creeps and heroes near it. Surge yourself to escape.",
+    "goal": "Farm the offlane with Ion Shell, take experience, and buy Helm of the Dominator (pros: about 8 minutes).",
+    "loop": "Ion Shell a creep near the enemy laners, stay near the wave for experience, and Surge away from ganks.",
     "tips": [
-      "Helm of the Dominator (pros: about 8 minutes) gives you a big creep to Shell.",
-      "Ion Shell lasts a long time; cast it before the wave meets.",
-      "Normal Punch stuns harder the farther you walked first."
+      "Ion Shell hurts enemies around the unit it is on.",
+      "Surge makes a hero very fast for a few seconds.",
+      "Vacuum pulls enemies in an area to one spot.",
+      "A Magic Wand is common early (pros: about 11 minutes)."
     ],
-    "avoid": "Standing still in front of your creeps. Surge away when they come.",
-    "ahead": "Push the tower with Shelled creeps while you stay out of their reach.",
-    "behind": "Farm camps with Ion Shell and stay alive."
+    "avoid": "Walking up to their laners without Surge ready. It is your escape.",
+    "ahead": "Push their T1 with Ion Shell creeps and take their jungle camps.",
+    "behind": "Stay near the wave, Ion Shell creeps for farm, and wait for Orchid Malevolence."
   },
   {
     "title": "Orchid and farm",
-    "goal": "Orchid Malevolence (pros: about 16 minutes) and Shiva's Guard (about 20).",
-    "loop": "Farm lanes and camps with Ion Shell, then join fights with Vacuum.",
+    "goal": "Buy Orchid Malevolence (pros: about 16 minutes) and Shiva's Guard (pros: about 20 minutes), and farm with Ion Shell.",
+    "loop": "Farm lanes and camps with Ion Shell, join fights near you, and Surge allies into or out of fights.",
     "tips": [
-      "Surge your carry to help them escape or chase.",
-      "Vacuum pulls heroes into your team.",
-      "Wall of Replica copies every enemy who walks through it."
+      "Orchid Malevolence silences a hero and adds damage when it ends.",
+      "Shiva's Guard slows their attacks and hurts enemies around you.",
+      "Ward their jungle before you gank so you can find a target.",
+      "Surge your carry so they reach the fight faster."
     ],
-    "avoid": "Using Vacuum on one hero when several stand close.",
-    "ahead": "Push lanes with Shelled creeps and join your team when they take a tower.",
-    "behind": "Farm safely near your towers and save Vacuum for the heroes who dive them."
+    "avoid": "Fighting without Vacuum and Wall of Replica ready. Keep them for big fights.",
+    "ahead": "Take towers with your team after every won fight, and push lanes with Ion Shell creeps.",
+    "behind": "Farm safe camps near your towers and wait for Blink Dagger before you fight."
   },
   {
     "title": "Blink Dagger and Vacuum",
-    "goal": "Blink Dagger (pros: about 22 minutes) and Black King Bar (about 27).",
-    "loop": "Hide near the fight, blink in, Vacuum the group, and Wall of Replica through them.",
+    "goal": "Buy Blink Dagger (pros: about 22 minutes) and start fights with Vacuum and Wall of Replica.",
+    "loop": "Blink into their team, Vacuum them together, and cast Wall of Replica so their copies fight for you.",
     "tips": [
-      "Vacuum then Wall hits every pulled hero.",
-      "Ion Shell your front line before the fight.",
-      "Surge yourself out after the combo."
+      "Wall of Replica makes copies of enemy heroes who walk through it.",
+      "Vacuum then Wall is a strong combo.",
+      "Ward around Roshan before your team goes there.",
+      "Ion Shell your tanky ally before the fight."
     ],
-    "avoid": "Blinking in before your team is ready to follow.",
-    "ahead": "Take Roshan with your team, then push high ground with Ion Shell on your creeps.",
-    "behind": "Defend high ground with Vacuum on the ramp."
+    "avoid": "Blinking in before your team is in range. Vacuum and Wall need your team to follow up.",
+    "ahead": "Take Roshan after a won fight and push high ground with the Aegis.",
+    "behind": "Fight only near your towers and Vacuum the group that walks up together."
   },
   {
     "title": "Late game combo",
-    "goal": "Keep your combo ready for every big fight.",
-    "loop": "Walk with your team, wait, then blink, Vacuum and Wall of Replica.",
+    "goal": "Win big fights with Vacuum and Wall of Replica, and buy Black King Bar (pros: about 27 minutes).",
+    "loop": "Stay hidden until they group, Blink in, Vacuum, Wall, and Surge your carry into the fight.",
     "tips": [
-      "Replicas fight for you; let them hit.",
-      "Ion Shell your creeps before a push.",
-      "Keep buyback gold."
+      "Keep buyback gold in the late game.",
+      "Black King Bar stops their stuns while you fight.",
+      "Wall of Replica copies their carry for your team.",
+      "Surge your carry when they need to reach the fight."
     ],
-    "avoid": "Casting the combo when the enemy is spread out.",
-    "ahead": "End the game while their heroes are dead.",
-    "behind": "Defend your base and Vacuum them on the ramp."
+    "avoid": "Dying first before you cast Vacuum. Wait for their stuns to land on someone else.",
+    "ahead": "End the game while their heroes are dead, with Vacuum ready for their buybacks.",
+    "behind": "Defend your base and Vacuum the group that walks up the ramp."
   }
 ];
 

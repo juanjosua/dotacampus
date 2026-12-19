@@ -4,54 +4,59 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 const timeline: TimelinePhase[] = [
   {
     "title": "Frostbite and Crystal Nova lane",
-    "goal": "Keep your carry farming, root enemies with Frostbite, and give mana with Arcane Aura.",
-    "loop": "Frostbite a hero who walks up to trade, then Crystal Nova them to slow them so your carry can hit.",
+    "goal": "Help your carry win the lane with Frostbite and Crystal Nova, and buy Tranquil Boots (pros: about 9 minutes).",
+    "loop": "Frostbite the enemy laner who walks up, Crystal Nova both laners when they stand close, and pull the small camp.",
     "tips": [
-      "Tranquil Boots (pros: about 9 minutes).",
-      "Arcane Aura gives your team mana; your carry can use more spells.",
-      "Crystal Nova also gives vision of the area for a short time."
+      "Frostbite roots a hero in place and hurts them over time.",
+      "Crystal Nova hurts and slows every enemy in an area.",
+      "Arcane Aura gives your whole team more mana regen.",
+      "A Magic Wand is common early (pros: about 7 minutes)."
     ],
-    "avoid": "Standing in front of your creeps. Crystal Maiden is slow and has no escape.",
-    "ahead": "Rotate to mid with Frostbite and Crystal Nova.",
-    "behind": "Stay near your tower, ward, and keep your carry safe."
+    "avoid": "Standing too far forward. Crystal Maiden is slow and dies fast when caught.",
+    "ahead": "Rotate to mid at level 6 and gank with Frostbite and Crystal Nova.",
+    "behind": "Stay near your tower, Frostbite the hero who dives your carry, and pull waves."
   },
   {
     "title": "Freezing Field and fights",
-    "goal": "Aghanim's Shard (pros: about 19 minutes) and wards around the map.",
-    "loop": "Ward before fights, Frostbite a hero, and Freezing Field when the enemy cannot reach you.",
+    "goal": "Use Freezing Field at level 6 in fights, and buy Aghanim's Shard (pros: about 19 minutes).",
+    "loop": "Smoke with your team, Frostbite a target, and channel Freezing Field once their stuns are used.",
     "tips": [
-      "Freezing Field is a channel; any stun stops it.",
-      "Stand behind trees or high ground while you channel.",
-      "Glimmer Cape (pros: about 26 minutes) keeps you safe while you channel."
+      "Freezing Field slows and hurts every enemy around you while you channel.",
+      "Glimmer Cape keeps you safe while you channel.",
+      "Ward their jungle before you gank so you can find a target.",
+      "Crystal Nova first so they cannot walk out of the Field."
     ],
-    "avoid": "Starting Freezing Field in front of a hero who can stun you.",
-    "ahead": "Help your team take towers and ward ahead so nobody gets caught.",
-    "behind": "Defend under your towers with Freezing Field."
+    "avoid": "Channelling Freezing Field while their stuns are still ready. They break it in a second.",
+    "ahead": "Take towers with your team after every won fight, and keep ganking with Frostbite.",
+    "behind": "Defend towers with your team and Frostbite the first hero who dives under your tower."
   },
   {
     "title": "Blink Dagger and big Freezing Fields",
-    "goal": "Blink Dagger (pros: about 24 minutes) to place Freezing Field well.",
-    "loop": "Wait for the fight to start, blink into the group, and Freezing Field.",
+    "goal": "Buy Blink Dagger (pros: about 24 minutes) and Blink into their team with Freezing Field.",
+    "loop": "Wait in the fog near the fight, Blink in when they group, and channel Freezing Field while your team hits.",
     "tips": [
-      "Black King Bar (pros: about 34 minutes) keeps you channeling.",
-      "Force Staff saves an ally.",
-      "Ward around Roshan."
+      "Blink in after their stuns are used.",
+      "Black King Bar lets you finish the channel.",
+      "Ward around Roshan before your team goes there.",
+      "Force Staff saves you or an ally."
     ],
-    "avoid": "Blinking in before their stuns are used.",
-    "ahead": "Take Roshan with your team and push high ground with the Aegis.",
-    "behind": "Defend high ground and Freezing Field on the ramp."
+    "avoid": "Blinking in before their stuns are used. You die before the Field does damage.",
+    "ahead": "Take Roshan after a won fight and push high ground with the Aegis.",
+    "behind": "Fight only near your towers and Freezing Field the group that walks up together."
   },
   {
     "title": "Late game support",
-    "goal": "Ghost Scepter or Black King Bar (pros: about 29-34 minutes) to stay alive.",
-    "loop": "Ward, walk with your team, and Freezing Field the group.",
+    "goal": "Keep your team's mana up with Arcane Aura and hurt their whole team with Freezing Field.",
+    "loop": "Stay behind your team, Frostbite their jumper, and Blink in with Freezing Field when they group.",
     "tips": [
-      "Keep buyback gold.",
-      "Arcane Aura keeps your team's mana up."
+      "Keep buyback gold in the late game.",
+      "Aghanim's Scepter and Black King Bar are common late items.",
+      "Frostbite their carry when they jump on your team.",
+      "Freezing Field their ramp when your team pushes."
     ],
-    "avoid": "Walking into fog alone to ward. One stun and you are dead before your team can help.",
-    "ahead": "End the game while their heroes are dead.",
-    "behind": "Defend your base, keep wards near the ramp, and wait for them to make a mistake."
+    "avoid": "Dying first before you cast Freezing Field. Stay hidden until they commit.",
+    "ahead": "End the game while their heroes are dead, with Freezing Field ready for their buybacks.",
+    "behind": "Defend your base and Freezing Field the group that walks up the ramp."
   }
 ];
 

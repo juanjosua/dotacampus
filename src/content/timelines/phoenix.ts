@@ -4,55 +4,59 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 const timeline: TimelinePhase[] = [
   {
     "title": "Fire Spirits and Icarus Dive lane",
-    "goal": "Harass with Fire Spirits, keep your carry safe, and catch heroes with Icarus Dive.",
-    "loop": "Throw Fire Spirits at the enemy heroes to burn them and slow their attacks. Icarus Dive through a hero to slow and hurt them, then dive back.",
+    "goal": "Help your lane with Fire Spirits and Icarus Dive, and buy Tranquil Boots (pros: about 9 minutes).",
+    "loop": "Fire Spirits the enemy laners, Icarus Dive through them when your carry can follow, and pull the small camp.",
     "tips": [
-      "Tranquil Boots (pros: about 9 minutes).",
-      "Icarus Dive costs your own health; check it before you dive.",
-      "Sun Ray at level 6 burns enemies and heals allies in a line."
+      "Fire Spirits burn enemies and slow their attacks.",
+      "Icarus Dive flies you forward, burns, and slows enemies you pass.",
+      "Sun Ray hurts enemies and heals allies in a line.",
+      "A Magic Wand is common early (pros: about 9 minutes)."
     ],
-    "avoid": "Diving in with low health. Icarus Dive and Sun Ray cost your own health.",
-    "ahead": "Walk to mid and catch the enemy mid with Icarus Dive.",
-    "behind": "Stay near your tower, ward, and keep your carry farming."
+    "avoid": "Using Icarus Dive with low health. It costs some of your health.",
+    "ahead": "Rotate to mid at level 6 and gank with Icarus Dive and Fire Spirits.",
+    "behind": "Stay near your tower and Fire Spirits the hero who dives your carry."
   },
   {
     "title": "Supernova and fights",
-    "goal": "Consecrated Wraps (pros: about 20 minutes) and Solar Crest (about 22).",
-    "loop": "Dive into the group, throw Fire Spirits, then Supernova; enemies must hit the sun to break it.",
+    "goal": "Use Supernova at level 6 in fights, and save your team with Sun Ray.",
+    "loop": "Fight with your team, Fire Spirits their group, Icarus Dive in, and Supernova when they jump on you.",
     "tips": [
-      "Supernova stuns everyone near it when it ends and brings you back to full health.",
-      "Sun Ray can heal your team in a fight.",
-      "Fire Spirits slow the attacks of the enemy carry."
+      "Supernova turns you into an egg; if they do not break it, you come back and stun them.",
+      "Sun Ray heals allies and burns enemies.",
+      "Ward their jungle before you gank so you can find a target.",
+      "Supernova near your team so they protect the egg."
     ],
-    "avoid": "Using Supernova where the enemy carry can break it fast.",
-    "ahead": "Take towers with your team; Supernova next to a tower is hard to break.",
-    "behind": "Defend towers with Supernova in the middle of the attackers."
+    "avoid": "Casting Supernova where their team can break the egg fast. Cast it near your team.",
+    "ahead": "Take towers with your team after every won fight, and keep ganking with Icarus Dive.",
+    "behind": "Defend towers with your team and Supernova when they dive under your tower."
   },
   {
     "title": "Team fights",
-    "goal": "Shiva's Guard (pros: about 33 minutes) for more fighting power.",
-    "loop": "Dive into the group, Supernova next to as many enemies as you can, then Sun Ray to heal and burn when you come back.",
+    "goal": "Hurt their team with Fire Spirits and Supernova in every fight, and buy Solar Crest or Consecrated Wraps.",
+    "loop": "Fire Spirits their group, Icarus Dive in, and Supernova when their team bunches up around you.",
     "tips": [
-      "Ward around Roshan before your team starts it.",
-      "Supernova near enemies so the stun hits them.",
-      "Sun Ray heals allies who stand in the beam."
+      "Fire Spirits make their whole team hit slower.",
+      "Sun Ray heals your team in long fights.",
+      "Ward around Roshan before your team goes there.",
+      "Supernova on top of their group stuns them all."
     ],
-    "avoid": "Diving in alone. Your Supernova is strong only when your team fights with you.",
-    "ahead": "Take Roshan with your team and push high ground.",
-    "behind": "Defend high ground and Supernova on the ramp."
+    "avoid": "Diving in before your team is close. Your egg breaks fast alone.",
+    "ahead": "Take Roshan after a won fight and push high ground with the Aegis.",
+    "behind": "Fight only near your towers and Supernova the group that walks up."
   },
   {
     "title": "Late game support",
-    "goal": "Refresher Orb (pros: about 38 minutes) for a second Supernova.",
-    "loop": "Walk with your team, dive in when the fight starts, and Supernova their group.",
+    "goal": "Keep your team alive with Sun Ray and stun their team with Supernova, and buy Shiva's Guard (pros: about 33 minutes).",
+    "loop": "Stay near your team, Fire Spirits their group, Sun Ray your allies, and Supernova when they come for you.",
     "tips": [
-      "Keep buyback gold.",
-      "Aeon Disk (pros: about 43 minutes) saves you when they jump on you first.",
-      "Late carries break Supernova fast; place it where they are not."
+      "Keep buyback gold in the late game.",
+      "Refresher Orb gives you a second Supernova in one fight.",
+      "Aghanim's Scepter lets you take an ally into Supernova.",
+      "Aeon Disk keeps you alive when they jump you."
     ],
-    "avoid": "Casting Supernova next to their carry, who breaks it in seconds.",
-    "ahead": "End the game while their heroes are dead.",
-    "behind": "Defend your base and Supernova them when they group on the ramp."
+    "avoid": "Dying first before you cast Supernova. Wait for them to commit, then turn into the egg.",
+    "ahead": "End the game while their heroes are dead, with Supernova ready for their buybacks.",
+    "behind": "Defend your base and cast Supernova when they walk up the ramp next to you."
   }
 ];
 

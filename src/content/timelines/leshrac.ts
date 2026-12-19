@@ -4,55 +4,59 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 const timeline: TimelinePhase[] = [
   {
     "title": "Lightning Storm mid",
-    "goal": "Last hit, push with Lightning Storm, and stun with Split Earth.",
-    "loop": "Lightning Storm the wave and the enemy mid. Split Earth a hero who stands still.",
+    "goal": "Win the mid lane with Split Earth and Lightning Storm, and buy Arcane Boots, a common first item here.",
+    "loop": "Last hit, Lightning Storm the enemy mid when they walk up, Split Earth them when they stand still, and push the wave fast.",
     "tips": [
-      "Arcane Boots are the usual first boots.",
-      "Diabolic Edict hits buildings when no other enemies are near.",
-      "Nihilism disarms enemies near you."
+      "Split Earth stuns enemies in an area after a short delay.",
+      "Diabolic Edict hurts enemies and buildings around you.",
+      "Lightning Storm jumps between enemies and slows them.",
+      "Falcon Blade is a common early item for this hero."
     ],
-    "avoid": "Using all your mana on the wave and having none left for Split Earth when they gank you.",
-    "ahead": "Take the tower with Diabolic Edict while their mid is back at the fountain.",
-    "behind": "Farm the wave near your tower with Lightning Storm and wait for Blink Dagger."
+    "avoid": "Using Split Earth when they can walk out. Cast it when they are stuck or busy hitting creeps.",
+    "ahead": "Push the mid tower with Diabolic Edict, then gank a side lane with Split Earth.",
+    "behind": "Farm the wave under your tower with Lightning Storm and wait for Blink Dagger."
   },
   {
     "title": "Blink Dagger and pushes",
-    "goal": "Blink Dagger and Kaya and Sange for fights and pushes.",
-    "loop": "Push lanes with Edict and Storm, then blink into fights with Pulse Nova on.",
+    "goal": "Buy Blink Dagger and Kaya and Sange, common items here, and push towers fast with Diabolic Edict.",
+    "loop": "Push lanes with Diabolic Edict on towers, Blink onto heroes who stand alone, and turn on Pulse Nova when they fight you.",
     "tips": [
-      "Pulse Nova drains mana every second; turn it off after fights.",
-      "Split Earth has a short delay.",
-      "Take towers fast."
+      "Pulse Nova hurts every enemy around you while it uses your mana.",
+      "Diabolic Edict takes towers fast when no creeps are near you.",
+      "Ward their jungle before you gank so you can find a target.",
+      "Blink then Split Earth gives a stun they cannot dodge."
     ],
-    "avoid": "Leaving Pulse Nova on with no enemies near.",
-    "ahead": "Take towers with your team; Edict kills buildings fast when no creeps are near.",
-    "behind": "Farm safe lanes and defend towers with Split Earth on the heroes who dive."
+    "avoid": "Turning on Pulse Nova with low mana. You run out fast and lose your damage.",
+    "ahead": "Take towers with your team after every won fight, and push the next lane with Edict.",
+    "behind": "Defend towers with your team and push far lanes when their heroes are away."
   },
   {
     "title": "Black King Bar fights",
-    "goal": "Black King Bar so you can stand in the middle.",
-    "loop": "Blink in, Black King Bar, Split Earth, Pulse Nova, and walk into the group.",
+    "goal": "Buy Black King Bar, a common item here, and stand in fights with Pulse Nova on.",
+    "loop": "Blink into their team, turn on Black King Bar and Pulse Nova, Split Earth their group, and keep hitting with Lightning Storm.",
     "tips": [
-      "Stand where the most enemies are.",
-      "Nihilism stops their carry from hitting.",
-      "Bloodstone or Shiva's Guard are common."
+      "Black King Bar stops their stuns while you fight.",
+      "Pulse Nova hurts their whole team more the longer the fight goes.",
+      "Ward around Roshan before your team goes there.",
+      "Bloodstone is a common item that keeps your mana up."
     ],
-    "avoid": "Blinking in before your team. You are strong only when they follow you in.",
-    "ahead": "Take Roshan with your team, then push high ground with the Aegis.",
-    "behind": "Defend high ground with Pulse Nova on the ramp."
+    "avoid": "Blinking in before your team is close. You are not tanky enough to fight five alone.",
+    "ahead": "Take Roshan after a won fight and push high ground with Diabolic Edict.",
+    "behind": "Fight only near your towers, with Pulse Nova on, and Split Earth the group that walks up."
   },
   {
     "title": "Late game mana",
-    "goal": "Keep your mana high for long fights; Pulse Nova needs it every second.",
-    "loop": "Fight with your team, Pulse Nova on in the group, Split Earth the runners.",
+    "goal": "Win the late fights with Pulse Nova damage, and buy Shiva's Guard or Scythe of Vyse, common late items.",
+    "loop": "Stay near your team, Blink in when they group, turn on Pulse Nova, and Split Earth their heroes.",
     "tips": [
-      "Keep buyback gold for the last fights.",
-      "Push buildings with Edict.",
-      "Avoid heroes who burn mana."
+      "Keep buyback gold in the late game.",
+      "Pulse Nova needs a big mana pool, so keep your mana items.",
+      "Split Earth their group on the high-ground ramp.",
+      "Diabolic Edict their buildings when their heroes are dead."
     ],
-    "avoid": "Running out of mana in the middle of the fight. Pulse Nova turns off and you do little.",
-    "ahead": "End the game while their heroes are dead; Edict takes the last buildings fast.",
-    "behind": "Defend your base with Pulse Nova on the ramp, where they must stand close together."
+    "avoid": "Running out of mana in a long fight. Pulse Nova stops and your damage drops.",
+    "ahead": "End the game while their heroes are dead, with Edict on their buildings.",
+    "behind": "Defend your base and Split Earth the group that walks up the ramp."
   }
 ];
 
