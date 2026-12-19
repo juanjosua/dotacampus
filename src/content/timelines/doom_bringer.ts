@@ -4,54 +4,59 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 const timeline: TimelinePhase[] = [
   {
     "title": "Devour and farm the offlane",
-    "goal": "Take experience, farm with Devour, and stay alive with Scorched Earth.",
-    "loop": "Devour a big creep for gold and its spell, Scorched Earth to burn enemies near you and heal, and Infernal Blade to hurt and stun.",
+    "goal": "Farm the offlane with Devour, take experience, and buy Phase Boots (pros: about 8 minutes).",
+    "loop": "Devour a creep for gold, hit the enemy laners when they walk up, and stay near the wave for experience.",
     "tips": [
-      "Phase Boots (pros: about 8 minutes).",
-      "Devour gives extra gold; use it every time it is ready.",
-      "Pick a neutral creep with a useful spell, such as a stun or aura."
+      "Devour eats a creep and gives you its gold and sometimes its skills.",
+      "Scorched Earth burns enemies around you and heals you.",
+      "Infernal Blade burns a hero and stuns them.",
+      "A Magic Wand is common early (pros: about 6 minutes)."
     ],
-    "avoid": "Forgetting Devour. It is your farm; keep it on cooldown all the time.",
-    "ahead": "Push the lane and kill the enemy support with Infernal Blade.",
-    "behind": "Farm the camps near your lane with Devour."
+    "avoid": "Fighting early with Devour on cooldown. Keep a strong creep for its skill if you need it.",
+    "ahead": "Push their T1 with your support and farm their jungle with Scorched Earth.",
+    "behind": "Stay near the wave, Devour for gold, and wait for Drum of Endurance."
   },
   {
     "title": "Drum, Radiance and Doom",
-    "goal": "Drum of Endurance (pros: about 12 minutes) and Radiance (about 19).",
-    "loop": "Farm lanes and camps with Radiance and Devour, then join fights with Doom on their key hero.",
+    "goal": "Buy Drum of Endurance (pros: about 12 minutes) and Radiance (pros: about 19 minutes), and Doom their key hero.",
+    "loop": "Farm lanes and camps with Radiance, join fights near you, and cast Doom on the hero they need most.",
     "tips": [
-      "Doom stops a hero from casting spells and using items.",
-      "Scorched Earth makes you fast to reach fights.",
-      "Doom their carry or their best spell caster."
+      "Doom silences a hero and hurts them for a long time.",
+      "Radiance burns every enemy near you, so camps die as you pass.",
+      "Ward the jungle so you see who comes.",
+      "Scorched Earth makes you faster, which helps you reach fights."
     ],
-    "avoid": "Dooming a weak support. Use it on the hero who matters most.",
-    "ahead": "Take towers with your team while the enemy is weaker than you.",
-    "behind": "Farm safely and save Doom to defend."
+    "avoid": "Using Doom on a hero who does not matter. Doom their carry or their best spell user.",
+    "ahead": "Take towers with your team after every won fight, and farm their jungle with Radiance.",
+    "behind": "Farm near your towers and Doom the hero who dives your base."
   },
   {
     "title": "Blink Dagger and Black King Bar",
-    "goal": "Blink Dagger and Black King Bar (pros: about 21-26 minutes).",
-    "loop": "Blink in, Black King Bar, Doom their key hero, and Scorched Earth the group.",
+    "goal": "Buy Blink Dagger (pros: about 21 minutes) and Black King Bar (pros: about 26 minutes), and Doom their key hero in every fight.",
+    "loop": "Blink into their team, Black King Bar, Doom their carry, and keep burning them with Radiance and Scorched Earth.",
     "tips": [
-      "Doom lasts long enough to win a fight.",
-      "Infernal Blade stuns a hero who runs.",
-      "Hit buildings after fights with Radiance."
+      "Black King Bar stops their stuns while you cast Doom.",
+      "Doom their carry or their best spell user so they cannot cast.",
+      "Ward around Roshan before your team goes there.",
+      "Infernal Blade burns heroes for a long time."
     ],
-    "avoid": "Blinking in before your team. Wait until they are close enough to follow you in.",
+    "avoid": "Blinking in before your team is in range. Doom works best when your team follows.",
     "ahead": "Take Roshan after a won fight and push high ground with the Aegis.",
-    "behind": "Defend high ground and Doom the hero who climbs first."
+    "behind": "Fight only near your towers and Doom the first hero who walks up."
   },
   {
     "title": "Late game tank",
-    "goal": "Heart of Tarrasque (pros: about 36 minutes) to stay alive.",
-    "loop": "Walk with your team, Doom their carry, and tank in front.",
+    "goal": "Tank big fights with Heart of Tarrasque, a common late item, and Doom their key hero.",
+    "loop": "Stand in the middle of fights with Radiance on, Doom their carry, and keep hitting them with Infernal Blade.",
     "tips": [
-      "Keep buyback gold.",
-      "Aghanim's Scepter (pros: about 42 minutes) gives more power."
+      "Keep buyback gold in the late game.",
+      "Aghanim's Scepter and Overwhelming Blink are common late items.",
+      "Doom their carry before they buy back.",
+      "Radiance burns their whole team in long fights."
     ],
-    "avoid": "Using Doom on the wrong hero.",
-    "ahead": "End the game while their heroes are dead.",
-    "behind": "Defend your base and Doom their carry."
+    "avoid": "Dying first before you cast Doom. Wait for their stuns to land on someone else.",
+    "ahead": "End the game while their heroes are dead, with Doom ready for their buybacks.",
+    "behind": "Defend your base and Doom the first core who walks up the ramp."
   }
 ];
 

@@ -4,54 +4,59 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 const timeline: TimelinePhase[] = [
   {
     "title": "Thunder Strike lane",
-    "goal": "Harass the enemy laners with Thunder Strike and keep your carry safe.",
-    "loop": "Thunder Strike a hero; it hits them and everyone near them several times and gives vision. Glimpse sends a hero back to where they were a few seconds ago.",
+    "goal": "Win the lane with Thunder Strike harass, and buy Boots of Speed (pros: about 7 minutes).",
+    "loop": "Thunder Strike the enemy laner who walks up, Glimpse a hero who jumps in, and pull the small camp.",
     "tips": [
-      "Boots of Speed (pros: about 7 minutes).",
-      "Glimpse stops a hero who blinks or runs away.",
-      "Kinetic Field traps heroes inside a ring."
+      "Thunder Strike hits a hero several times and gives vision of them.",
+      "Glimpse sends a hero back to where they were a few seconds ago.",
+      "Kinetic Field makes a wall that enemies cannot cross.",
+      "Arcane Boots is common here (pros: about 15 minutes)."
     ],
-    "avoid": "Standing in front of your creeps. Disruptor has no escape.",
-    "ahead": "Rotate to mid with Glimpse and Kinetic Field.",
-    "behind": "Stay near your tower, ward, and keep your carry farming."
+    "avoid": "Using Glimpse on a hero who has not moved. It only works when they moved recently.",
+    "ahead": "Rotate to mid at level 6 and gank with Kinetic Field and Static Storm.",
+    "behind": "Stay near your tower and Glimpse the hero who dives your carry."
   },
   {
     "title": "Static Storm and fights",
-    "goal": "Arcane Boots (pros: about 15 minutes) so your team has mana for fights.",
-    "loop": "Kinetic Field the enemy group, then Static Storm inside it; it silences and hurts everyone in the area.",
+    "goal": "Use Static Storm at level 6 to silence their team in fights, and gank lanes with Kinetic Field.",
+    "loop": "Smoke with your team, Kinetic Field a hero in, and Static Storm their group while your team hits them.",
     "tips": [
-      "Kinetic Field and Static Storm together win fights.",
-      "Glimpse a hero back into your team.",
-      "Ward the enemy jungle before fights."
+      "Static Storm silences and hurts enemies inside it.",
+      "Kinetic Field traps a hero inside a wall.",
+      "Ward their jungle before you gank so you can find a target.",
+      "Glimpse pulls back a hero who blinks away."
     ],
-    "avoid": "Casting Static Storm where enemies can just walk out.",
-    "ahead": "Help your team take towers and ward ahead so nobody gets caught.",
-    "behind": "Defend towers with Kinetic Field and Static Storm on the attackers."
+    "avoid": "Casting Static Storm where they can walk out. Trap them with Kinetic Field first.",
+    "ahead": "Take towers with your team after every won fight, and keep ganking lanes with Kinetic Field.",
+    "behind": "Defend towers with your team and Static Storm the divers under your tower."
   },
   {
     "title": "Blink Dagger and big fields",
-    "goal": "Blink Dagger (pros: about 25 minutes) to place Kinetic Field well.",
-    "loop": "Wait for the fight, blink in, Kinetic Field the group, and Static Storm inside.",
+    "goal": "Buy Blink Dagger (pros: about 25 minutes) and trap their whole team with Kinetic Field and Static Storm.",
+    "loop": "Blink close to their team, Kinetic Field the group, and Static Storm them while your team kills them.",
     "tips": [
-      "Blink after their big jumps are used.",
-      "Ward around Roshan.",
-      "Glimpse their carry if they jump away."
+      "Kinetic Field and Static Storm together stop a whole team.",
+      "Glimpse pulls back the hero who blinks in.",
+      "Ward around Roshan before your team goes there.",
+      "Force Staff and Glimmer Cape keep you alive."
     ],
-    "avoid": "Blinking in before their stuns are used.",
-    "ahead": "Take Roshan with your team and push high ground with the Aegis.",
-    "behind": "Defend high ground and trap them on the ramp."
+    "avoid": "Blinking in before your team is ready to follow. Your combo does not kill alone.",
+    "ahead": "Take Roshan after a won fight and push high ground with the Aegis.",
+    "behind": "Fight only near your towers and Static Storm the group that walks up together."
   },
   {
     "title": "Late game control",
-    "goal": "Aghanim's Scepter (pros: about 39 minutes) for a stronger Static Storm.",
-    "loop": "Ward, walk with your team, Kinetic Field and Static Storm the group.",
+    "goal": "Trap their team with Kinetic Field and silence them with Static Storm in every big fight.",
+    "loop": "Stay behind your team, Glimpse their first jumper, and Field and Storm their group when they commit.",
     "tips": [
-      "Keep buyback gold.",
-      "Glimpse a hero who teleports away."
+      "Keep buyback gold in the late game.",
+      "Aghanim's Scepter is common late (pros: about 39 minutes).",
+      "Static Storm on their ramp stops them from defending.",
+      "Glimpse their carry when they jump on your team."
     ],
-    "avoid": "Dying first in a fight. Stay behind your team until the enemy shows where it will attack.",
-    "ahead": "End the game while their heroes are dead.",
-    "behind": "Defend your base and trap them on the ramp."
+    "avoid": "Dying first before you cast Static Storm. Stay behind your team until they commit.",
+    "ahead": "End the game while their heroes are dead, with Static Storm ready for their buybacks.",
+    "behind": "Defend your base and trap the first group that walks up the ramp."
   }
 ];
 

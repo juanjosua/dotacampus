@@ -4,54 +4,59 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 const timeline: TimelinePhase[] = [
   {
     "title": "Spirit Lance lane",
-    "goal": "Last hit well and harass with Spirit Lance.",
-    "loop": "Spirit Lance the enemy who comes close, then hit them with your illusions.",
+    "goal": "Farm the safe lane, harass with Spirit Lance, and buy Power Treads (pros: about 6 minutes).",
+    "loop": "Last hit, Spirit Lance the enemy laner when they walk up, and use Doppelganger to dodge spells or ganks.",
     "tips": [
-      "Power Treads (pros: about 6 minutes).",
-      "Doppelganger dodges spells and makes illusions; use it to escape or confuse.",
-      "Phantom Rush gives a quick jump toward the hero you attack."
+      "Spirit Lance hurts and slows a hero and makes an illusion.",
+      "Doppelganger makes you vanish for a moment and appear with illusions.",
+      "Juxtapose sometimes makes a new illusion when you attack.",
+      "A Wraith Band is common early (pros: about 2 minutes)."
     ],
-    "avoid": "Using all your mana on harass and having no Doppelganger to escape.",
-    "ahead": "Push the lane and farm the enemy small camp.",
-    "behind": "Farm the jungle and wait for Diffusal Blade."
+    "avoid": "Using Doppelganger to farm. It is your escape and your dodge, and you need it for ganks.",
+    "ahead": "Push your wave and farm the nearby camps with illusions between waves.",
+    "behind": "Farm the wave under your tower and wait for Diffusal Blade before you fight."
   },
   {
     "title": "Diffusal Blade and illusions",
-    "goal": "Yasha and Diffusal Blade (pros: about 13-17 minutes).",
-    "loop": "Your illusions burn mana with Diffusal Blade; farm lanes and attack heroes with low mana.",
+    "goal": "Finish Diffusal Blade (pros: about 17 minutes) and Manta Style (pros: about 19 minutes), and farm with illusions.",
+    "loop": "Farm lanes and camps with Juxtapose illusions, push towers when they are far, and pick off lone heroes.",
     "tips": [
-      "Juxtapose makes more illusions the more you hit.",
-      "Manta Style (pros: about 19 minutes) adds more illusions.",
-      "Farm two camps at once with illusions."
+      "Diffusal Blade burns mana with every hit, from you and your illusions.",
+      "Manta Style makes two more illusions and removes many debuffs.",
+      "Spread your illusions to farm many camps.",
+      "Ward their jungle before you go in."
     ],
-    "avoid": "Fighting a hero who clears illusions with one spell when it is ready.",
-    "ahead": "Push lanes with illusions and take towers.",
-    "behind": "Farm safely and wait for Manta Style."
+    "avoid": "Fighting heroes with big area damage early. Your illusions die all at once.",
+    "ahead": "Take towers with your illusions and farm their jungle when their team defends.",
+    "behind": "Farm safe camps near your towers and let your illusions push lanes far away."
   },
   {
     "title": "Illusion army",
-    "goal": "Aghanim's Scepter (pros: about 23 minutes) for more illusions.",
-    "loop": "Push lanes with illusions while your team holds the middle, then join fights.",
+    "goal": "Buy Aghanim's Scepter (pros: about 23 minutes) and fight with a full army of illusions.",
+    "loop": "Push far lanes with illusions, then join fights, Doppelganger into their team, and let your illusions burn their mana.",
     "tips": [
-      "Eye of Skadi (pros: about 32 minutes) slows heroes so they cannot run.",
-      "Doppelganger hides which PL is real.",
-      "Burn their mana before they fight."
+      "Aghanim's Scepter is the common next item for this hero.",
+      "Doppelganger hides you among your illusions so they lose track of you.",
+      "Their supports lose all mana fast to your illusions.",
+      "Ward around Roshan before your team goes there."
     ],
-    "avoid": "Fighting where they have many spells that hit groups.",
-    "ahead": "Take Roshan after a won fight and push high ground with the Aegis.",
-    "behind": "Split push lanes and come back only for fights."
+    "avoid": "Fighting heroes with big area spells when your illusions are few. Bring them in numbers.",
+    "ahead": "Take Roshan after a won fight and push high ground with your illusions.",
+    "behind": "Push far lanes with illusions so they must split up, and fight only near your towers."
   },
   {
     "title": "Late game illusions",
-    "goal": "Bloodthorn and Heart of Tarrasque (pros: about 37 minutes) to win long fights.",
-    "loop": "Push lanes, join fights at the right time, and burn mana with your illusions.",
+    "goal": "Win the late game with Eye of Skadi and Heart of Tarrasque, common late items, and an army of illusions.",
+    "loop": "Push far lanes with illusions, join fights with Doppelganger, and burn their mana with every hit.",
     "tips": [
-      "Keep buyback gold.",
-      "Spread illusions so their spells hit fewer of them."
+      "Keep buyback gold in the late game.",
+      "Eye of Skadi slows every hero your illusions hit.",
+      "Heart of Tarrasque makes your illusions tankier too.",
+      "Doppelganger dodges their biggest spell if you time it well."
     ],
-    "avoid": "Walking in after their big area spells are ready.",
-    "ahead": "End the game with your illusions taking buildings.",
-    "behind": "Split push and defend with your illusions."
+    "avoid": "Being caught without Doppelganger ready. It is your only escape in the late game.",
+    "ahead": "End the game while their heroes are dead, with illusions on every building.",
+    "behind": "Push far lanes with illusions so they must defend, and fight only when you can."
   }
 ];
 
