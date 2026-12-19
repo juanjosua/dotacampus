@@ -4,55 +4,59 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 const timeline: TimelinePhase[] = [
   {
     "title": "Scatterblast lane",
-    "goal": "Harass with Scatterblast and keep your carry safe.",
-    "loop": "Scatterblast the enemy laners when they stand close together, and Cookie your carry out of danger.",
+    "goal": "Win the lane with Scatterblast and Firesnap Cookie, and keep your carry's last hits safe.",
+    "loop": "Scatterblast the enemy laners from close range, cookie your carry or yourself to stun them, and pull when your carry needs the wave back.",
     "tips": [
-      "Scatterblast hurts more close up.",
-      "Cookie stuns where the ally lands.",
-      "Lil' Shredder lowers armor."
+      "Scatterblast does more damage and slows at close range, so step in before you cast.",
+      "Firesnap Cookie can be fed to an ally: they jump and stun where they land.",
+      "Lil' Shredder gives you fast attacks that slow the hero you hit.",
+      "Stack the small camp before you pull, so your carry gets more gold."
     ],
-    "avoid": "Using Cookie to jump your carry into danger.",
-    "ahead": "Rotate to mid and stun the enemy mid with Cookie.",
-    "behind": "Stay near your tower, pull waves, and Cookie your carry away from ganks."
+    "avoid": "Using Firesnap Cookie to jump into the enemy laners without your carry behind you. You cannot get out fast.",
+    "ahead": "Rotate to mid with a cookie gank and push their T1 with your carry.",
+    "behind": "Stay behind your carry, cookie them away from danger, and ward the river so you see their ganks."
   },
   {
     "title": "Mortimer Kisses fights",
-    "goal": "Mortimer Kisses at level 6 and Boots of Travel, a common item.",
-    "loop": "Join fights and channel Kisses where they stand together.",
+    "goal": "Use Mortimer Kisses at level 6 from far away and buy Blink Dagger, the most common first big item.",
+    "loop": "Join fights from the side, cast Kisses on heroes stuck in place, and Scatterblast anyone who runs past you.",
     "tips": [
-      "Kisses stun and burn an area.",
-      "Stand to the side, safe to channel.",
-      "Cookie your offlaner into them."
+      "Mortimer Kisses lands slowly, so aim it at stunned, rooted or slowed heroes.",
+      "Kisses leave fire on the ground that burns and slows.",
+      "Cookie your ally to save them or to start a fight.",
+      "Arcane Boots or Boots of Travel are common boots."
     ],
-    "avoid": "Channeling Kisses where they can reach you. One stun ends it.",
-    "ahead": "Take towers with your team after every fight.",
-    "behind": "Defend towers with Kisses on the heroes who push them."
+    "avoid": "Casting Kisses on heroes who are walking freely. They step out of every blob.",
+    "ahead": "Help your cores take towers and smoke into their jungle with them.",
+    "behind": "Defend towers with Kisses from behind the building, where they cannot reach you."
   },
   {
     "title": "Blink Dagger Kisses",
-    "goal": "Blink Dagger and Black King Bar are common items.",
-    "loop": "Blink into range, Black King Bar, and channel Kisses on the group.",
+    "goal": "Blink to a safe spot near the fight, cast Kisses while your team holds them in place, and pick up Black King Bar or Glimmer Cape.",
+    "loop": "Hide near the fight, wait for your team's stun, then Kisses the group from a place they cannot see.",
     "tips": [
-      "Glimmer Cape saves an ally.",
-      "Eul's Scepter is common.",
-      "Ward before fights."
+      "Black King Bar lets you keep casting Kisses when they jump on you.",
+      "Glimmer Cape saves you or an ally from magic damage.",
+      "Cookie a stuck ally out of danger.",
+      "Ward before Roshan and fight in narrow places."
     ],
-    "avoid": "Blinking in alone before your team is close enough to follow.",
-    "ahead": "Take Roshan with your team, then push high ground.",
-    "behind": "Defend high ground with Kisses on the ramp."
+    "avoid": "Starting Kisses next to their team. You stand still while you cast and are easy to kill.",
+    "ahead": "Take Roshan after a won fight and push high ground with the Aegis.",
+    "behind": "Fight only near your towers, where Kisses covers the narrow places they must walk through."
   },
   {
     "title": "Late game fire",
-    "goal": "Keep Kisses and Black King Bar ready for the big fight.",
-    "loop": "Channel Kisses in every big fight and save allies with Cookie.",
+    "goal": "Stay alive and land Kisses on their grouped team in every big fight.",
+    "loop": "Stay behind your team, cast Kisses on every group of stuck heroes, and save allies with Cookie.",
     "tips": [
-      "Keep buyback gold if you can.",
-      "Refresher Orb is a common late item.",
-      "Shiva's Guard is common."
+      "Keep buyback gold in the late game.",
+      "Shiva's Guard and Refresher Orb are common late items.",
+      "Cast Kisses on their high-ground ramp before they walk up.",
+      "Lil' Shredder still helps kill buildings fast."
     ],
-    "avoid": "Dying first before you channel Kisses. Stay to the side until they group.",
-    "ahead": "End the game while their heroes are dead.",
-    "behind": "Defend your base with Kisses on the ramp."
+    "avoid": "Dying before you cast Kisses. Your ultimate is the most important thing you do in a late fight.",
+    "ahead": "End the game while their heroes are dead, with Kisses on the defenders.",
+    "behind": "Defend high ground from behind your towers and drop Kisses on the ramp as soon as they start walking up."
   }
 ];
 

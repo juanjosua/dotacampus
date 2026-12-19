@@ -3,56 +3,60 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 // 0-10, 10-20, 20-30 and 30+ minutes
 const timeline: TimelinePhase[] = [
   {
-    "title": "Laser in the mid lane",
-    "goal": "Last hit and harass the enemy mid with Laser and Heat-Seeking Missile.",
-    "loop": "Hit creeps, Laser the enemy mid when they try to hit you, and Missile them.",
+    "title": "Laser mid",
+    "goal": "Survive the mid lane, farm the wave with Heat-Seeking Missile and Laser, and reach level 6 for Rearm.",
+    "loop": "Last hit carefully, Laser the enemy mid when they come to hit you, and push the wave with spells when your mana allows it.",
     "tips": [
-      "Laser blinds the target so they miss.",
-      "Missiles hit the nearest heroes.",
-      "Blink Dagger is the most common first item."
+      "Laser makes the target miss their attacks for a short time, which wins right-click trades.",
+      "Heat-Seeking Missile hits the nearest heroes even when you cannot see them in the fog.",
+      "Defense Matrix gives you or an ally a shield and status resistance.",
+      "Bottle and early regen keep your mana up for spells."
     ],
-    "avoid": "Using all your mana on harass and having none left when they gank.",
-    "ahead": "Kill the enemy mid and push the tower.",
-    "behind": "Farm the wave near your tower and wait for Blink Dagger."
+    "avoid": "Fighting the enemy mid with your attacks alone. Tinker is weak in a straight fight before Rearm.",
+    "ahead": "Push the mid wave fast and farm the jungle between waves with spells and Keen Conveyance.",
+    "behind": "Stay under your tower, keep the wave close and use Defense Matrix to stay alive against ganks."
   },
   {
-    "title": "Rearm and push",
-    "goal": "Aghanim's Scepter is a common item for a stronger Laser.",
-    "loop": "Teleport to lanes, clear waves with spells, Rearm, and do it again.",
+    "title": "Blink and Rearm",
+    "goal": "Finish Blink Dagger, the most common first big item, and farm the whole map with Rearm and Keen Conveyance.",
+    "loop": "Blink to a camp or wave, clear it with spells, Rearm, and teleport to the next lane with Keen Conveyance.",
     "tips": [
-      "Keen Conveyance teleports you across the map.",
-      "Defense Matrix shields an ally.",
-      "Rearm resets your spells and items."
+      "Rearm resets your spells and most items, so every cast can be repeated.",
+      "Keen Conveyance teleports you to a building or, at higher levels, an allied hero.",
+      "Farm with your back to trees so you can blink out.",
+      "Aghanim's Scepter is a common item for more damage and farm."
     ],
-    "avoid": "Rearming where they can reach you. You cannot move while you Rearm.",
-    "ahead": "Take towers while they chase you around the map.",
-    "behind": "Defend towers with Missiles and Laser, then teleport away."
+    "avoid": "Farming in the middle of the map without vision. One stun on Tinker during Rearm is a dead hero.",
+    "ahead": "Push every lane with spells to pull their heroes away from your team, and join fights with Laser and Missiles.",
+    "behind": "Farm safe lanes near your towers and come to fights only through Keen Conveyance from a safe spot."
   },
   {
-    "title": "Fights with Rearm",
-    "goal": "Kaya and Sange and Black King Bar are common items.",
-    "loop": "Blink in, cast everything, Rearm, cast again, and blink away.",
+    "title": "Fight from the trees",
+    "goal": "Hit every fight from a safe distance and buy Black King Bar or Aether Lens, common items for this hero.",
+    "loop": "Stand behind trees at long range, Laser their carry, fire Missiles, Rearm and repeat until they run.",
     "tips": [
-      "Stay near trees.",
-      "Defense Matrix your carry.",
-      "Take Roshan with your team."
+      "Aether Lens adds cast range so you stay out of reach.",
+      "Laser on their right-click carry wins fights for your team.",
+      "Keep a TP and Keen Conveyance ready to join fights across the map.",
+      "Shiva's Guard and Scythe of Vyse are common late items."
     ],
-    "avoid": "Getting caught while you Rearm in the open.",
-    "ahead": "Take Roshan with your team, then push high ground.",
-    "behind": "Defend high ground with Missiles on the ramp."
+    "avoid": "Rearming next to their team. The channel is long and any stun cancels it.",
+    "ahead": "Push lanes with spells and take objectives when they have to defend in many places.",
+    "behind": "Defend your towers by pushing waves from far away and avoid fights you cannot win."
   },
   {
-    "title": "Late game caster",
-    "goal": "Shiva's Guard and Scythe of Vyse are common late items.",
-    "loop": "Cast, Rearm, and cast again in every fight.",
+    "title": "Endless spells",
+    "goal": "Keep their team busy with pushing waves while your team takes Roshan and towers.",
+    "loop": "Push the lanes they leave, join fights from long range, and Rearm only when you are safe.",
     "tips": [
-      "Keep buyback gold for the last fights.",
-      "Push buildings with spells.",
-      "Avoid Spirit Breaker's Charge."
+      "Keep buyback gold in the late game.",
+      "Pushing a far lane forces them to split up.",
+      "Linken's Sphere stops one targeted spell, which is often a stun on you.",
+      "Defense Matrix on your carry helps them survive the first jump."
     ],
-    "avoid": "Getting caught alone in a side lane before the big fight.",
-    "ahead": "End the game while their heroes are dead.",
-    "behind": "Defend your base with Missiles and Laser on the ramp."
+    "avoid": "Staying in the open while their team hunts you. Keep trees and a teleport out ready.",
+    "ahead": "End the game while their heroes are dead or busy defending other lanes.",
+    "behind": "Defend your base with spells and push lanes to give your team time."
   }
 ];
 

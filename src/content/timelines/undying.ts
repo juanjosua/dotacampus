@@ -4,55 +4,59 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 const timeline: TimelinePhase[] = [
   {
     "title": "Decay lane",
-    "goal": "Steal strength with Decay and win the lane for your carry.",
-    "loop": "Decay the enemy laners when they stand together, and Soul Rip them when many creeps are near.",
+    "goal": "Steal strength with Decay, win the lane for your carry, and keep your mana for fights.",
+    "loop": "Decay the enemy laners when they stand together, Soul Rip them when many creeps are near, and pull creeps for your carry.",
     "tips": [
-      "Phase Boots are the most common first boots.",
-      "Decay makes you stronger and them weaker.",
-      "Soul Rip heals an ally too."
+      "Phase Boots are the most common first boots in public games.",
+      "Decay steals strength, so you get tankier while they get weaker.",
+      "Soul Rip can also heal an ally or your Tombstone.",
+      "Stack the small camp before you pull it."
     ],
-    "avoid": "Using all your mana on Decay and having none left when they fight.",
-    "ahead": "Rotate to mid and help your mid with Decay and Tombstone.",
-    "behind": "Stay near your tower and pull waves for your carry."
+    "avoid": "Using all your mana on Decay and having none left when the enemy laners dive your carry.",
+    "ahead": "Rotate to mid and help your mid with Decay, then come back before your lane loses its wave.",
+    "behind": "Stay near your tower, pull waves for your carry, and Soul Rip them when they come to dive."
   },
   {
     "title": "Tombstone fights",
-    "goal": "Tombstone and Flesh Golem at level 6 to win fights.",
-    "loop": "Join fights, drop Tombstone where they fight, and Flesh Golem.",
+    "goal": "Tombstone and Flesh Golem at level 6 to win fights, and buy Blink Dagger, the most common first big item.",
+    "loop": "Join fights, drop Tombstone where the enemy stands, turn into Flesh Golem, and Decay the group.",
     "tips": [
-      "Zombies slow enemies near Tombstone.",
-      "Flesh Golem makes them take more damage.",
-      "Soul Rip the ally who is low."
+      "Zombies from Tombstone slow every enemy near it.",
+      "Flesh Golem makes enemies near you take more damage.",
+      "Soul Rip the ally who is low on health.",
+      "Blink lets you put Tombstone right in their team."
     ],
-    "avoid": "Dropping Tombstone where they can kill it fast.",
-    "ahead": "Take towers with your team after every won fight.",
-    "behind": "Defend towers with Tombstone where they push, so zombies slow the divers."
+    "avoid": "Dropping Tombstone where ranged heroes kill it fast from outside the zombies' reach.",
+    "ahead": "Take towers with your team after every won fight, with Tombstone under the tower.",
+    "behind": "Defend towers with Tombstone on the ground they must walk through, so the zombies slow them while they hit the tower."
   },
   {
-    "title": "Blink Dagger Tombstone",
-    "goal": "Blink Dagger and Black King Bar are common items.",
-    "loop": "Blink in, drop Tombstone, Flesh Golem, and Decay the group.",
+    "title": "Tank for the team",
+    "goal": "Stand in front with Flesh Golem and Black King Bar, common items here, and slow their whole team with Tombstone.",
+    "loop": "Smoke with your team, Tombstone in their middle, Golem, Decay, and stay alive while your cores hit.",
     "tips": [
-      "Glimmer Cape saves an ally.",
-      "Decay their tank.",
-      "Take Roshan with your team."
+      "Black King Bar lets you stay in their team while Tombstone works.",
+      "Glimmer Cape saves an ally from magic damage.",
+      "Ward before Roshan and fight in narrow places.",
+      "Cast Decay often in fights; every hit steals more strength and makes you tankier."
     ],
-    "avoid": "Blinking in alone before your team is close enough to follow.",
-    "ahead": "Take Roshan with your team, then push high ground.",
-    "behind": "Defend high ground with Tombstone on the ramp."
+    "avoid": "Being the only hero in their team. Wait until your cores are close.",
+    "ahead": "Take Roshan after a won fight and push high ground with the Aegis.",
+    "behind": "Fight only near your towers, where Tombstone holds them in place while your tower and team hit them."
   },
   {
     "title": "Late game zombies",
-    "goal": "Keep Tombstone and Flesh Golem ready for the big fight.",
-    "loop": "Tombstone in every big fight, and Soul Rip allies who are low.",
+    "goal": "Drop Tombstone in every big fight, tank damage in Flesh Golem form, and keep your cores alive with Soul Rip.",
+    "loop": "Stand with your team, Tombstone where they fight, Golem, and Soul Rip allies who are low.",
     "tips": [
-      "Keep buyback gold if you can.",
-      "Ward before fights.",
-      "Heart of Tarrasque is common."
+      "Keep buyback gold in the late game.",
+      "Aghanim's Scepter and Lotus Orb are common late items.",
+      "Tombstone on their high-ground ramp slows defenders.",
+      "Shiva's Guard adds armor and slows their attacks around you."
     ],
-    "avoid": "Dying first before you drop Tombstone. Wait for the fight to start.",
-    "ahead": "End the game while their heroes are dead.",
-    "behind": "Defend your base with Tombstone on the ramp."
+    "avoid": "Dropping Tombstone far from the fight. It must be where the heroes are.",
+    "ahead": "End the game while their heroes are dead, with Tombstone next to their buildings.",
+    "behind": "Defend your high ground with Tombstone on the ramp and wait for their mistake."
   }
 ];
 

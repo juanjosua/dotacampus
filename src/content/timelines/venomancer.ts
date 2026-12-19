@@ -4,55 +4,59 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 const timeline: TimelinePhase[] = [
   {
     "title": "Plague Ward lane",
-    "goal": "Harass with Plague Wards and Gale, and keep your carry safe.",
-    "loop": "Drop Plague Wards where the enemy wants to stand, and Gale them when they come close.",
+    "goal": "Win the lane with Plague Wards and Venomous Gale, and make every creep cost the enemy laners health.",
+    "loop": "Drop Plague Wards near the enemy laners, Gale them when your carry can follow up, and deny creeps with your wards.",
     "tips": [
-      "Arcane Boots are the most common first boots.",
-      "Poison Sting adds poison to attacks.",
-      "Wards deny creeps too."
+      "Arcane Boots are the most common first boots in public games.",
+      "Plague Wards can last hit and deny creeps, and enemies lose gold for killing them.",
+      "Venomous Gale slows heroes hard right after it hits, then the slow fades.",
+      "Pull the small camp to keep the wave near your tower."
     ],
-    "avoid": "Walking forward alone. You have little health and die to one gank.",
-    "ahead": "Rotate to mid and help your mid with Gale.",
-    "behind": "Stay near your tower, pull waves, and ward their path."
+    "avoid": "Using all your mana on Wards early in the lane. Keep enough for Gale when the enemy dives your carry.",
+    "ahead": "Rotate to mid at level 6 and gank with Gale and Noxious Plague.",
+    "behind": "Stay near your tower, ward the lane, and keep your carry safe with Gale on the diver."
   },
   {
     "title": "Noxious Plague fights",
-    "goal": "Noxious Plague at level 6 and Spirit Vessel, a common item.",
-    "loop": "Join fights, Gale the group, and Noxious Plague the hero in the middle.",
+    "goal": "Use Noxious Plague at level 6 to hurt groups, and buy Spirit Vessel or Force Staff, common items on this hero.",
+    "loop": "Group with your team, drop wards before fights, Gale the group, and Plague the hero who stands in the middle.",
     "tips": [
-      "Plague spreads to enemies near the target.",
-      "Spirit Vessel stops healing.",
-      "Wards block their path."
+      "Noxious Plague hurts the target and spreads to enemies near them.",
+      "Spirit Vessel stops enemy healing; great against regeneration heroes.",
+      "Place wards in the jungle to see their movement.",
+      "Force Staff saves an ally or yourself."
     ],
-    "avoid": "Casting Plague on a hero who stands alone.",
-    "ahead": "Take towers with your team after every won fight.",
-    "behind": "Defend towers with Plague Wards on the path they take to dive."
+    "avoid": "Plaguing a hero who stands alone. Wait until they group so the damage spreads.",
+    "ahead": "Help your team take towers, and drop Plague Wards near the tower so the enemy cannot defend it for free.",
+    "behind": "Defend towers with Plague Wards on the ground where they must walk, and Gale them when they start hitting the tower."
   },
   {
     "title": "Save and poison",
-    "goal": "Force Staff and Glimmer Cape are common items.",
-    "loop": "Stay behind your team, poison their group, and save allies.",
+    "goal": "Keep your cores alive with Solar Crest and Glimmer Cape, common items here, and Plague every grouped fight.",
+    "loop": "Stay behind your team, Gale the group, Plague the middle hero, and save allies when they are jumped on.",
     "tips": [
-      "Glimmer Cape saves an ally.",
-      "Ward before fights.",
-      "Take Roshan with your team."
+      "Glimmer Cape saves an ally from magic damage.",
+      "Solar Crest gives an ally armor and makes the enemy miss.",
+      "Ward before Roshan and drop Plague Wards where they gather.",
+      "Gale shows where they stand through trees."
     ],
-    "avoid": "Standing in front of your team. You have little health.",
-    "ahead": "Take Roshan with your team, then push high ground.",
-    "behind": "Defend high ground with wards and Plague on the ramp."
+    "avoid": "Standing in front of your team. You have low health and die fast to jumps.",
+    "ahead": "Take Roshan after a won fight and push high ground with the Aegis.",
+    "behind": "Fight only near your towers, where Plague hurts them while they push."
   },
   {
     "title": "Late game poison",
-    "goal": "Aghanim's Scepter and Blink Dagger are common late items.",
-    "loop": "Plague their group in every big fight and save allies.",
+    "goal": "Stay alive and land Noxious Plague in every big fight, with Aghanim's Scepter or Blink Dagger.",
+    "loop": "Hide until they group, Plague their most important hero, and keep allies alive.",
     "tips": [
-      "Keep buyback gold if you can.",
-      "Ward before fights.",
-      "Lotus Orb is common."
+      "Keep buyback gold in the late game.",
+      "Lotus Orb and Pipe of Insight are common late items.",
+      "Plague the hero in the middle of their group.",
+      "Wards on their ramp give vision before you push."
     ],
-    "avoid": "Dying first before you cast Plague. Stay behind your team until they group.",
-    "ahead": "End the game while their heroes are dead.",
-    "behind": "Defend your base with wards and Plague on the ramp."
+    "avoid": "Dying first in a fight. Your Plague is the biggest part of your damage.",
+    "ahead": "End the game while their heroes are dead, and put Plague Wards on their ramp so you see who defends.",
+    "behind": "Defend your high ground with Plague Wards on the ramp and Noxious Plague on the first hero who walks up."
   }
 ];
 
