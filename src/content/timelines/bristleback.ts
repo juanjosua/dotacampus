@@ -4,55 +4,59 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 const timeline: TimelinePhase[] = [
   {
     "title": "Quill Spray offlane",
-    "goal": "Harass with Quill Spray, take experience, and stay alive with Bristleback's damage block.",
-    "loop": "Spam Quill Spray on the enemy and the wave; each hit adds more damage. Viscous Nasal Goo slows and lowers armor.",
+    "goal": "Bully the enemy safe lane with Quill Spray and Viscous Nasal Goo, and buy Phase Boots (pros: about 8 minutes).",
+    "loop": "Spray the wave when the enemy laners stand close, Goo the one who walks up, and turn your back to them when they hit you.",
     "tips": [
-      "Power Treads or Phase Boots (pros: about 8 minutes).",
-      "Turn your back to the enemy; Bristleback blocks damage from behind.",
-      "Warpath makes you faster and hit harder with each spell."
+      "Quill Spray hurts more each time it hits the same enemy again.",
+      "Viscous Nasal Goo slows a hero and lowers their armor.",
+      "Bristleback takes less damage from behind and sprays quills when you are hit.",
+      "A Magic Wand is common early (pros: about 7 minutes)."
     ],
-    "avoid": "Facing the enemy when they hit you. You lose your damage block.",
-    "ahead": "Push the lane and kill the enemy support with Quill Spray.",
-    "behind": "Farm the camps near your lane with Quill Spray."
+    "avoid": "Spamming Quill Spray with no mana regen. Keep enough mana to Goo a hero who dives you.",
+    "ahead": "Push their T1 with your support and take their jungle camps with Quill Spray.",
+    "behind": "Stay near the wave for experience, face away from their hits, and wait for Consecrated Wraps."
   },
   {
     "title": "Vanguard and Blade Mail",
-    "goal": "Vanguard and Blade Mail (pros: about 9-14 minutes) to tank and fight.",
-    "loop": "Walk in front of your team, spam Quill Spray and Goo, and turn your back to the enemy.",
+    "goal": "Buy Consecrated Wraps (pros: about 14 minutes) or Vanguard and Blade Mail, and start fighting near your team.",
+    "loop": "Farm lanes and camps with Quill Spray, join fights near you, and keep stacking Spray on their heroes.",
     "tips": [
-      "Blade Mail returns damage to heroes who hit you.",
-      "Quill Spray hits harder each time it hits the same hero.",
-      "Aghanim's Scepter (pros: about 21 minutes) adds more Goo."
+      "Warpath makes you faster and stronger every time you cast a spell.",
+      "Blade Mail sends damage back to the heroes who hit you.",
+      "Ward their jungle before you gank so you can find a target.",
+      "Goo their carry so your team can catch them."
     ],
-    "avoid": "Chasing heroes too far.",
-    "ahead": "Take towers with your team while the enemy is weaker than you.",
-    "behind": "Farm safely and defend towers."
+    "avoid": "Chasing heroes alone into their jungle. Bristleback is slow without Warpath stacks.",
+    "ahead": "Take towers with your team after every won fight, and keep spraying their heroes when they defend.",
+    "behind": "Farm near your towers with Quill Spray and fight only when your team is close."
   },
   {
     "title": "Black King Bar and fights",
-    "goal": "Black King Bar (pros: about 28 minutes) to fight through stuns.",
-    "loop": "Black King Bar, walk into the group, Quill Spray and Goo, and turn your back.",
+    "goal": "Buy Black King Bar (pros: about 28 minutes) and stand in the middle of fights, stacking Quill Spray.",
+    "loop": "Walk into their team with Black King Bar, Goo their carry, spray every few seconds, and turn your back to their damage.",
     "tips": [
-      "Lotus Orb (pros: about 26 minutes) reflects spells.",
-      "Heart of Tarrasque (about 29) makes you very hard to kill.",
-      "Quill Spray hits everyone near you."
+      "Black King Bar stops their stuns while you fight.",
+      "Turn your back to the heroes who hit hardest.",
+      "Ward around Roshan before your team goes there.",
+      "Warpath stacks fast in long fights, so stay in them."
     ],
-    "avoid": "Using Black King Bar before they show their stuns.",
+    "avoid": "Facing their carry while they hit you. Bristleback only blocks damage from behind and the sides.",
     "ahead": "Take Roshan after a won fight and push high ground with the Aegis.",
-    "behind": "Defend high ground and tank on the ramp."
+    "behind": "Fight only near your towers and spray the group that walks up."
   },
   {
     "title": "Late game tank",
-    "goal": "Sange and Yasha (pros: about 28 minutes) or Orchid Malevolence (about 33) to fight longer.",
-    "loop": "Walk in front of your team, spam Quill Spray on every hero near you, and keep your back to the heroes who hit you.",
+    "goal": "Tank long fights with Heart of Tarrasque (pros: about 29 minutes) and keep spraying their whole team.",
+    "loop": "Stand in front of your team, Goo their carry, spray until Warpath is full, and turn your back to their damage.",
     "tips": [
-      "Keep buyback gold.",
-      "Quill Spray the enemy support first; their health melts with stacks.",
-      "Push lanes with Quill Spray between fights."
+      "Keep buyback gold in the late game.",
+      "Lotus Orb and Aghanim's Scepter are common late items.",
+      "Quill Spray their supports until they must back off.",
+      "Heart of Tarrasque heals you fast between fights."
     ],
-    "avoid": "Facing the enemy in fights. Your damage block only works from behind and the sides.",
-    "ahead": "End the game while their heroes are dead.",
-    "behind": "Defend your base and tank on the ramp."
+    "avoid": "Dying first with Black King Bar unused. Turn it on before their stuns land.",
+    "ahead": "End the game while their heroes are dead, with Quill Spray on their buildings and creeps.",
+    "behind": "Defend your base and spray the group that walks up the ramp."
   }
 ];
 

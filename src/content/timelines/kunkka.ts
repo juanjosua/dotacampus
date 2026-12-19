@@ -4,55 +4,59 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 const timeline: TimelinePhase[] = [
   {
     "title": "Tidebringer offlane",
-    "goal": "Take experience, harass with Tidebringer, and farm the wave with cleave.",
-    "loop": "Tidebringer hits a creep and cleaves to the enemy behind it. Torrent stuns a hero who stands still.",
+    "goal": "Win short trades with Tidebringer, and buy Phase Boots (pros: about 7 minutes).",
+    "loop": "Hit the enemy laners with Tidebringer through the creeps, and Torrent them when they stand still.",
     "tips": [
-      "Phase Boots (pros: about 7 minutes).",
-      "X Marks the Spot brings a hero back to where you marked them; use it with Torrent.",
-      "Tidebringer also farms camps fast."
+      "Tidebringer hits everything in front of you with your next attack.",
+      "Torrent stuns and throws enemies up after a short delay.",
+      "X Marks the Spot sends a hero back to where you marked them.",
+      "A Magic Wand is common early (pros: about 9 minutes)."
     ],
-    "avoid": "Missing Torrent. It has a delay; aim where they will be.",
-    "ahead": "Kill the enemy support with X Marks and Torrent.",
-    "behind": "Farm the camps near your lane with Tidebringer."
+    "avoid": "Using Torrent on a hero who is walking. Mark them with X first.",
+    "ahead": "Push their T1 with your support and take their jungle camps with Tidebringer.",
+    "behind": "Stay near the wave for experience, Tidebringer the creeps, and wait for level 6 and Ghostship."
   },
   {
     "title": "Aghanim's Scepter and Ghostship",
-    "goal": "Aghanim's Scepter (pros: about 16 minutes) for a stronger fight.",
-    "loop": "Farm, then join fights: Ghostship the group and Torrent the heroes who are stunned.",
+    "goal": "Buy Aghanim's Scepter (pros: about 16 minutes) and land Torrent and Ghostship together.",
+    "loop": "Smoke with your team, X Marks a hero, Torrent the mark, and send Ghostship at their group.",
     "tips": [
-      "Ghostship stuns and delays damage for your team.",
-      "X Marks your ally to save them.",
-      "Spirit Vessel (pros: about 17 minutes) stops healing."
+      "Ghostship stuns enemies where it lands and makes your allies take less damage.",
+      "X Marks then Torrent on the spot cannot miss.",
+      "Ward their jungle before you gank so you can find a target.",
+      "Tidebringer clears waves and camps fast between fights."
     ],
-    "avoid": "Missing Ghostship. Aim where they will be.",
-    "ahead": "Take towers with your team while the enemy is weaker than you.",
-    "behind": "Farm safely and defend with Ghostship."
+    "avoid": "Sending Ghostship where their heroes will not be. Aim it where they must stand.",
+    "ahead": "Take towers with your team after every won fight, and keep ganking with X and Torrent.",
+    "behind": "Defend towers with your team and send Ghostship at the group that dives under your tower."
   },
   {
     "title": "Black King Bar and front line fights",
-    "goal": "Black King Bar (pros: about 26 minutes) so you can stand in the fight and keep cleaving.",
-    "loop": "Ghostship where the enemy stands, Torrent the stunned group, then Black King Bar and cleave them with Tidebringer.",
+    "goal": "Buy Black King Bar (pros: about 26 minutes) and stand in front with Tidebringer hits.",
+    "loop": "Join fights with your team, Ghostship their group, Torrent them, and hit everyone with Tidebringer.",
     "tips": [
-      "Ghostship delays part of the damage your team takes, so your team can fight longer.",
-      "Armlet of Mordiggian (pros: about 27 minutes) adds damage and health.",
-      "Tidebringer hits every hero in the cleave; hit the one in front of the group."
+      "Black King Bar stops their stuns while you fight.",
+      "Ghostship lowers the damage your team takes.",
+      "Ward around Roshan before your team goes there.",
+      "X Marks can save an ally who is caught."
     ],
-    "avoid": "Starting fights without your team. Ghostship and Torrent set up kills; they do not kill alone.",
-    "ahead": "Take Roshan with your team and push high ground with the Aegis.",
-    "behind": "Defend high ground; the narrow ramp makes Ghostship and Torrent easy to land."
+    "avoid": "Going in before your team is close. Torrent and Ghostship need your team to follow up.",
+    "ahead": "Take Roshan after a won fight and push high ground with the Aegis.",
+    "behind": "Fight only near your towers and Ghostship the group that walks up."
   },
   {
     "title": "Late game control",
-    "goal": "Heart of Tarrasque (pros: about 30 minutes) and Shiva's Guard (about 36) to tank long fights.",
-    "loop": "Walk with your team, Ghostship the group when they show, Torrent the heroes it stunned, and cleave.",
+    "goal": "Control big fights with Ghostship and Torrent, and buy Heart of Tarrasque (pros: about 30 minutes) or Shiva's Guard.",
+    "loop": "Stay near your team, X Marks their key hero, Torrent and Ghostship their group, and hit with Tidebringer.",
     "tips": [
-      "Keep buyback gold.",
-      "X Marks the Spot on their carry pulls them back into your team after they jump away.",
-      "X Marks an ally who is caught to bring them back to safety."
+      "Keep buyback gold in the late game.",
+      "X Marks can pull back an ally who walks too deep.",
+      "Send Ghostship at their high-ground ramp when your team pushes.",
+      "Tidebringer hits their whole group in front of you."
     ],
-    "avoid": "Throwing Ghostship where the enemy is not yet standing. Wait until they commit to the fight.",
-    "ahead": "End the game while their key heroes are dead.",
-    "behind": "Defend your base and Ghostship them when they group on the ramp."
+    "avoid": "Dying first before you cast Ghostship. Wait for their stuns to land on someone else.",
+    "ahead": "End the game while their heroes are dead, with Ghostship ready for their buybacks.",
+    "behind": "Defend your base and Ghostship the group that walks up the ramp."
   }
 ];
 

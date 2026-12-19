@@ -15,15 +15,16 @@ CHUNK = 5_000_000
 RANK = 70  # rank_tier 70 = Divine
 
 
-def query(sql):
+def query(sql, tries=40):
     url = "https://api.opendota.com/api/explorer?" + urllib.parse.urlencode({"sql": sql})
-    for _ in range(40):
+    for _ in range(tries):
         try:
             d = json.load(urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "dotacampus-build-sync"}), timeout=180))
             if d.get("err"): raise RuntimeError(d["err"])
             return d["rows"]
         except (urllib.error.URLError, RuntimeError, TimeoutError) as e:
             print("retry", e, flush=True); time.sleep(600 if "429" in str(e) else 60)
+    if tries < 40: return None  # caller splits the chunk
     sys.exit("explorer kept failing")
 
 
@@ -55,20 +56,44 @@ def add(key, h, o, n, w):
         cell = out.setdefault(h, {"vs": {}, "with": {}})[key].setdefault(o, [0, 0])
         cell[0] += n; cell[1] += w
 
+
+def chunk(a, b):
+    """Rows for match ids (a, b], cached on disk. A chunk the explorer rejects (it times out
+    on dense id ranges with HTTP 400) is split in half, down to 250k ids, then skipped."""
+    f = os.path.join(os.path.dirname(__file__), "cache", f"mu_{RANK}_{a}_{b}.json")
+    if os.path.exists(f): return json.load(open(f))
+    p = dict(a=a, b=b, r=RANK, t=start)
+    vs = query(VS.format(**p), tries=3)
+    wi = vs is not None and query(WITH.format(**p), tries=3)
+    if vs is None or wi is None or wi is False:
+        if b - a <= 250_000:
+            print("skip", a, b, flush=True); return {"vs": [], "with": []}
+        m = (a + b) // 2
+        l, r = chunk(a, m), chunk(m, b)
+        return {"vs": l["vs"] + r["vs"], "with": l["with"] + r["with"]}
+    d = {"vs": vs, "with": wi}
+    json.dump(d, open(f, "w"))
+    time.sleep(2)
+    return d
+
+
+def save():
+    json.dump({"patch": patch, "games": games // 25, "rank": "Divine+", "heroes": out},
+              open(os.path.join(proj, "src/data/matchups.json"), "w"), separators=(",", ":"))
+
+
 for a in range(lo, top, CHUNK):
-    p = dict(a=a, b=a + CHUNK, r=RANK, t=start)
-    for r in query(VS.format(**p)):
+    d = chunk(a, a + CHUNK)
+    for r in d["vs"]:
         n, w = int(r["n"]), int(r["w"])
         add("vs", r["h"], r["o"], n, w)
         add("vs", r["o"], r["h"], n, n - w)  # the Dire hero's side of the same games
         games += n
-    for r in query(WITH.format(**p)):
+    for r in d["with"]:
         add("with", r["h"], r["o"], int(r["n"]), int(r["w"]))
     print(a, "pairs so far", games, flush=True)
-    time.sleep(2)
+    if out: save()  # partial results stay usable if a later chunk stalls
 
 assert out, "no rows"
-total = games // 25
-json.dump({"patch": patch, "games": total, "rank": "Divine+", "heroes": out},
-          open(os.path.join(proj, "src/data/matchups.json"), "w"), separators=(",", ":"))
-print(len(out), "heroes,", total, "games")
+save()
+print(len(out), "heroes,", games // 25, "games")

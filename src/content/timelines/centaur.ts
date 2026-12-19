@@ -4,55 +4,59 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 const timeline: TimelinePhase[] = [
   {
     "title": "Double Edge offlane",
-    "goal": "Take experience, hit the enemy support with Double Edge, and push the wave.",
-    "loop": "Hit creeps, and Double Edge an enemy hero who stands close. Retaliate hurts anyone who hits you.",
+    "goal": "Survive the offlane with Retaliate and Double Edge, and buy Helm of the Dominator (pros: about 8 minutes).",
+    "loop": "Double Edge the enemy laners when they stand close, hit them when they walk up, and stay near the wave.",
     "tips": [
-      "Helm of the Dominator (pros: about 8 minutes) for an extra creep to push.",
-      "Double Edge costs your health; check before you use it.",
-      "Hoof Stomp has a short delay; walk next to the hero first."
+      "Double Edge hurts enemies and you, more with your strength.",
+      "Hoof Stomp stuns every enemy around you.",
+      "Retaliate hurts every hero who hits you with an attack.",
+      "A Magic Wand is common early (pros: about 9 minutes)."
     ],
-    "avoid": "Using Double Edge many times and leaving yourself too low to survive a gank.",
-    "ahead": "Kill the enemy support with Stomp and Double Edge.",
-    "behind": "Farm camps near your lane and stay alive."
+    "avoid": "Using Double Edge when your health is low. It hurts you too.",
+    "ahead": "Push their T1 with your support and take their jungle camps while their carry is in lane.",
+    "behind": "Stay near the wave for experience, heal up, and wait for Blink Dagger."
   },
   {
     "title": "Blink Dagger and Hoof Stomp",
-    "goal": "Blink Dagger and Heart of Tarrasque (pros: about 19-20 minutes).",
-    "loop": "Hide near the fight, blink in, Hoof Stomp the group, and Double Edge the weakest hero.",
+    "goal": "Buy Blink Dagger (pros: about 19 minutes) and start fights with Hoof Stomp on many heroes.",
+    "loop": "Smoke with your team, Blink into their group, Hoof Stomp, then Double Edge the heroes who are stunned.",
     "tips": [
-      "Stampede helps your team reach fights or escape.",
-      "Retaliate makes carries think twice before hitting you.",
-      "Blink onto heroes who stand close together."
+      "Blink and Hoof Stomp stun many heroes at once.",
+      "Double Edge after the stun hits them all.",
+      "Ward their jungle before you gank so you can find a target.",
+      "Stampede lets your whole team run fast."
     ],
-    "avoid": "Blinking onto one hero next to four. Stomp is best on many.",
-    "ahead": "Smoke with your team and catch them in their jungle.",
-    "behind": "Defend towers and Stomp the heroes who dive."
+    "avoid": "Blinking in before your team is in range. Hoof Stomp ends before they arrive.",
+    "ahead": "Take towers with your team after every won fight, and keep starting fights with Blink.",
+    "behind": "Defend towers with your team and Stomp the divers under your tower."
   },
   {
     "title": "Leading every fight",
-    "goal": "Items that keep you alive at the front, such as Shiva's Guard or Pipe of Insight.",
-    "loop": "Walk in first, Stomp the group, and stay in the middle while your team kills.",
+    "goal": "Buy Heart of Tarrasque (pros: about 20 minutes) and start every fight with Blink and Hoof Stomp.",
+    "loop": "Wait in the fog, Blink in when they group, Hoof Stomp, and use Stampede to bring your team in or out.",
     "tips": [
-      "Your health is big; enemies who hit you lose time.",
-      "Stampede your team into the fight or out of it.",
-      "Fight near Roshan."
+      "Stampede makes your whole team run fast through enemy heroes.",
+      "Heart of Tarrasque makes Double Edge hit harder.",
+      "Ward around Roshan before your team goes there.",
+      "Black King Bar and Lotus Orb are common items."
     ],
-    "avoid": "Stomping before your team is close. They must hit the stunned heroes.",
-    "ahead": "Take Roshan with your team, then Stampede up the ramp to push high ground.",
-    "behind": "Defend high ground and Stomp the group that climbs the narrow ramp."
+    "avoid": "Using Stampede to start a fight your team cannot win. It also saves a lost fight.",
+    "ahead": "Take Roshan after a won fight and push high ground with the Aegis.",
+    "behind": "Fight only near your towers and Stomp the group that walks up."
   },
   {
     "title": "Late game tank",
-    "goal": "Keep buyback and stand in front of your team.",
-    "loop": "Walk in first, Stomp, take the hits, and Stampede your team to the next fight.",
+    "goal": "Tank big fights and start them with Blink and Hoof Stomp, and buy Shiva's Guard or Aghanim's Scepter.",
+    "loop": "Stay near your team, Blink in, Hoof Stomp, and Stampede your team out if the fight turns.",
     "tips": [
-      "Stampede can save your team from a lost fight.",
-      "Push buildings after fights.",
-      "Retaliate grows with strength; strength items help."
+      "Keep buyback gold in the late game.",
+      "Stampede can save your team in a lost fight.",
+      "Retaliate hurts their carry while they hit you.",
+      "Hoof Stomp their ramp when your team pushes."
     ],
-    "avoid": "Being the only hero in the fight. Your team must follow.",
-    "ahead": "End the game with Stampede into their base.",
-    "behind": "Defend your base and Stomp them on the ramp."
+    "avoid": "Dying first before you cast Hoof Stomp. Wait for their stuns to land on someone else.",
+    "ahead": "End the game while their heroes are dead, with Stampede to bring your team to their base.",
+    "behind": "Defend your base and Stomp the group that walks up the ramp."
   }
 ];
 

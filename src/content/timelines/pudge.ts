@@ -4,55 +4,59 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 const timeline: TimelinePhase[] = [
   {
     "title": "Meat Hook and Rot",
-    "goal": "Hook heroes into your lane, protect your carry, and roam with Meat Hook.",
-    "loop": "Meat Hook a hero who stands without creeps in front, then Rot to slow them. Meat Shield blocks damage while you fight.",
+    "goal": "Help your lane with Meat Hook and Rot, and buy Tranquil Boots (pros: about 6 minutes).",
+    "loop": "Hook the enemy laner who walks out from behind their creeps, Rot them, and let your carry hit them.",
     "tips": [
-      "Tranquil Boots (pros: about 6 minutes).",
-      "Hook from fog so they do not see you coming.",
-      "Dismember at level 6 holds and hurts a hero."
+      "Meat Hook pulls the first unit it hits back to you.",
+      "Rot hurts and slows enemies around you, and hurts you too.",
+      "Flesh Heap makes you tankier as the game goes on.",
+      "Hook from the fog so they do not see it coming."
     ],
-    "avoid": "Hooking through creeps. The hook stops at the first unit it hits.",
-    "ahead": "Roam to mid and hook the enemy mid toward your tower.",
-    "behind": "Stay near your lane, ward, and keep your carry farming."
+    "avoid": "Throwing hooks into their creeps. Wait for a clear line to the hero you want.",
+    "ahead": "Rotate to mid at level 6 and gank with Meat Hook and Dismember.",
+    "behind": "Stay near your tower and Hook the hero who dives your carry into your tower."
   },
   {
     "title": "Blink Dagger and catches",
-    "goal": "Blink Dagger (pros: about 20 minutes) to reach heroes the hook cannot.",
-    "loop": "Hide in fog near a lane, hook or blink onto a lone hero, Dismember them, and Rot while your team hits.",
+    "goal": "Buy Blink Dagger (pros: about 20 minutes) and catch heroes who walk alone with Dismember.",
+    "loop": "Smoke with your team, Blink onto a hero, Dismember them, and turn on Rot while your team hits them.",
     "tips": [
-      "Dismember a hero your team can kill.",
-      "Hook your own ally to save them from a fight.",
-      "Ward the enemy jungle to see who walks alone."
+      "Dismember holds a hero and hurts them while you channel.",
+      "Blink then Dismember is a catch they cannot dodge.",
+      "Ward their jungle before you gank so you can find a target.",
+      "Hook one hero out of their team and into yours."
     ],
-    "avoid": "Blinking in alone. Dismember holds one hero; the other four hit you.",
-    "ahead": "Keep ganking side lanes and take towers after each kill.",
-    "behind": "Defend towers and hook the hero who dives."
+    "avoid": "Hooking from where they can see you. Stand in the fog so they cannot dodge.",
+    "ahead": "Take towers with your team after every won fight, and keep catching heroes with Hook.",
+    "behind": "Defend towers with your team and Hook the divers who stand behind their creeps."
   },
   {
     "title": "Team fights",
-    "goal": "Aether Lens and Glimmer Cape (pros: about 24-26 minutes) for more range and safety.",
-    "loop": "Wait in fog at the side of the fight, hook the hero who stands alone, and Dismember them.",
+    "goal": "Catch heroes with Meat Hook in fights, and buy Aether Lens or Glimmer Cape, common items here.",
+    "loop": "Stand near your team in the fog, Hook their key hero into your team, and Dismember them.",
     "tips": [
-      "Force Staff (pros: about 27 minutes) saves an ally.",
-      "Rot slows every hero near you.",
-      "Ward around Roshan before your team starts it."
+      "Aether Lens adds cast range to Hook and Dismember.",
+      "Hook can pull an ally out of danger.",
+      "Ward around Roshan before your team goes there.",
+      "Rot slows heroes who try to run away."
     ],
-    "avoid": "Walking into fog alone to ward. They know Pudge wants to hook them.",
-    "ahead": "Take Roshan with your team and push high ground.",
-    "behind": "Defend high ground and hook the hero who climbs the ramp first."
+    "avoid": "Standing in front of your team. Their stuns stop you before you can hook.",
+    "ahead": "Take Roshan after a won fight and push high ground with the Aegis.",
+    "behind": "Fight only near your towers and Hook the heroes who walk up first."
   },
   {
     "title": "Late game catches",
-    "goal": "Aghanim's Scepter (pros: about 31 minutes) for a stronger Dismember.",
-    "loop": "Hide near the fight, hook their carry or a support out of place, and Dismember them in your team.",
+    "goal": "Catch their key heroes with Hook and Dismember in every big fight, and buy Force Staff or Aghanim's Scepter.",
+    "loop": "Stay in the fog near your team, Hook their carry or support, and Dismember them while your team kills.",
     "tips": [
-      "Keep buyback gold.",
-      "A hook on their carry can win the last fight.",
-      "Hook from high ground or trees; they see you less."
+      "Keep buyback gold in the late game.",
+      "Hook an ally out of a fight they cannot win.",
+      "Dismember their carry when Black King Bar ends.",
+      "Hook from high ground so they cannot see you."
     ],
-    "avoid": "Throwing hooks when the enemy can see you. Wait in fog until they walk into range.",
-    "ahead": "End the game while their heroes are dead.",
-    "behind": "Defend your base and hook the hero who comes up the ramp alone."
+    "avoid": "Dying first before you throw Hook. Stay in the fog until they commit.",
+    "ahead": "End the game while their heroes are dead, with Hook ready for their buybacks.",
+    "behind": "Defend your base and Hook the first hero who walks up the ramp."
   }
 ];
 

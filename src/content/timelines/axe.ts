@@ -4,54 +4,59 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 const timeline: TimelinePhase[] = [
   {
     "title": "Battle Hunger and Counter Helix",
-    "goal": "Win the offlane with Battle Hunger and Counter Helix, and deny the enemy carry farm.",
-    "loop": "Battle Hunger the enemy carry so they must kill a creep or take damage. Walk into the wave; Counter Helix spins when creeps hit you.",
+    "goal": "Bully the offlane with Battle Hunger and Counter Helix, and buy Phase Boots (pros: about 7 minutes).",
+    "loop": "Battle Hunger the enemy laner, stand in the wave so Counter Helix hits them, and stay near the wave.",
     "tips": [
-      "Phase Boots (pros: about 7 minutes).",
-      "Berserker's Call forces enemies near you to hit you.",
-      "Pull the enemy wave into the jungle to farm it safely."
+      "Battle Hunger hurts and slows a hero until they kill a unit.",
+      "Counter Helix spins and hurts everything around you when you are hit.",
+      "Berserker's Call forces enemies around you to hit you.",
+      "A Magic Wand is common early (pros: about 6 minutes)."
     ],
-    "avoid": "Standing near the enemy tower without your support. You can be dived and killed.",
-    "ahead": "Kill the enemy support with Call and Culling Blade.",
-    "behind": "Farm the camps near your lane and take experience from the wave."
+    "avoid": "Calling the enemy laners with low health. Both of them will hit you and kill you.",
+    "ahead": "Push their T1 with your support and take their jungle camps while their carry is in lane.",
+    "behind": "Stay near the wave, Battle Hunger from range, and wait for Blink Dagger."
   },
   {
     "title": "Blink Dagger and the first call",
-    "goal": "Blade Mail (pros: about 14 minutes) and Blink Dagger (about 15).",
-    "loop": "Wait in fog, blink in when several enemies stand close, Berserker's Call, and Blade Mail.",
+    "goal": "Buy Blade Mail (pros: about 14 minutes) and Blink Dagger (pros: about 15 minutes), and start fights with Berserker's Call.",
+    "loop": "Smoke with your team, Blink into their group, Berserker's Call, Blade Mail, and Culling Blade a hero who is low.",
     "tips": [
-      "Blade Mail returns damage to heroes who hit you.",
-      "Culling Blade kills a low hero right away and makes your team faster.",
-      "Tell your team before you blink so they can follow."
+      "Culling Blade kills a hero below a certain health, and your team gets faster.",
+      "Blade Mail sends damage back to heroes who hit you.",
+      "Ward their jungle before you gank so you can find a target.",
+      "Call as many heroes as you can at once."
     ],
-    "avoid": "Blinking onto one hero next to their whole team.",
-    "ahead": "Smoke with your team and catch them in their jungle.",
-    "behind": "Farm safely and save Blink for defending a tower."
+    "avoid": "Blinking in before your team is close. You die before they arrive.",
+    "ahead": "Take towers with your team after every won fight, and keep starting fights with Blink.",
+    "behind": "Defend towers with your team and Call the divers under your tower."
   },
   {
     "title": "Black King Bar and big calls",
-    "goal": "Black King Bar (pros: about 27 minutes) to blink in without being stopped.",
-    "loop": "Wait for the enemy to group, Black King Bar, blink in, Call, and Culling Blade a low hero.",
+    "goal": "Buy Aghanim's Shard (pros: about 25 minutes) and Black King Bar (pros: about 27 minutes), and Call their whole group.",
+    "loop": "Blink into their group, Berserker's Call, turn on Black King Bar and Blade Mail, and Culling Blade the low heroes.",
     "tips": [
-      "Aghanim's Shard (pros: about 25 minutes) gives more power.",
-      "Culling Blade resets its cooldown when it kills.",
-      "Lotus Orb (pros: about 31 minutes) reflects spells."
+      "Black King Bar stops their stuns while you fight.",
+      "Blade Mail and Counter Helix punish every hero who hits you.",
+      "Ward around Roshan before your team goes there.",
+      "Lotus Orb is a common item for this hero."
     ],
-    "avoid": "Calling when your team is far away.",
+    "avoid": "Calling one hero when their team is far. Wait until three or more stand close.",
     "ahead": "Take Roshan after a won fight and push high ground with the Aegis.",
-    "behind": "Defend high ground and call them on the ramp."
+    "behind": "Fight only near your towers and Call the group that walks up together."
   },
   {
     "title": "Late game initiator",
-    "goal": "Kaya and Sange or Heart of Tarrasque (pros: about 32-36 minutes) to survive calls.",
-    "loop": "Hide near the fight, blink in on the biggest group, call, and let your team follow.",
+    "goal": "Start every big fight with Blink and Berserker's Call, and buy Heart of Tarrasque or Kaya and Sange, common late items.",
+    "loop": "Stay hidden until they group, Blink in, Call them, and Culling Blade the heroes who drop low.",
     "tips": [
-      "Keep buyback gold.",
-      "Culling Blade the enemy carry when they are low."
+      "Keep buyback gold in the late game.",
+      "Call their carry so they hit you, not your team.",
+      "Culling Blade their support when they are low.",
+      "Call them on their high-ground ramp when your team pushes."
     ],
-    "avoid": "Showing yourself before the fight. If they see you, they spread out and your big spell catches only one hero.",
-    "ahead": "End the game while their key heroes are dead.",
-    "behind": "Defend your base and call them when they group on the ramp."
+    "avoid": "Dying first before you cast Berserker's Call. Wait for their stuns to land on someone else.",
+    "ahead": "End the game while their heroes are dead, with Call ready for their buybacks.",
+    "behind": "Defend your base and Call the group that walks up the ramp."
   }
 ];
 
