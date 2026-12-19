@@ -24,7 +24,7 @@ const timeline: TimelinePhase[] = [
       "Look at the minimap every few seconds; when four enemies are missing, leave.",
       "Keep a teleport scroll to escape or to save a tower."
     ],
-    "avoid": "Joining fights before Manta Style. You die in two stuns.",
+    "avoid": "Joining fights before Manta Style. You die in two stuns and lose your farm.",
     "ahead": "Farm the enemy jungle near your lanes and force them to answer you.",
     "behind": "Farm only behind your own towers and split push the far lane."
   },
@@ -37,21 +37,21 @@ const timeline: TimelinePhase[] = [
       "Mana Void hits hardest on a hero with no mana left; burn their mana first.",
       "Eye of Skadi (pros: about 29 minutes) makes you hard to run from."
     ],
-    "avoid": "Starting fights yourself. Arrive late, when their spells are gone.",
+    "avoid": "Starting fights yourself. Arrive late, when their stuns and spells are already used.",
     "ahead": "Take towers on the far side of the map while your team holds the middle.",
-    "behind": "Keep farming the lanes and let the enemy come to you."
+    "behind": "Keep farming the lanes safely, split push, and let the enemy come to you."
   },
   {
     "title": "The late-game monster",
     "goal": "Butterfly and Black King Bar (pros: about 31-35 minutes) and fight with your team.",
     "loop": "Push with your team, wait for the enemy to show their spells, then blink onto their supports and mana-burn their cores.",
     "tips": [
-      "Abyssal Blade stuns through spell immunity.",
+      "Abyssal Blade can stun a hero even through spell immunity.",
       "Keep gold for buyback in every fight now.",
       "Blink out of the fight if three heroes turn on you; come back when spells are used."
     ],
-    "avoid": "Farming the jungle while your team fights five against four.",
-    "ahead": "End the game with your team before their carry catches up.",
+    "avoid": "Farming the jungle while your team fights five against four. Join the big fights.",
+    "ahead": "End the game with your team before their carry catches up with items.",
     "behind": "Split push one lane after another; they cannot defend two places at once."
   }
 ];

@@ -24,8 +24,8 @@ const timeline: TimelinePhase[] = [
       "Pushing two lanes at once forces the enemy to split up.",
       "Leave when you see four enemies coming; Shapeshift gets you out."
     ],
-    "avoid": "Pushing deep with no vision. They can smoke and catch you.",
-    "ahead": "Take every tower you can while the enemy fights elsewhere.",
+    "avoid": "Pushing deep with no vision. They can smoke and catch you far from your team.",
+    "ahead": "Take every tower you can while the enemy fights elsewhere on the map.",
     "behind": "Push the safe lanes with wolves and do not fight five heroes."
   },
   {
@@ -35,18 +35,18 @@ const timeline: TimelinePhase[] = [
     "tips": [
       "Assault Cuirass gives armor and attack speed to your units.",
       "Take Roshan with your wolves; you kill it fast.",
-      "Howl before your team runs in."
+      "Howl right before your team runs into the fight."
     ],
     "avoid": "Fighting where the enemy has many area spells; your wolves die fast.",
-    "ahead": "Take Roshan and push high ground with your units.",
-    "behind": "Split push lanes with wolves and come back only for fights."
+    "ahead": "Take Roshan fast with your units and push high ground with the Aegis.",
+    "behind": "Split push the lanes with wolves and come back only for the big fights."
   },
   {
     "title": "Late game pusher",
     "goal": "Black King Bar (pros: about 33 minutes) so you can stay in fights.",
     "loop": "Push with your team, Howl before fights, and Shapeshift onto their weakest hero.",
     "tips": [
-      "Keep buyback gold.",
+      "Keep buyback gold; one death late can lose the game.",
       "Push buildings with wolves after every fight."
     ],
     "avoid": "Waiting for the late game. Lycan is strongest when he takes towers early.",

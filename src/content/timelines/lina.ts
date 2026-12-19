@@ -25,8 +25,8 @@ const timeline: TimelinePhase[] = [
       "Stand behind your team; you are fragile."
     ],
     "avoid": "Using Laguna Blade on a hero who will live. Wait until they are low enough.",
-    "ahead": "Keep killing heroes and take towers with your team.",
-    "behind": "Farm safely and join fights only with your team close."
+    "ahead": "Keep killing heroes with Laguna Blade and take towers with your team after.",
+    "behind": "Farm safely and join fights only when your team is close enough to protect you."
   },
   {
     "title": "Team fight burst",
@@ -38,7 +38,7 @@ const timeline: TimelinePhase[] = [
       "Save Laguna Blade for the hero who would run."
     ],
     "avoid": "Walking first into fog. Lina dies to one stun before she can cast.",
-    "ahead": "Take Roshan with your team and push high ground.",
+    "ahead": "Take Roshan with your team after a won fight and push high ground.",
     "behind": "Defend high ground; Light Strike Array on the ramp hits everyone who climbs it."
   },
   {
@@ -46,12 +46,12 @@ const timeline: TimelinePhase[] = [
     "goal": "Stay alive long enough to cast your full combo in every fight.",
     "loop": "Walk behind your team, wait for their big spells, then cast all your spells and hit with Fiery Soul.",
     "tips": [
-      "Keep buyback gold.",
+      "Keep buyback gold; one death late can lose the game.",
       "Black King Bar lets you cast and hit through stuns.",
       "Hit buildings after fights with Fiery Soul attack speed."
     ],
-    "avoid": "Being caught alone in a side lane. You have no escape.",
-    "ahead": "End the game while their key heroes are dead.",
+    "avoid": "Being caught alone in a side lane. Lina has no escape spell when they jump her.",
+    "ahead": "End the game while their key heroes are dead, with Laguna Blade ready for buybacks.",
     "behind": "Defend your base and kill heroes who climb the ramp with Light Strike Array."
   }
 ];

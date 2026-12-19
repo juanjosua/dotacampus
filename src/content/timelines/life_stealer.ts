@@ -25,7 +25,7 @@ const timeline: TimelinePhase[] = [
       "Infest an ally who walks into the fight to arrive with them."
     ],
     "avoid": "Fighting heroes who stop your healing, such as Ancient Apparition, without a plan.",
-    "ahead": "Take towers with your team while Radiance burns the defenders.",
+    "ahead": "Take towers with your team while Radiance burns the heroes who defend.",
     "behind": "Farm safely and fight near your own towers, where they must come to you."
   },
   {
@@ -34,7 +34,7 @@ const timeline: TimelinePhase[] = [
     "loop": "Infest an ally, burst out in the middle of the fight, Rage, and hit their tank or carry.",
     "tips": [
       "Feast is strongest against heroes with big health.",
-      "Rage right before their stun lands.",
+      "Rage right before their stun lands on you.",
       "Take Roshan fast; Feast hurts it a lot."
     ],
     "avoid": "Using Rage too early, before their stuns are cast. You have nothing left when they come.",
@@ -43,15 +43,15 @@ const timeline: TimelinePhase[] = [
   },
   {
     "title": "Late game tank killer",
-    "goal": "Items for damage and survival, such as Abyssal Blade or Satanic.",
+    "goal": "Buy items for damage and survival, such as Abyssal Blade or Satanic, and win the long fights.",
     "loop": "Fight with your team, hit their biggest hero, and Rage when they try to stun you.",
     "tips": [
       "Keep buyback gold for the last fights.",
       "Infest an ally to escape a lost fight.",
-      "Push buildings after every won fight."
+      "Push buildings right after every won fight."
     ],
     "avoid": "Getting kited alone by ranged heroes. Walk with your team so they cannot run from you.",
-    "ahead": "End the game while their heroes are dead.",
+    "ahead": "End the game while their heroes are dead, and hit their buildings fast.",
     "behind": "Defend your base and Feast their tank when they push the ramp."
   }
 ];

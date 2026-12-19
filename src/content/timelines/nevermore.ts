@@ -4,7 +4,7 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 const timeline: TimelinePhase[] = [
   {
     "title": "Shadowraze mid",
-    "goal": "Last hit, collect souls, and win the mid lane with Shadowraze.",
+    "goal": "Last hit, collect souls with Necromastery, and win the mid lane with Shadowraze.",
     "loop": "Last hit to get souls. Shadowraze the enemy when they stand at one of your three raze distances.",
     "tips": [
       "Bottle and Power Treads (pros: about 2-7 minutes).",
@@ -12,8 +12,8 @@ const timeline: TimelinePhase[] = [
       "Raze the wave to push it and take the rune."
     ],
     "avoid": "Using razes and missing. You have no mana left and the enemy wins.",
-    "ahead": "Take the tower and rotate with your razes.",
-    "behind": "Farm the wave and the camps near mid."
+    "ahead": "Take their tower and rotate to a side lane with your razes for a kill.",
+    "behind": "Farm the wave and the camps near mid, and keep your souls by not dying."
   },
   {
     "title": "Yasha and Kaya and fast farm",
@@ -39,7 +39,7 @@ const timeline: TimelinePhase[] = [
     ],
     "avoid": "Blinking in before your team. You are fragile and their stuns land first.",
     "ahead": "Take Roshan with your team, then push high ground behind your creeps.",
-    "behind": "Defend high ground; Requiem on the ramp hits everyone who climbs."
+    "behind": "Defend high ground; Requiem of Souls on the ramp hits everyone who climbs it."
   },
   {
     "title": "Late game damage",
@@ -51,7 +51,7 @@ const timeline: TimelinePhase[] = [
       "Push buildings after fights with your high damage."
     ],
     "avoid": "Dying first in a fight. You lose souls and your team loses its damage.",
-    "ahead": "End the game while their heroes are dead.",
+    "ahead": "End the game while their heroes are dead, and raze their creeps on high ground.",
     "behind": "Defend your base and Requiem them when they group on the ramp."
   }
 ];

@@ -12,7 +12,7 @@ const timeline: TimelinePhase[] = [
       "Marksmanship hits harder when no enemy is close, so keep your distance."
     ],
     "avoid": "Standing in front of your creeps. Drow has no escape and little health.",
-    "ahead": "Push the wave with Multishot and hit the tower.",
+    "ahead": "Push the wave with Multishot, hit their tower, and farm the camps near your lane.",
     "behind": "Farm the jungle near your tower with Multishot and wait for Dragon Lance."
   },
   {
@@ -26,7 +26,7 @@ const timeline: TimelinePhase[] = [
     ],
     "avoid": "Farming far from your team. One hero with a stun can kill you alone.",
     "ahead": "Group and push the next tower; Drow wins early fights at towers.",
-    "behind": "Farm safely near your towers and wait for Manta Style."
+    "behind": "Farm safely near your towers with Multishot and wait for Manta Style."
   },
   {
     "title": "Manta Style and fights",
@@ -34,10 +34,10 @@ const timeline: TimelinePhase[] = [
     "loop": "Stand at the back, hit the closest key hero, and Manta Style the moment a stun or silence lands.",
     "tips": [
       "Hurricane Pike (pros: about 24 minutes) pushes away a hero who reaches you.",
-      "Aghanim's Scepter adds damage to Multishot.",
+      "Stay away from enemies so Marksmanship stays on.",
       "Hide out of vision before fights so they cannot jump you first."
     ],
-    "avoid": "Walking first into fog. Let a tough hero lead.",
+    "avoid": "Walking first into fog. Let a tough hero lead and hit from behind them.",
     "ahead": "Take Roshan and push high ground; your range is strong at towers.",
     "behind": "Defend high ground: you hit them as they walk up the ramp."
   },
@@ -48,10 +48,10 @@ const timeline: TimelinePhase[] = [
     "tips": [
       "Silver Edge lets you walk invisible into a better spot.",
       "Hit the hero your team is attacking to end fights fast.",
-      "Keep buyback gold."
+      "Keep buyback gold; one death late can lose the game."
     ],
     "avoid": "Getting caught alone in a side lane. Push lanes only with vision around you.",
-    "ahead": "End the game while they are dead.",
+    "ahead": "End the game while their heroes are dead, and hit their buildings from range.",
     "behind": "Defend high ground and wait for them to make a mistake on the ramp."
   }
 ];

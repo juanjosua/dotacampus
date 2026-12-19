@@ -4,16 +4,16 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 const timeline: TimelinePhase[] = [
   {
     "title": "Tough mid with Breathe Fire",
-    "goal": "Win the mid lane with Breathe Fire and Dragon Tail.",
+    "goal": "Win the mid lane with Breathe Fire and Dragon Tail, and buy Power Treads (pros: about 7 minutes).",
     "loop": "Breathe Fire the wave and the enemy mid, then Dragon Tail them and hit.",
     "tips": [
-      "Power Treads (pros: about 7 minutes).",
+      "Dragon Tail stuns a hero who walks too close.",
       "Dragon Knight has high armor; you win hit trades.",
       "Elder Dragon Form makes you ranged and good at pushing."
     ],
-    "avoid": "Diving the tower too early; Dragon Knight cannot escape.",
-    "ahead": "Take the tower with Elder Dragon Form at level 6.",
-    "behind": "Push the wave and farm near your tower."
+    "avoid": "Diving the tower too early. Dragon Knight has no escape spell when they stun you.",
+    "ahead": "Take their tower with Elder Dragon Form at level 6, then gank a side lane.",
+    "behind": "Push the wave and farm the camps near your tower until Elder Dragon Form."
   },
   {
     "title": "Blink Dagger and tower pushes",
@@ -46,7 +46,7 @@ const timeline: TimelinePhase[] = [
     "goal": "Octarine Core (pros: about 34 minutes) so Elder Dragon Form and Dragon Tail are ready more often.",
     "loop": "Walk in front of your team, take the first spells, Dragon Tail their carry and keep hitting.",
     "tips": [
-      "Keep buyback gold.",
+      "Keep buyback gold; one death late can lose the game.",
       "Overwhelming Blink (pros: about 43 minutes) is a common last item.",
       "Push buildings in dragon form; you take them fast."
     ],

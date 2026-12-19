@@ -7,13 +7,13 @@ const timeline: TimelinePhase[] = [
     "goal": "Take experience, push the wave with Firestorm, and stay alive with your big health.",
     "loop": "Firestorm the wave so it burns the enemy heroes behind it. Pit of Malice a hero who walks up to last hit.",
     "tips": [
-      "Power Treads (pros: about 9 minutes).",
+      "Power Treads is a common early item (pros: about 9 minutes).",
       "Atrophy Aura lowers the damage of enemies near you, even in lane.",
       "Firestorm pushes the wave fast; push and pull it back into your jungle when the lane goes badly."
     ],
     "avoid": "Using all your mana on the wave and having none for Pit of Malice when they gank you.",
     "ahead": "Push the tower with Firestorm and kill the support with Pit of Malice.",
-    "behind": "Farm the camps near your lane with Firestorm."
+    "behind": "Farm the camps near your lane with Firestorm and stay close to your tower."
   },
   {
     "title": "Harpoon and the first gate",
@@ -25,8 +25,8 @@ const timeline: TimelinePhase[] = [
       "Harpoon pulls you to a hero who runs from the pit."
     ],
     "avoid": "Opening the gate to a fight that is already lost. You bring your team to their death.",
-    "ahead": "Gate your team into a smoke gank in the enemy jungle.",
-    "behind": "Defend towers with Pit of Malice and Firestorm on their creeps."
+    "ahead": "Gate your team with Fiend's Gate into a smoke gank in the enemy jungle.",
+    "behind": "Defend towers with your team, Pit of Malice the divers, and Firestorm their creeps."
   },
   {
     "title": "Black King Bar and front line",
@@ -38,8 +38,8 @@ const timeline: TimelinePhase[] = [
       "Firestorm hits buildings too; use it to push with your team."
     ],
     "avoid": "Starting a fight far from your team. You are tough, but you do little damage alone.",
-    "ahead": "Take Roshan and push high ground with Firestorm on the towers.",
-    "behind": "Defend high ground with Pit of Malice on the ramp."
+    "ahead": "Take Roshan after a won fight and push high ground with Firestorm on the towers.",
+    "behind": "Defend high ground with Pit of Malice on the narrow ramp where they must walk."
   },
   {
     "title": "Late game tank",

@@ -12,7 +12,7 @@ const timeline: TimelinePhase[] = [
       "Mask of Madness (pros: about 10 minutes) speeds up your farm."
     ],
     "avoid": "Chasing heroes in lane. You lose farm and they can turn on you.",
-    "ahead": "Push the lane and farm the enemy jungle near your lane.",
+    "ahead": "Push the lane and farm the enemy jungle near your lane with Moon Glaives.",
     "behind": "Farm the jungle near your tower and wait for Mask of Madness."
   },
   {
@@ -22,11 +22,11 @@ const timeline: TimelinePhase[] = [
     "tips": [
       "Your glaives clear camps very fast; farm two camps at once where they are close.",
       "Eclipse hurts enemies near you; use it in fights where they cannot run.",
-      "Hurricane Pike keeps jumpers away."
+      "Hurricane Pike pushes heroes who jump on you away."
     ],
-    "avoid": "Walking into fog alone. You have no escape until Manta Style.",
-    "ahead": "Take towers with your team.",
-    "behind": "Farm safely and wait for your Black King Bar."
+    "avoid": "Walking into fog alone. Luna has no escape spell until Manta Style.",
+    "ahead": "Take towers with your team after every won fight, and push the next lane.",
+    "behind": "Farm safely with Moon Glaives near your towers and wait for Black King Bar."
   },
   {
     "title": "Black King Bar and fights",
