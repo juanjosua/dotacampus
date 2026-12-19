@@ -9,6 +9,7 @@ import { ScenarioExplorer } from "@/components/ScenarioExplorer";
 import { HeroChip } from "@/components/HeroChip";
 import { BuildPanel } from "@/components/BuildPanel";
 import { TimelinePanel } from "@/components/TimelinePanel";
+import { MatchupStats } from "@/components/MatchupStats";
 import { fill, href, loc, ui, type Lang, type UIStrings } from "@/i18n";
 
 export const heroParams = () => heroes.map((h) => ({ hero: h.id }));
@@ -132,6 +133,7 @@ export function HeroView({ lang, id }: { lang: Lang; id: string }) {
               </div>
             ))}
           </div>
+          <MatchupStats hero={hero.id} lang={lang} t={t} />
         </section>
 
         <section className="mt-16">

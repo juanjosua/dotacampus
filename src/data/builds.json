@@ -24157,5 +24157,181 @@
 "best": [],
 "worst": []
 }
+},
+"lina": {
+"0": {
+"pos": 0,
+"matches": 99,
+"patch": "7.42",
+"source": "pub",
+"start": [
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "faerie_fire",
+"name": "Faerie Fire"
+},
+{
+"key": "tango",
+"name": "Tango"
+},
+{
+"key": "ward_observer",
+"name": "Observer Ward"
+}
+],
+"skills": [],
+"core": [
+{
+"key": "travel_boots",
+"name": "Boots of Travel"
+},
+{
+"key": "falcon_blade",
+"name": "Falcon Blade"
+},
+{
+"key": "yasha_and_kaya",
+"name": "Yasha and Kaya"
+},
+{
+"key": "ultimate_scepter",
+"name": "Aghanim's Scepter"
+},
+{
+"key": "blink",
+"name": "Blink Dagger"
+},
+{
+"key": "black_king_bar",
+"name": "Black King Bar"
+}
+],
+"later": [
+{
+"key": "shivas_guard",
+"name": "Shiva's Guard"
+},
+{
+"key": "dagon",
+"name": "Dagon"
+},
+{
+"key": "hurricane_pike",
+"name": "Hurricane Pike"
+},
+{
+"key": "sheepstick",
+"name": "Scythe of Vyse"
+},
+{
+"key": "greater_crit",
+"name": "Daedalus"
+},
+{
+"key": "satanic",
+"name": "Satanic"
+}
+],
+"talents": [],
+"best": [],
+"worst": []
+}
+},
+"skeleton_king": {
+"0": {
+"pos": 0,
+"matches": 100,
+"patch": "7.42",
+"source": "pub",
+"start": [
+{
+"key": "branches",
+"name": "Iron Branch"
+},
+{
+"key": "quelling_blade",
+"name": "Quelling Blade"
+},
+{
+"key": "tango",
+"name": "Tango"
+},
+{
+"key": "gauntlets",
+"name": "Gauntlets of Strength"
+},
+{
+"key": "magic_stick",
+"name": "Magic Stick"
+},
+{
+"key": "circlet",
+"name": "Circlet"
+}
+],
+"skills": [],
+"core": [
+{
+"key": "phase_boots",
+"name": "Phase Boots"
+},
+{
+"key": "armlet",
+"name": "Armlet of Mordiggian"
+},
+{
+"key": "blink",
+"name": "Blink Dagger"
+},
+{
+"key": "radiance",
+"name": "Radiance"
+},
+{
+"key": "desolator",
+"name": "Desolator"
+},
+{
+"key": "blade_mail",
+"name": "Blade Mail"
+},
+{
+"key": "harpoon",
+"name": "Harpoon"
+}
+],
+"later": [
+{
+"key": "black_king_bar",
+"name": "Black King Bar"
+},
+{
+"key": "assault",
+"name": "Assault Cuirass"
+},
+{
+"key": "nullifier",
+"name": "Nullifier"
+},
+{
+"key": "bloodthorn",
+"name": "Bloodthorn"
+},
+{
+"key": "monkey_king_bar",
+"name": "Monkey King Bar"
+},
+{
+"key": "sange",
+"name": "Sange"
+}
+],
+"talents": [],
+"best": [],
+"worst": []
+}
 }
 }
