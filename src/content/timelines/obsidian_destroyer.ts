@@ -4,55 +4,59 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 const timeline: TimelinePhase[] = [
   {
     "title": "Arcane Orb mid",
-    "goal": "Last hit, harass with Arcane Orb, and build your mana pool.",
-    "loop": "Turn Arcane Orb on when you hit the enemy mid and off when you last hit creeps, so you keep mana for fights.",
+    "goal": "Win mid with Arcane Orb hits, and buy Power Treads (pros: about 6 minutes).",
+    "loop": "Last hit, hit the enemy mid with Arcane Orb when they walk up, and keep your mana high with Essence Flux.",
     "tips": [
-      "Power Treads (pros: about 6 minutes) and Hand of Midas (about 9) are common.",
-      "Astral Imprisonment hides a hero for a few seconds; use it to save yourself, an ally, or to set up a stun.",
-      "Arcane Orb damage grows with your mana; every Intelligence item makes it stronger."
+      "Arcane Orb adds damage based on your mana pool.",
+      "Astral Imprisonment hides a hero for a few seconds, ally or enemy.",
+      "Essence Flux gives you back mana when you cast spells.",
+      "A Magic Wand is a common early item for this hero."
     ],
-    "avoid": "Spending your mana on creeps. Arcane Orb is for heroes.",
-    "ahead": "Push the tower and walk to a side lane with Astral Imprisonment ready.",
-    "behind": "Farm the wave and the camps near mid; you are strong later."
+    "avoid": "Spamming Arcane Orb on creeps with low mana. Keep mana for Astral Imprisonment.",
+    "ahead": "Push the mid wave and gank a side lane with Astral Imprisonment after level 6.",
+    "behind": "Farm the wave under your tower and save Astral Imprisonment to save yourself."
   },
   {
     "title": "Mana items and fights",
-    "goal": "Witch Blade or Orchid Malevolence (pros: about 13-15 minutes) for more mana and damage.",
-    "loop": "Farm lanes, then join fights from the back: Astral Imprisonment their support, hit their weakest hero with Arcane Orb.",
+    "goal": "Buy mana items like Witch Blade or Hand of Midas, common items here, and fight with Arcane Orb.",
+    "loop": "Farm lanes and camps, join fights near you, Astral their key hero, and hit them with Arcane Orb.",
     "tips": [
-      "Sanity's Eclipse hits harder on heroes with less mana than you.",
-      "Objurgation shields you by burning your mana instead of health.",
-      "Astral Imprisonment on an ally saves them from a stun or a dive."
+      "More mana means more Arcane Orb damage.",
+      "Astral an ally to save them from a gank.",
+      "Ward their jungle before you gank so you can find a target.",
+      "Sanity's Eclipse hits every enemy in a big circle."
     ],
-    "avoid": "Casting Sanity's Eclipse on heroes with a big mana pool. It does little to them.",
-    "ahead": "Take towers with your team and Arcane Orb heroes who defend.",
-    "behind": "Farm safely and keep your mana high for the next fight."
+    "avoid": "Standing in front of your team. Outworld Destroyer has little health early.",
+    "ahead": "Take towers with your team after every won fight, and keep ganking lanes.",
+    "behind": "Farm safe camps near your towers and Astral the first hero who dives."
   },
   {
     "title": "Blink Dagger and Sanity's Eclipse",
-    "goal": "Blink Dagger (pros: about 19 minutes) and Hurricane Pike (about 25) to place Sanity's Eclipse well.",
-    "loop": "Wait at the back, blink in when the enemy is grouped, Sanity's Eclipse, and Hurricane Pike out if they jump on you.",
+    "goal": "Buy Blink Dagger (pros: about 19 minutes) and land Sanity's Eclipse on their whole team.",
+    "loop": "Wait for the fight to start, Blink in, cast Sanity's Eclipse on their group, and hit their supports with Arcane Orb.",
     "tips": [
-      "Sanity's Eclipse hits a big area; hit three or more heroes.",
-      "Astral Imprisonment yourself to escape if you are caught.",
-      "Hurricane Pike gives range so you can hit from far."
+      "Sanity's Eclipse hurts more against heroes with low mana.",
+      "Astral yourself to dodge a big spell.",
+      "Ward around Roshan before your team goes there.",
+      "Hurricane Pike pushes divers away from you (pros: about 25 minutes)."
     ],
-    "avoid": "Blinking in before their stuns are used. You die fast if they catch you.",
-    "ahead": "Take Roshan and push high ground with your team.",
-    "behind": "Defend high ground and Sanity's Eclipse the group on the ramp."
+    "avoid": "Blinking in before their stuns are used. You die before you cast Eclipse.",
+    "ahead": "Take Roshan after a won fight and push high ground with the Aegis.",
+    "behind": "Fight only near your towers and Eclipse the group that walks up."
   },
   {
     "title": "Late game mana",
-    "goal": "Aghanim's Scepter (pros: about 31 minutes) and more Intelligence items.",
-    "loop": "Stay at the back, hit with Arcane Orb, and use Sanity's Eclipse when the enemy is grouped.",
+    "goal": "Win long fights with your big mana pool, and buy Aghanim's Scepter or Yasha and Kaya, common late items.",
+    "loop": "Stay behind your team, hit their key hero with Arcane Orb, Astral the hero who dives you, and Eclipse their group.",
     "tips": [
-      "Keep buyback gold.",
-      "Scythe of Vyse stops a dangerous hero before the fight.",
-      "Push buildings after fights with Arcane Orb off to save mana."
+      "Keep buyback gold in the late game.",
+      "Astral an ally who is about to die.",
+      "Arcane Orb kills their low-health supports very fast.",
+      "Hurricane Pike keeps divers off you in late fights."
     ],
-    "avoid": "Walking alone into fog. You have little health and few escapes.",
-    "ahead": "End the game while their heroes are dead; you deal the most damage on your team.",
-    "behind": "Defend your base, Astral Imprisonment their jumper, and Eclipse their group on the ramp."
+    "avoid": "Dying first before you cast Sanity's Eclipse. Wait for their stuns to land on someone else.",
+    "ahead": "End the game while their heroes are dead, with Eclipse ready for their buybacks.",
+    "behind": "Defend your base and Eclipse the group that walks up the ramp."
   }
 ];
 

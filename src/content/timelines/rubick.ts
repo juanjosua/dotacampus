@@ -4,55 +4,59 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 const timeline: TimelinePhase[] = [
   {
     "title": "Fade Bolt and Telekinesis lane",
-    "goal": "Harass with Fade Bolt, set up kills with Telekinesis, and protect your carry.",
-    "loop": "Fade Bolt bounces between enemies and lowers their damage. Telekinesis lifts a hero and drops them where you want.",
+    "goal": "Help your lane with Fade Bolt and Telekinesis, and buy Boots of Speed (pros: about 6 minutes).",
+    "loop": "Fade Bolt the enemy laners and creeps when it hits both, Telekinesis a hero your carry can hit, and pull the small camp.",
     "tips": [
-      "Boots of Speed (pros: about 6 minutes).",
-      "Spell Steal at level 6 copies the last spell an enemy cast.",
-      "Arcane Supremacy makes your spells stronger."
+      "Fade Bolt jumps between enemies, hurts them, and lowers their attack damage.",
+      "Telekinesis lifts a hero, then drops them and stuns enemies near the spot.",
+      "Arcane Supremacy makes your spells hurt more and reach farther.",
+      "A Magic Wand is common early (pros: about 9 minutes)."
     ],
-    "avoid": "Keeping a weak stolen spell when a strong one is about to be cast. Watch what they use.",
-    "ahead": "Walk to mid with Telekinesis and Fade Bolt.",
-    "behind": "Stay near your tower, ward, and keep your carry farming."
+    "avoid": "Standing in front of your carry. Rubick has little health and dies fast.",
+    "ahead": "Rotate to mid at level 6 and gank with Telekinesis and a stolen spell.",
+    "behind": "Stay near your tower and Telekinesis the hero who dives your carry."
   },
   {
     "title": "Steal big spells",
-    "goal": "Arcane Boots (pros: about 12 minutes) and Essence Distiller (about 16) for mana.",
-    "loop": "Stand behind your team, watch the enemy cast their big spells, steal the best one, and use it back on them.",
+    "goal": "Steal their best spells with Spell Steal and use them back on their team.",
+    "loop": "Watch their spells in a fight, steal the big one with Spell Steal, and use it on their group.",
     "tips": [
-      "Steal the ultimate of their initiator or their best area spell.",
-      "Telekinesis a hero into your team or away from your carry.",
-      "Ward the enemy jungle before your team moves."
+      "Spell Steal copies the last spell an enemy hero cast.",
+      "Keep a strong stolen spell for the next fight.",
+      "Ward their jungle before you gank so you can find a target.",
+      "Telekinesis can throw a hero into your team."
     ],
-    "avoid": "Standing too close to the fight. You must stay alive to steal and cast.",
-    "ahead": "Keep ganking with your team and take towers.",
-    "behind": "Defend towers and steal the spell they use to dive."
+    "avoid": "Stealing a weak spell just before the big fight. Wait for their best one.",
+    "ahead": "Take towers with your team after every won fight, and keep your stolen spell ready.",
+    "behind": "Defend towers with your team and steal the spell they used to dive."
   },
   {
     "title": "Blink Dagger and fights",
-    "goal": "Blink Dagger (pros: about 27 minutes) to use stolen spells from the best spot.",
-    "loop": "Wait for the enemy to use a big spell, steal it, blink to where it hits the most heroes, and cast it.",
+    "goal": "Buy Blink Dagger (pros: about 27 minutes) and use their best spells against them in fights.",
+    "loop": "Wait behind your team, steal their big spell, Blink in, and cast it on their group.",
     "tips": [
-      "Telekinesis the hero who jumps on your team.",
-      "Fade Bolt the group to lower their damage.",
-      "Ward around Roshan before your team starts it."
+      "Aether Lens adds cast range to your spells.",
+      "Telekinesis their carry when they jump in.",
+      "Ward around Roshan before your team goes there.",
+      "Steal spells that hit many heroes at once."
     ],
-    "avoid": "Walking into fog alone to ward. You have no escape.",
-    "ahead": "Take Roshan with your team and push high ground.",
-    "behind": "Defend high ground and steal the spell they use to start the fight."
+    "avoid": "Blinking in with no good spell stolen. Wait for their big spell first.",
+    "ahead": "Take Roshan after a won fight and push high ground with the Aegis.",
+    "behind": "Fight only near your towers and steal the spell they open with."
   },
   {
     "title": "Late game support",
-    "goal": "Aether Lens (pros: about 31 minutes) for more range on your spells.",
-    "loop": "Stay behind your team, steal their best spell each fight, and use it at the right time.",
+    "goal": "Steal and use their best spells in every big fight, and keep Telekinesis for their carry.",
+    "loop": "Stay behind your team, steal their key spell, and cast it back on their group when your team goes in.",
     "tips": [
-      "Keep buyback gold.",
-      "A stolen ultimate can win the last fights; keep it for the big fight.",
-      "Telekinesis their carry away from your team."
+      "Keep buyback gold in the late game.",
+      "Telekinesis their carry when Black King Bar ends.",
+      "Steal their big team fight spell before the fight starts.",
+      "Stand far behind your team so you live long enough."
     ],
-    "avoid": "Dying first in a fight. You steal spells only if you are alive to see them.",
-    "ahead": "End the game while their heroes are dead.",
-    "behind": "Defend your base and steal their big spell to turn the fight."
+    "avoid": "Dying first before you use your stolen spell. Stay far behind your team.",
+    "ahead": "End the game while their heroes are dead, with a stolen spell ready for their buybacks.",
+    "behind": "Defend your base and steal the spell they use on the ramp."
   }
 ];
 

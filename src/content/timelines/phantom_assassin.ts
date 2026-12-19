@@ -4,55 +4,59 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 const timeline: TimelinePhase[] = [
   {
     "title": "Stifling Dagger lane",
-    "goal": "Last hit with Stifling Dagger and right clicks, and punish laners who come close.",
-    "loop": "Dagger the creep you would miss or a hero who walks up. Phantom Strike onto a low hero and hit them with your critical hits.",
+    "goal": "Win the safe lane with Stifling Dagger and Phantom Strike, and buy Power Treads (pros: about 7 minutes).",
+    "loop": "Last hit, Dagger the creeps you miss, and Dagger the enemy laner when they walk up.",
     "tips": [
-      "Power Treads (pros: about 7 minutes).",
-      "Phantom Strike can also jump to your own creeps to escape.",
-      "Immaterial makes physical attacks miss you; you win hit trades."
+      "Stifling Dagger slows and hurts a unit from range.",
+      "Phantom Strike jumps you to a unit and gives you attack speed.",
+      "Blur makes you dodge many of their attacks.",
+      "A Magic Wand is common early (pros: about 4 minutes)."
     ],
-    "avoid": "Jumping onto a hero when their support has a stun ready.",
-    "ahead": "Push the lane and kill the enemy support with Dagger and Phantom Strike.",
-    "behind": "Farm the jungle near your tower and wait for Battle Fury."
+    "avoid": "Chasing heroes past the river early. Their support can stun you and turn the fight.",
+    "ahead": "Push your wave and farm the nearby camps, then look for kills with Phantom Strike.",
+    "behind": "Farm the wave under your tower and Dagger the creeps you cannot reach."
   },
   {
     "title": "Battle Fury and fast farm",
-    "goal": "Battle Fury (pros: about 15 minutes), then farm lanes and camps quickly.",
-    "loop": "Clear waves and camps with cleave, and jump onto heroes who show alone near you.",
+    "goal": "Buy Battle Fury (pros: about 15 minutes) and farm lanes and camps fast.",
+    "loop": "Farm lanes and camps with Battle Fury, Phantom Strike to camps, and join fights near you.",
     "tips": [
-      "Coup de Grace critical hits come at random; long fights give you more of them.",
-      "Desolator (pros: about 22 minutes) makes you kill heroes and towers faster.",
-      "Dagger a hero who runs to slow them."
+      "Coup de Grace gives you big critical hits.",
+      "Battle Fury hits creeps around your target too.",
+      "Ward their jungle before you gank so you can find a target.",
+      "Phantom Strike to a creep or ally to escape."
     ],
-    "avoid": "Fighting five heroes alone. You are strong, but stuns still kill you.",
-    "ahead": "Fight for towers with your team.",
-    "behind": "Farm safely and join only fights near your towers."
+    "avoid": "Fighting long before Battle Fury is done. You need farm more than kills now.",
+    "ahead": "Take towers with your team after every won fight, and farm their jungle.",
+    "behind": "Farm safe camps near your towers with Battle Fury and wait for Desolator."
   },
   {
     "title": "Black King Bar and the backline",
-    "goal": "Black King Bar (pros: about 25 minutes) so you can jump on their supports and cores.",
-    "loop": "Wait for the fight, Phantom Strike onto the weakest key hero, Black King Bar and kill them.",
+    "goal": "Buy Desolator (pros: about 22 minutes) and Black King Bar (pros: about 25 minutes), and kill their supports.",
+    "loop": "Wait for their stuns, Phantom Strike to their support, Black King Bar, and kill them with Coup de Grace.",
     "tips": [
-      "Skull Basher and Abyssal Blade (pros: about 31-32 minutes) stun a hero who would escape.",
-      "Phantom Strike gives fast attacks for a short time.",
-      "Enemies buy Monkey King Bar to hit through Immaterial; watch their items."
+      "Black King Bar stops their stuns while you fight.",
+      "Desolator lowers their armor so your crits hurt more.",
+      "Ward around Roshan before your team goes there.",
+      "Blur hides you on their minimap when no enemy is near."
     ],
-    "avoid": "Using Black King Bar too early, before their big spells are cast.",
+    "avoid": "Going in before their stuns are used. Wait for them to land on someone else.",
     "ahead": "Take Roshan after a won fight and push high ground with the Aegis.",
-    "behind": "Defend high ground and jump onto heroes who walk up first."
+    "behind": "Fight only near your towers and kill the first hero who walks up."
   },
   {
     "title": "Kill fast late",
-    "goal": "Satanic (pros: about 35 minutes) to heal back in long fights.",
-    "loop": "Fight with your team, jump on their carry or best spell caster, and kill them before they act.",
+    "goal": "Kill heroes fast in big fights, and buy Abyssal Blade or Satanic, common late items.",
+    "loop": "Wait for their stuns, Phantom Strike to their weakest hero, Black King Bar, and kill them before they react.",
     "tips": [
-      "Divine Rapier is a big risk; buy it only when you are sure you will not die.",
-      "Keep buyback gold.",
-      "Hit buildings fast after a won fight."
+      "Keep buyback gold in the late game.",
+      "Monkey King Bar helps your hits land against evasion.",
+      "Satanic heals you a lot when you hit.",
+      "Kill their supports first; they hold the stuns."
     ],
-    "avoid": "Walking first into fog. One stun chain and you lose the fight.",
-    "ahead": "End the game while their key heroes are dead.",
-    "behind": "Defend your base and wait for a hero who walks forward alone."
+    "avoid": "Dying first with Black King Bar unused. Turn it on before their stuns land.",
+    "ahead": "End the game while their heroes are dead, with Phantom Strike to reach their buybacks.",
+    "behind": "Defend your base and kill the first hero who walks up the ramp."
   }
 ];
 
