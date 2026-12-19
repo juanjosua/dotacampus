@@ -4,54 +4,59 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 const timeline: TimelinePhase[] = [
   {
     "title": "Reflection lane and safe farm",
-    "goal": "Last hit every creep and stay alive; Terrorblade grows with farm.",
-    "loop": "Hit creeps, and use Reflection to slow and hurt a hero who trades with you. Conjure Image to farm and push the wave.",
+    "goal": "Farm the safe lane, win trades with Reflection, and get Power Treads (pros: about 6 minutes) and Falcon Blade (pros: about 8 minutes).",
+    "loop": "Last hit, Reflection the enemy laners when they come to trade, and use Conjure Image to push the wave or farm the nearby camp.",
     "tips": [
-      "Falcon Blade and Power Treads (pros: about 6-8 minutes).",
-      "Images take more damage than you; send them to farm camps.",
-      "Sunder swaps health with a hero; it saves you when you are low."
+      "Reflection slows the enemy and makes a copy of them that attacks them.",
+      "Conjure Image makes an illusion of you that deals damage.",
+      "Terrorblade has high armor, so right-click trades go his way.",
+      "A Magic Wand is common early (pros: about 5 minutes)."
     ],
-    "avoid": "Trading hits in lane. You have low armor early.",
-    "ahead": "Push the lane with images and farm the enemy small camp.",
-    "behind": "Farm the jungle with images and wait for Manta Style."
+    "avoid": "Fighting long trades with a magic damage lane. Your health is low and your armor does not stop spells.",
+    "ahead": "Push your wave with illusions and farm the nearby jungle camps between waves, so your farm keeps rising.",
+    "behind": "Farm the wave under your tower with illusions and wait for Manta Style."
   },
   {
     "title": "Manta Style and fast farm",
-    "goal": "Manta Style (pros: about 16 minutes) to farm with many images.",
-    "loop": "Send images to camps and lanes while you farm the next camp. Metamorphosis makes you ranged and hit hard.",
+    "goal": "Finish Manta Style (pros: about 16 minutes) and farm the whole map with illusions.",
+    "loop": "Send illusions to farm lanes and camps, Metamorphosis to clear big camps, and push towers.",
     "tips": [
-      "Metamorphosis also changes your images; use it to farm big camps.",
-      "Dragon Lance gives more range in Metamorphosis.",
-      "Keep Sunder to save yourself."
+      "Manta Style gives you more illusions to farm with.",
+      "Metamorphosis turns you into a demon with a long-range attack.",
+      "Sunder swaps your health with an enemy or ally; use it when you are low.",
+      "Ward your jungle so you see ganks."
     ],
-    "avoid": "Joining fights early. You need Eye of Skadi to fight.",
-    "ahead": "Push towers with images and Metamorphosis.",
-    "behind": "Farm safely and push lanes away from the enemy team."
+    "avoid": "Farming alone with no vision. You have low health and die fast to magic damage.",
+    "ahead": "Push towers with illusions and Metamorphosis when their heroes are elsewhere, because you take buildings very fast.",
+    "behind": "Farm safe camps near your towers and wait for Eye of Skadi before you join big fights."
   },
   {
     "title": "Eye of Skadi and fights",
-    "goal": "Eye of Skadi (pros: about 27 minutes) to slow and survive.",
-    "loop": "Push with images, join fights with Metamorphosis, and Sunder the enemy with the most health when you are low.",
+    "goal": "Buy Eye of Skadi (pros: about 27 minutes) and fight with Metamorphosis and a wall of illusions.",
+    "loop": "Join fights with Metamorphosis on, send illusions at their supports, and Sunder their healthiest hero when you get low.",
     "tips": [
-      "Images push towers fast; one wave and two images take a tower.",
-      "Hurricane Pike (pros: about 25 minutes) keeps jumpers away.",
-      "Reflection makes copies of enemies that fight for you."
+      "Eye of Skadi slows their heroes and gives you the health you lack.",
+      "Sunder a high-health enemy when you are low, and you come back to life in the fight.",
+      "Illusions near you in Metamorphosis also attack from range.",
+      "Ward around Roshan before you fight there."
     ],
-    "avoid": "Fighting where they can burst you before you Sunder.",
-    "ahead": "Take Roshan and push high ground with images.",
-    "behind": "Split push lanes with images and defend near your towers."
+    "avoid": "Using Sunder too early. Wait until your health is low, or you give them your health instead.",
+    "ahead": "Take Roshan after a won fight and push high ground with the Aegis and your illusions.",
+    "behind": "Farm safely and push far lanes with illusions, so their team must split to defend."
   },
   {
     "title": "Late game tower killer",
-    "goal": "Butterfly (pros: about 33 minutes) to survive fights.",
-    "loop": "Push two lanes with images while you fight with your team in the middle.",
+    "goal": "Take buildings with illusions and Metamorphosis and win fights with Butterfly (pros: about 33 minutes).",
+    "loop": "Push towers fast with illusions and Metamorphosis, join fights next to your team, and Sunder when you are low.",
     "tips": [
-      "Keep buyback gold.",
-      "Sunder their carry when they are full and you are low."
+      "Keep buyback gold in the late game.",
+      "Butterfly and Daedalus are common late items.",
+      "Send illusions to push the lanes nobody defends.",
+      "Sunder their carry when you are low and they are full."
     ],
-    "avoid": "Getting caught alone without Sunder.",
-    "ahead": "End the game while they are dead; images take buildings fast.",
-    "behind": "Split push lanes and force them to come to you."
+    "avoid": "Fighting into heavy magic damage without Black King Bar. Your armor does not stop spells.",
+    "ahead": "End the game while their heroes are dead; you can take a whole set of buildings in one push.",
+    "behind": "Push far lanes with illusions to make them defend, and fight only when your Sunder is ready."
   }
 ];
 

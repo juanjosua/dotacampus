@@ -4,55 +4,59 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 const timeline: TimelinePhase[] = [
   {
     "title": "Nether Blast lane",
-    "goal": "Harass with Nether Blast and keep your carry safe.",
-    "loop": "Nether Blast enemies near the wave, and Decrepify an ally who is being hit.",
+    "goal": "Win the lane with Nether Blast and Decrepify, and push the enemy tower when you get the chance.",
+    "loop": "Nether Blast the enemy laners when they stand together, Decrepify an ally who is being hit, and push the wave when you can.",
     "tips": [
-      "Arcane Boots are the most common first item.",
-      "Nether Blast hurts buildings too.",
-      "Life Drain heals allies."
+      "Arcane Boots are the most common first boots in public games.",
+      "Nether Blast hurts heroes and also damages buildings.",
+      "Decrepify makes a unit immune to physical attacks but weaker to magic.",
+      "Decrepify on an enemy before Nether Blast makes it hurt more."
     ],
-    "avoid": "Using Decrepify on an ally when the enemy has magic damage.",
-    "ahead": "Push the tower with Nether Blast while your carry farms the wave.",
-    "behind": "Stay near your tower, pull waves, and Decrepify your carry when they are hit."
+    "avoid": "Decrepifying yourself next to a magic damage hero. You take more magic damage while it lasts.",
+    "ahead": "Push their T1 with Nether Blast and help your carry take it.",
+    "behind": "Stay near your tower, save your carry with Decrepify, and pull the small camp."
   },
   {
-    "title": "Take towers early",
-    "goal": "Glimmer Cape and Aether Lens are common items.",
-    "loop": "Push towers with Nether Blast and your team, and drop Nether Ward before fights.",
+    "title": "Nether Ward pushes",
+    "goal": "Push towers with Nether Blast and use Nether Ward to punish heroes who cast spells, with Glimmer Cape or Aether Lens.",
+    "loop": "Push lanes, drop Nether Ward near fights, Decrepify the enemy and Life Drain them while they cannot hit you.",
     "tips": [
-      "Nether Ward hurts every spell cast near it.",
-      "Decrepify stops physical hits.",
-      "Take towers while they are away."
+      "Nether Ward damages enemies who cast spells near it.",
+      "Life Drain heals you or an ally while it hurts the enemy.",
+      "Glimmer Cape saves an ally from magic damage.",
+      "Ward around Roshan before your team tries to take it."
     ],
-    "avoid": "Standing in front of your team. You die fast.",
-    "ahead": "Take towers with your team; Nether Blast hurts buildings a lot.",
-    "behind": "Defend towers and place Nether Ward on the path they take to dive."
+    "avoid": "Life Draining in the open where they can stun you. The channel breaks.",
+    "ahead": "Take towers with Nether Blast after every won fight; it hits buildings for big damage.",
+    "behind": "Defend towers with Nether Ward near the building and Decrepify the hero who dives your team."
   },
   {
-    "title": "Nether Ward fights",
-    "goal": "Force Staff and Blink Dagger are common items.",
-    "loop": "Drop Nether Ward where they will cast, Decrepify the ally they jump on, and Life Drain the hero who stays.",
+    "title": "Push and protect",
+    "goal": "Keep pushing towers with Nether Blast and protect your cores with Decrepify, Glimmer Cape and Force Staff.",
+    "loop": "Push the lanes nobody defends, drop Nether Ward where the fight will happen, and Decrepify the ally their carry jumps on.",
     "tips": [
-      "Ward before the fight.",
-      "Life Drain your ally to heal them.",
-      "Glimmer Cape saves you."
+      "Force Staff moves an ally out of danger or pushes you away from a jump.",
+      "Place Nether Ward before the fight, so their spell casters pay for every spell.",
+      "Decrepify an ally to stop physical damage, but not against heavy magic damage.",
+      "Ward around Roshan before your team tries it."
     ],
-    "avoid": "Channeling Life Drain while their stuns are ready.",
-    "ahead": "Take Roshan with your team, then push high ground with Nether Blast on towers.",
-    "behind": "Defend high ground with the Ward on the ramp."
+    "avoid": "Decrepifying an ally when the enemy has big magic damage ready. It makes them take even more.",
+    "ahead": "Take Roshan after a won fight and push high ground with Nether Blast on their towers.",
+    "behind": "Fight only near your towers, where Nether Ward and Decrepify make their push costly."
   },
   {
-    "title": "Late game wards",
-    "goal": "Aghanim's Scepter and Aeon Disk are common late items.",
-    "loop": "Ward before fights, push buildings with Nether Blast, and save allies.",
+    "title": "Late game ward",
+    "goal": "Keep pushing buildings and keep your cores alive with Decrepify in every big fight.",
+    "loop": "Drop Nether Ward next to the fight, Decrepify the ally their carry targets, and Life Drain whoever is hurt.",
     "tips": [
-      "Keep buyback gold if you can.",
-      "Push buildings after fights.",
-      "Decrepify to save yourself."
+      "Keep buyback gold in the late game.",
+      "Aghanim's Scepter and Aeon Disk are common late items.",
+      "Nether Blast still takes buildings down fast in the late game.",
+      "Decrepify their carry when they jump in, so they cannot hit anyone."
     ],
-    "avoid": "Dying first in the fight. Stay behind your team with Decrepify ready.",
-    "ahead": "End the game while their heroes are dead.",
-    "behind": "Defend your base with the Ward on the ramp."
+    "avoid": "Dying first in a fight. Stay behind your team until their big spells are used.",
+    "ahead": "End the game while their heroes are dead, with Nether Blast on every building.",
+    "behind": "Defend your base with Nether Ward on the ramp and Decrepify the first hero who walks up."
   }
 ];
 

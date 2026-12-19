@@ -4,54 +4,59 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 const timeline: TimelinePhase[] = [
   {
     "title": "Illuminate and Chakra Magic lane",
-    "goal": "Push and harass with Illuminate, give mana with Chakra Magic, and keep your carry safe.",
-    "loop": "Charge Illuminate and release it at the wave and the enemy heroes behind it. Chakra Magic your carry or yourself for mana.",
+    "goal": "Help your lane with Illuminate harass and mana from Chakra Magic, and buy Tranquil Boots (pros: about 7 minutes).",
+    "loop": "Illuminate the enemy laners from a safe spot, give your carry mana with Chakra Magic, and pull the camp when the wave pushes.",
     "tips": [
-      "Tranquil Boots (pros: about 7 minutes).",
-      "Illuminate hits everything in a line.",
-      "Blinding Light pushes and blinds enemies."
+      "Illuminate deals more damage the longer you charge it.",
+      "Chakra Magic gives mana to an ally and lowers their cooldowns.",
+      "Blinding Light knocks enemies back and makes them miss attacks.",
+      "A Magic Wand is common early (pros: about 7 minutes)."
     ],
-    "avoid": "Charging Illuminate in front of the enemy. You stand still while you charge.",
-    "ahead": "Rotate to mid and help push the tower.",
-    "behind": "Stay near your tower, ward, and keep your carry farming."
+    "avoid": "Charging Illuminate where the enemy can walk up and hit you. You cannot move while charging.",
+    "ahead": "Rotate to other lanes with Illuminate, and push their T1 with your carry.",
+    "behind": "Stay near your tower, give mana to your carry, and Blinding Light the hero who dives them."
   },
   {
     "title": "Spirit Form and pushes",
-    "goal": "Force Staff (pros: about 21 minutes) to save allies.",
-    "loop": "Spirit Form lets you move while Illuminate charges; push lanes and harass from far.",
+    "goal": "Use Spirit Form at level 6 to cast while moving, and push lanes with Illuminate.",
+    "loop": "Push waves with Illuminate, join fights with Blinding Light, and Recall an ally to the fight when needed.",
     "tips": [
-      "Blinding Light pushes heroes away from your team.",
-      "Chakra Magic keeps your cores casting.",
-      "Ward the enemy jungle."
+      "Spirit Form lets you charge Illuminate while you move.",
+      "Recall teleports an ally to you after a short delay.",
+      "Solar Bind slows and lowers the target's magic resistance.",
+      "Ward the jungle so you push safely."
     ],
-    "avoid": "Using Blinding Light to push enemies toward their team.",
-    "ahead": "Take towers with your team while the enemy is weaker than you.",
-    "behind": "Defend towers with Illuminate on the wave."
+    "avoid": "Pushing alone deep in their side. Keeper has low health and dies fast.",
+    "ahead": "Take towers with Illuminate pushing waves, and help your team take their jungle.",
+    "behind": "Push waves from far away to slow their pressure, and Recall allies to defend."
   },
   {
     "title": "Team fights and saves",
-    "goal": "Glimmer Cape (pros: about 31 minutes) to stay alive.",
-    "loop": "Stand at the back, Illuminate the group, and Blinding Light heroes who jump on your team.",
+    "goal": "Save allies with Force Staff (pros: about 21 minutes) and Blinding Light, and keep your team full of mana.",
+    "loop": "Stand behind your team, Blinding Light the hero who jumps on your carry, and Illuminate the group.",
     "tips": [
-      "Force Staff an ally out of danger.",
-      "Ward around Roshan.",
-      "Chakra Magic your carry."
+      "Blinding Light pushes enemies away from your ally.",
+      "Force Staff saves an ally or yourself.",
+      "Give Chakra Magic to your carry before fights so their spells are ready.",
+      "Ward before Roshan and fight in narrow places."
     ],
-    "avoid": "Walking into fog alone to ward. One stun and you are dead before your team can help.",
-    "ahead": "Take Roshan with your team and push high ground with the Aegis.",
-    "behind": "Defend high ground with Illuminate on the ramp."
+    "avoid": "Standing in front of your team. You are the first hero they kill.",
+    "ahead": "Take Roshan after a won fight and push high ground with the Aegis.",
+    "behind": "Fight only near your towers, where Illuminate hits heroes who push too far."
   },
   {
     "title": "Late game support",
-    "goal": "Scythe of Vyse (pros: about 39 minutes) to stop a key hero.",
-    "loop": "Ward, walk with your team, and Illuminate the group.",
+    "goal": "Keep your team alive and full of mana with Glimmer Cape (pros: about 31 minutes) and your saves.",
+    "loop": "Stay behind your team, save allies with Blinding Light and Force Staff, and Illuminate groups.",
     "tips": [
-      "Keep buyback gold.",
-      "Blinding Light saves allies."
+      "Keep buyback gold in the late game.",
+      "Aghanim's Scepter and Scythe of Vyse are common late items.",
+      "Recall your carry to a fight they are missing.",
+      "Glimmer Cape saves an ally from magic damage."
     ],
-    "avoid": "Dying first in a fight. Stay behind your team until the enemy shows where it will attack.",
-    "ahead": "End the game while their heroes are dead.",
-    "behind": "Defend your base, keep wards near the ramp, and wait for them to make a mistake."
+    "avoid": "Dying first before you use your saves. Your team needs you alive.",
+    "ahead": "End the game while their heroes are dead, with Illuminate on their creeps and buildings.",
+    "behind": "Defend your base with Illuminate on the ramp and save allies who are caught."
   }
 ];
 

@@ -4,54 +4,59 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 const timeline: TimelinePhase[] = [
   {
     "title": "Sacred Arrow and roaming",
-    "goal": "Help your lane win, then roam with Sacred Arrow and Leap.",
-    "loop": "Sacred Arrow stuns longer the farther it flies; shoot it from fog at a hero who stands still. Starstorm hurts heroes near you.",
+    "goal": "Help your lanes with Sacred Arrow, take runes, and buy Urn of Shadows (pros: about 7 minutes).",
+    "loop": "Shoot Sacred Arrow from the fog at heroes who stand still, rotate to the lane with the best kill chance, and stack camps.",
     "tips": [
-      "Urn of Shadows (pros: about 7 minutes) heals allies and hurts enemies.",
-      "Leap jumps you forward; use it to escape or to reach a hero.",
-      "Moonlight Shadow at level 6 makes your whole team invisible."
+      "Sacred Arrow stuns longer the farther it flies before it hits.",
+      "Starstorm hits enemies around you and hits the nearest enemy hero a second time.",
+      "Leap jumps you forward and gives you attack speed for a short time.",
+      "Urn of Shadows heals allies or hurts enemies after kills."
     ],
-    "avoid": "Shooting Sacred Arrow through creeps. It stops at the first unit.",
-    "ahead": "Roam to mid and kill the enemy mid with Sacred Arrow.",
-    "behind": "Stay near your lane, ward, and keep your carry farming."
+    "avoid": "Shooting Sacred Arrow at a hero who is walking freely. Wait until they stand still or are slowed.",
+    "ahead": "Rotate between lanes, kill heroes with Arrow, and take the runes for your mid.",
+    "behind": "Stack camps for your carry, ward the river, and save Arrow for the hero who ganks your team."
   },
   {
     "title": "Moonlight Shadow ganks",
-    "goal": "Arcane Boots or Tranquil Boots (pros: about 13 minutes) and Spirit Vessel (about 18).",
-    "loop": "Moonlight Shadow your team before a fight, walk in invisible, and Sacred Arrow the hero who runs.",
+    "goal": "Use Moonlight Shadow at level 6 to make your team invisible, and gank lanes with it.",
+    "loop": "Gather your team, cast Moonlight Shadow, walk into a lane unseen, Arrow the target, and kill them.",
     "tips": [
-      "Moonlight Shadow can save your team when they are caught.",
-      "Leap gives your allies attack speed.",
-      "Ward the enemy jungle."
+      "Moonlight Shadow makes your whole team invisible for a short time.",
+      "Use it to escape when your team is caught.",
+      "Arrow the target before your team arrives.",
+      "Ward their jungle before you gank so you know who can help them."
     ],
-    "avoid": "Using Moonlight Shadow when the enemy has Sentry Wards up.",
-    "ahead": "Keep ganking with your team and take towers.",
-    "behind": "Defend towers and save your team with Moonlight Shadow."
+    "avoid": "Using Moonlight Shadow when they have sentries or Dust. Your team will be seen.",
+    "ahead": "Take towers with your team after every won fight, and gank again as soon as Moonlight Shadow is ready.",
+    "behind": "Keep Moonlight Shadow to save your team when they are caught, and stack camps for your cores."
   },
   {
     "title": "Eul's Scepter and fights",
-    "goal": "Eul's Scepter (pros: about 23 minutes) to set up Sacred Arrow.",
-    "loop": "Eul's a hero, then shoot Sacred Arrow to land when they fall.",
+    "goal": "Buy Eul's Scepter (pros: about 23 minutes) and set up kills with Cyclone and Arrow.",
+    "loop": "Cyclone a hero, then Arrow them when they land so they cannot dodge it.",
     "tips": [
-      "Rod of Atos (pros: about 21 minutes) roots a hero for your arrow.",
-      "Ward around Roshan.",
-      "Leap away from jumpers."
+      "Eul's Scepter lifts a hero so your Arrow cannot miss.",
+      "Leap gets you out of a jump, or in range for a short Arrow.",
+      "Ward before Roshan and fight in narrow places.",
+      "Starstorm finishes low heroes who run away near you."
     ],
-    "avoid": "Walking into fog alone to ward. One stun and you are dead before your team can help.",
-    "ahead": "Take Roshan with your team and push high ground with the Aegis.",
-    "behind": "Defend high ground and arrow the hero who climbs."
+    "avoid": "Standing in front of your team. Mirana has low health and is an easy first kill.",
+    "ahead": "Take Roshan after a won fight and push high ground with the Aegis.",
+    "behind": "Fight only near your towers and Arrow heroes who push too far."
   },
   {
     "title": "Late game support",
-    "goal": "Wards and Moonlight Shadow for every fight.",
-    "loop": "Ward, walk with your team, and Moonlight Shadow before the fight.",
+    "goal": "Keep your team safe with Moonlight Shadow and land Arrow on their key hero.",
+    "loop": "Stay behind your team, Arrow their carry, and Moonlight Shadow to start or escape fights.",
     "tips": [
-      "Keep buyback gold.",
-      "Sacred Arrow their carry."
+      "Keep buyback gold in the late game.",
+      "Spirit Vessel and Rod of Atos are common late items.",
+      "Moonlight Shadow before a fight for a surprise start.",
+      "Arrow their carry when they are held."
     ],
-    "avoid": "Dying first in a fight. Stay behind your team until the enemy shows where it will attack.",
-    "ahead": "End the game while their heroes are dead.",
-    "behind": "Defend your base, keep wards near the ramp, and wait for them to make a mistake."
+    "avoid": "Dying first before you cast Moonlight Shadow. Your team needs it to start or to escape.",
+    "ahead": "End the game while their heroes are dead, with Moonlight Shadow to walk up their ramp unseen.",
+    "behind": "Defend your base, Arrow heroes who walk up the ramp, and use Moonlight Shadow to save your team."
   }
 ];
 
