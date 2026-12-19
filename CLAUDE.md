@@ -1,0 +1,100 @@
+@AGENTS.md
+
+# Dotacampus: notes for Claude
+
+A Dota 2 learning site: role playbooks, hero guides, animated map scenarios and pro builds. It is live at https://dotacampus.web.id, and the repo is github.com/juanjosua/dotacampus (branch `main`). README.md lists the npm commands. This file covers what the README does not.
+
+The owner wants to teach Dota decision-making (what to do, when and why), not winrate tables. They do not want to be asked questions during long unattended work: decide, fix and report.
+
+## Stack and layout
+
+- Next.js 16 App Router with `output: "export"`. The site is static, and the VPS runs no Node. TypeScript, Tailwind 4, `motion`, Zod.
+- Two root layouts: `src/app/(en)` for English at `/`, and `src/app/id` for Indonesian at `/id`. The route files are thin wrappers over `src/views/*`.
+- Content: `src/content/roles/pos1-5.ts` and `src/content/heroes/*.ts`. Zod schemas in `src/schemas/guide.schema.ts` validate them at build time.
+- `src/content/heroes/index.ts` is generated: run `python scripts/hero-index.py` after adding a hero.
+- The current patch is set in `src/config/patch.ts` (now 7.42).
+- Build panel: `src/components/BuildPanel.tsx`, with data in `src/data/builds.json`.
+  - 17 heroes have dota2protracker data (no `source` field).
+  - The rest have `source: "pro"`, taken from patch-7.42 pro matches on OpenDota.
+
+## Palette
+
+Use only the logo's colours:
+
+| Colour | Hex | Used for |
+|---|---|---|
+| gold | `#f2b33d` | |
+| pale gold | `#ffd98a` | allies on boards |
+| flame | `#f58220` | |
+| ember | `#e3402a` | enemies, "avoid", outdated |
+| crimson | `#9e1f1f` | |
+| stone | `#a3a5ae` | evergreen, Tormentor |
+| charcoal | `#0d0d10` | |
+
+No green, blue or purple.
+
+## Map and boards
+
+- Boards draw on the real 7.42 map render, `public/map/7.42.webp` (2000×1891 originally).
+- Coordinates use viewBox `0 0 100 94.55`, where 1 unit is 20 px of the 2000 px render.
+- Named places (towers, camps, `roshTop`, `radJungle`…) are in `src/lib/map.ts`.
+- We are always Radiant (bottom-left).
+- Useful positions:
+  - Mid: `radMidT1` [42,55.2] and `direMidT1` [52.5,44.9].
+  - Bot lane: runs along y≈81 from x 27 to 81, then up x≈80.5. `radBotT1` [73.4,80.8], `direBotT1` [80.3,61.1].
+  - Top lane: runs along x≈16 and y≈19. `radTopT1` [16.2,39.6], `direTopT1` [24.7,19.1].
+  - Roshan pits: `roshTop` [32,37] and `roshBot` [64.5,62.8].
+  - Jungles: `radJungle` [53,68] and `direJungle` [54,30].
+- Token kinds: `ally`, `enemy`, `allyCreeps`, `enemyCreeps`, `ward`, `sentry`, `smoke`. Arrow tones: `ally`, `enemy`, `neutral`.
+- After a new patch, the map needs a new render, and camps and pits must be re-checked against it.
+
+## Indonesian
+
+- Interface strings are in `src/i18n/ui.ts`. The `id` object must have every key that `en` has.
+- Guide text is in `src/i18n/id.json`, keyed by a hash of the English string. Changing English text therefore leaves it untranslated until id.json is updated.
+- `npm run i18n` lists what is missing, and `build:site` fails if anything is.
+- Keep Dota terms in English (last hit, ward, gank, item and spell names). Use the informal "kamu".
+
+## Adding hero guides
+
+1. Write a spec file outside the repo, with a list named `HEROES`. Copy the shape from an existing hero, or read `scripts/hero-gen.py`. The helpers in `scripts/spec_helpers.py` are predefined in every spec:
+   - `A(id, at, hero, label)` and `E(id, at, label)` for ally and enemy tokens
+   - `K(id, kind, at)` for other tokens
+   - `S(title, text, tokens, arrows, focus)` for a step
+   - `R(from, to, tone)` for an arrow
+2. Run `python scripts/hero-gen.py spec.py`, then `python scripts/hero-index.py`.
+3. Check the scenarios against their text:
+   ```
+   npx tsx --tsconfig tsconfig.json scripts/scenarios/dump.ts
+   python scripts/scenarios/draw.py <hero ids>
+   ```
+   Then look at the images in `scripts/scenarios/out/`. This needs Pillow and Windows' Arial fonts. Typical mistakes: a tower tier that does not match the board, or a hero placed in the wrong lane.
+4. Translate:
+   - Run `npm run i18n`, then `python scripts/i18n-merge.py missing miss.json`.
+   - Write a JSON list of Indonesian strings in the same order.
+   - Run `python scripts/i18n-merge.py add tr.json miss.json`.
+5. Check: `npx tsc --noEmit`, then `npm run build:site`.
+6. Icons: if new items or abilities appear, run `python scripts/sync-icons.py`.
+
+Write all guide text yourself. Never copy text from other sites; take only facts such as builds and timings.
+
+## Pro builds
+
+- Fetch rows: `python scripts/opendota/fetch.py <npc names>`. It runs one OpenDota explorer query for many heroes, because the explorer rate-limits.
+- Build: `python scripts/opendota/build.py . 7.42 <npc names>`. It writes `src/data/builds.json` and never overwrites existing builds unless you pass `--replace`.
+- The cache in `scripts/opendota/cache/` is gitignored and rebuilds itself.
+- Heroes mostly played in public games have too few pro games and no build yet: Lina, Wraith King, Legion Commander, Ogre Magi, Zeus and others.
+- dota2protracker.com shows a bot check to automated access. Do not try to get around it.
+
+## Deploy
+
+1. Run `npm run build:site`. It writes `site/`, which is committed.
+2. Commit.
+3. Run `bash deploy/deploy.sh`. It needs a clean tree and the SSH key for `root@169.58.44.32 -p 20500`. It pushes, then the VPS runs `git pull` and restarts the systemd service `dotacampus` on 127.0.0.1:8003, behind a Cloudflare tunnel.
+4. Check the live pages with curl: `https://dotacampus.web.id/heroes/<id>/` and `/id/heroes/<id>/`.
+
+Commit messages end with the Claude co-author line. Pipe `git add` output to /dev/null to skip the flood of CRLF warnings.
+
+## Browser checks
+
+The Claude browser pane often blocks animations when it is hidden. Boards draw their tokens without animation on first paint on purpose, so a still board there is not a bug.
