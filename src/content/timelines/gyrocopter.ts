@@ -24,9 +24,9 @@ const timeline: TimelinePhase[] = [
       "Gyrocopter is good early in fights; join your team at towers.",
       "Farm two camps together with Flak Cannon."
     ],
-    "avoid": "Farming alone with no vision when the enemy is grouped.",
-    "ahead": "Fight for towers with Flak Cannon and Call Down.",
-    "behind": "Farm with Flak Cannon on and join fights near your towers."
+    "avoid": "Farming alone with no vision when the enemy is grouped. They will find and kill you.",
+    "ahead": "Fight for towers with Flak Cannon and Call Down after every won fight.",
+    "behind": "Farm with Flak Cannon on and join fights near your towers with your team."
   },
   {
     "title": "Black King Bar and team fights",
@@ -37,9 +37,9 @@ const timeline: TimelinePhase[] = [
       "Hit the hero in the middle of the group so Flak Cannon hits everyone.",
       "Homing Missile can stop a hero who runs at your support."
     ],
-    "avoid": "Using Black King Bar before the enemy shows its spells.",
+    "avoid": "Using Black King Bar before the enemy shows its spells. Wait for their first stun.",
     "ahead": "Take Roshan after a won fight and push high ground with the Aegis.",
-    "behind": "Defend high ground with Flak Cannon on the ramp."
+    "behind": "Defend high ground with Flak Cannon on the ramp and hit everyone who climbs it."
   },
   {
     "title": "Late game damage",
@@ -47,10 +47,10 @@ const timeline: TimelinePhase[] = [
     "loop": "Fight with your team, Flak Cannon in the middle, and finish low heroes with Rocket Barrage.",
     "tips": [
       "Satanic or Butterfly help you live longer in long fights.",
-      "Keep buyback gold.",
+      "Keep buyback gold; one death late can lose the game.",
       "Push lanes with Flak Cannon when your team is grouped."
     ],
-    "avoid": "Walking first into fog. Stay behind your front line.",
+    "avoid": "Walking first into fog. Stay behind your front line and hit what they show.",
     "ahead": "Push the last towers with your team while Flak Cannon clears the waves in front.",
     "behind": "Defend your base and turn the fight when they climb the ramp."
   }

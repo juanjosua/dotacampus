@@ -7,13 +7,13 @@ const timeline: TimelinePhase[] = [
     "goal": "Harass with Sticky Bomb, silence with Blast Off!, and keep your carry safe.",
     "loop": "Sticky Bomb sticks to a hero, slows them, and explodes. Blast Off! jumps you onto heroes, hurts and silences them, but costs your own health.",
     "tips": [
-      "Arcane Boots (pros: about 14 minutes).",
+      "Arcane Boots gives your team mana (pros: about 14 minutes).",
       "Reactive Tazer disarms heroes who hit you and makes you faster.",
       "Proximity Mines at level 6 explode when enemies walk near."
     ],
     "avoid": "Using Blast Off! at low health. It can leave you too low to escape.",
     "ahead": "Walk to mid and Blast Off! onto the enemy mid with your mid hero.",
-    "behind": "Stay near your tower and plant mines around it."
+    "behind": "Stay near your tower and plant Proximity Mines on the paths they use to dive."
   },
   {
     "title": "Mines and pick offs",
@@ -24,9 +24,9 @@ const timeline: TimelinePhase[] = [
       "Move your mines often so the enemy cannot clear them easily.",
       "Ward the enemy jungle to see where they walk."
     ],
-    "avoid": "Planting mines where enemies never walk. Watch their paths first.",
+    "avoid": "Planting mines where enemies never walk. Watch their paths first, then mine them.",
     "ahead": "Mine their jungle and the paths to their towers while your team pushes.",
-    "behind": "Mine around your towers so they cannot push without losing health."
+    "behind": "Mine around your towers so they cannot push without losing a lot of health."
   },
   {
     "title": "Fights and safe distance",
@@ -43,16 +43,16 @@ const timeline: TimelinePhase[] = [
   },
   {
     "title": "Late game support",
-    "goal": "Force Staff (pros: about 34 minutes) to save allies and yourself.",
+    "goal": "Buy Force Staff (pros: about 34 minutes) to save allies and yourself in big fights.",
     "loop": "Keep mines on the paths around your team, Sticky Bomb the group in fights, and Force Staff your carry out of danger.",
     "tips": [
-      "Keep buyback gold.",
+      "Keep buyback gold; one death late can lose the game.",
       "Octarine Core (pros: about 45 minutes) gives more mines and spells.",
       "Enemy heroes buy Sentry Wards to clear mines; replace them after."
     ],
     "avoid": "Dying first in a fight. Your spells matter most when you are alive at the end of the fight.",
-    "ahead": "End the game while their heroes are dead.",
-    "behind": "Defend your base with mines on every path to your buildings."
+    "ahead": "End the game while their heroes are dead, with mines on the paths they use to come back.",
+    "behind": "Defend your base with Proximity Mines on every path that leads to your buildings."
   }
 ];
 

@@ -12,8 +12,8 @@ const timeline: TimelinePhase[] = [
       "Winter's Curse at level 6 makes enemies attack their own ally."
     ],
     "avoid": "Cold Embrace on an ally who takes magic damage. It blocks attacks, not spells.",
-    "ahead": "Walk to mid with Splinter Blast and Cold Embrace ready.",
-    "behind": "Stay near your tower, ward, and keep your carry farming."
+    "ahead": "Walk to mid with Splinter Blast and Cold Embrace ready, and set up a kill.",
+    "behind": "Stay near your tower, ward your side, and keep your carry farming with Cold Embrace ready."
   },
   {
     "title": "Winter's Curse fights",
@@ -26,7 +26,7 @@ const timeline: TimelinePhase[] = [
     ],
     "avoid": "Cursing a hero who stands alone. Winter's Curse is worth the most when many enemies stand near the target.",
     "ahead": "Take towers with your team; your range lets you hit towers from safety.",
-    "behind": "Defend towers and Curse the group that dives your tower."
+    "behind": "Defend towers with your team and Curse the group that dives under your tower."
   },
   {
     "title": "Glimmer Cape and team fights",
@@ -38,20 +38,20 @@ const timeline: TimelinePhase[] = [
       "Cold Embrace your carry, then Curse the heroes who came for them."
     ],
     "avoid": "Walking into fog alone to ward. You have no escape if Arctic Burn is used.",
-    "ahead": "Take Roshan with your team and push high ground.",
+    "ahead": "Take Roshan with your team after a won fight and push high ground.",
     "behind": "Defend high ground; heroes on the narrow ramp stand close enough for a big Curse."
   },
   {
     "title": "Late game saves and curses",
-    "goal": "Force Staff (pros: about 35 minutes) to save allies and yourself.",
+    "goal": "Buy Force Staff (pros: about 35 minutes) to save allies and yourself in big fights.",
     "loop": "Walk behind your team, Cold Embrace the ally they focus, and Curse their group when they commit.",
     "tips": [
-      "Keep buyback gold.",
+      "Keep buyback gold; one death late can lose the game.",
       "Aeon Disk (pros: about 42 minutes) saves you when they jump on you first.",
       "Splinter Blast slows; use it on heroes who chase your carry."
     ],
     "avoid": "Dying before you cast Winter's Curse. Stay back until the enemy commits.",
-    "ahead": "End the game while their heroes are dead.",
+    "ahead": "End the game while their heroes are dead, with Winter's Curse ready for their buybacks.",
     "behind": "Defend your base and Curse them when they group on the ramp."
   }
 ];

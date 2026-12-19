@@ -7,7 +7,7 @@ const timeline: TimelinePhase[] = [
     "goal": "Last hit in ranged form and switch to melee form to win trades.",
     "loop": "Last hit in ranged form. When an enemy comes close, switch to melee and hit them until Fervor stacks.",
     "tips": [
-      "Phase Boots (pros: about 6 minutes).",
+      "Phase Boots is a common early item (pros: about 6 minutes).",
       "Whirling Axes slows in ranged form and blinds in melee form.",
       "Fervor gives attack speed with every hit on one target."
     ],
@@ -20,7 +20,7 @@ const timeline: TimelinePhase[] = [
     "goal": "Battle Fury (pros: about 14 minutes) to farm lanes and camps fast.",
     "loop": "Farm lanes and camps in melee form, and join only the fights that happen near you.",
     "tips": [
-      "Battle Fury cleaves the whole camp.",
+      "Battle Fury cleaves the whole camp at once.",
       "Fervor makes Roshan easy; take it early.",
       "Manta Style (pros: about 21 minutes) is a common next item."
     ],
@@ -34,10 +34,10 @@ const timeline: TimelinePhase[] = [
     "loop": "Walk in with Black King Bar, hit one hero until Fervor stacks, and Battle Trance when you are low.",
     "tips": [
       "Battle Trance stops you from dying for a few seconds.",
-      "Use melee form for fights.",
-      "Manta Style removes debuffs."
+      "Use melee form for most fights; it hits harder.",
+      "Manta Style removes many debuffs from you."
     ],
-    "avoid": "Switching targets often. Fervor stacks only on one target.",
+    "avoid": "Switching targets often. Fervor builds attack speed only while you hit one target.",
     "ahead": "Take Roshan with your team, then push high ground with the Aegis.",
     "behind": "Defend high ground and kill the heroes who climb the ramp first."
   },
@@ -47,11 +47,11 @@ const timeline: TimelinePhase[] = [
     "loop": "Fight with your team and kill one hero at a time with Fervor stacked.",
     "tips": [
       "Keep buyback gold for the last fights.",
-      "Push buildings fast in melee form.",
+      "Push buildings fast in melee form after won fights.",
       "Battle Trance only when you are low."
     ],
     "avoid": "Using Battle Trance too early, before you are low. It ends before the fight does.",
-    "ahead": "End the game while their heroes are dead.",
+    "ahead": "End the game while their heroes are dead, and hit their buildings in melee form.",
     "behind": "Defend your base and hit the heroes who climb the ramp first."
   }
 ];

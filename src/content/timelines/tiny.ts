@@ -13,7 +13,7 @@ const timeline: TimelinePhase[] = [
     ],
     "avoid": "Tossing when an ally or a creep stands closer to you than the enemy. You throw the wrong unit.",
     "ahead": "Rotate to side lanes with Toss and Avalanche; they kill most supports.",
-    "behind": "Farm the wave and the camps near mid with Tree Grab."
+    "behind": "Farm the wave and the camps near mid with Tree Grab, and wait for Blink Dagger."
   },
   {
     "title": "Blink Dagger and ganks",
@@ -25,8 +25,8 @@ const timeline: TimelinePhase[] = [
       "Gank with your team so they can finish the kill."
     ],
     "avoid": "Blinking onto one hero next to four. Your combo kills one, not five.",
-    "ahead": "Keep ganking and take towers with Tree Grab.",
-    "behind": "Farm safely and save Blink Dagger for one big gank."
+    "ahead": "Keep ganking side lanes and take towers fast with Tree Grab hits.",
+    "behind": "Farm safely and save Blink Dagger and Toss for one big gank with your team."
   },
   {
     "title": "Aghanim's Scepter and fights",
@@ -46,12 +46,12 @@ const timeline: TimelinePhase[] = [
     "goal": "Heart of Tarrasque or Octarine Core (pros: about 34 minutes) to survive and cast more.",
     "loop": "Walk with your team, Blink onto their key hero, Avalanche and Toss, then hit with Tree Grab.",
     "tips": [
-      "Keep buyback gold.",
+      "Keep buyback gold; one death late can lose the game.",
       "Push buildings with Tree Grab after every won fight."
     ],
-    "avoid": "Getting caught alone without Blink Dagger ready.",
-    "ahead": "End the game while their heroes are dead.",
-    "behind": "Defend your base and Toss their carry into your team."
+    "avoid": "Getting caught alone without Blink Dagger ready. Tiny needs it to start fights.",
+    "ahead": "End the game while their heroes are dead, and hit their buildings with Tree Grab.",
+    "behind": "Defend your base and Toss their carry into your team when they walk up."
   }
 ];
 
