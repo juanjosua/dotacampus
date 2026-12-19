@@ -15,7 +15,8 @@ The owner wants to teach Dota decision-making (what to do, when and why), not wi
 - The current patch is set in `src/config/patch.ts` (now 7.42).
 - Build panel: `src/components/BuildPanel.tsx`, with data in `src/data/builds.json`.
   - 17 heroes have dota2protracker data (no `source` field).
-  - The rest have `source: "pro"`, taken from patch-7.42 pro matches on OpenDota.
+  - Most of the rest have `source: "pro"`, taken from patch-7.42 pro matches on OpenDota.
+  - Heroes with too few pro games have `source: "pub"`: the items public players buy most at each stage, from OpenDota's item popularity, with no minutes and no skill order. `scripts/opendota/pub.py . 7.42 <npc...>` writes them and never replaces an existing build.
 
 ## Palette
 
@@ -96,14 +97,14 @@ Hero pages have a "Game timeline" section (`src/components/TimelinePanel.tsx` on
   - Write a spec with `TIMELINES = {id: [4 phases]}`. Each phase has: title, goal, loop, tips (1–4), avoid, ahead, behind.
   - Run `python scripts/timeline-gen.py spec.py`, then `python scripts/hero-index.py`, then translate as above.
   - Give the late phases real advice, not one-word lines.
-- All 84 heroes have timeline plans.
+- All 127 heroes with guides have timeline plans. Bex has no guide: no source for its spells was reachable (OpenDota has no ability text for it, and Liquipedia/Fandom refuse automated access).
 
 ## Pro builds
 
 - Fetch rows: `python scripts/opendota/fetch.py <npc names>`. It runs one OpenDota explorer query for many heroes, because the explorer rate-limits.
 - Build: `python scripts/opendota/build.py . 7.42 <npc names>`. It writes `src/data/builds.json` and never overwrites existing builds unless you pass `--replace`.
 - The cache in `scripts/opendota/cache/` is gitignored and rebuilds itself.
-- Heroes mostly played in public games have too few pro games and no build yet: Lina, Wraith King, Legion Commander, Ogre Magi, Zeus and others.
+- Heroes mostly played in public games have too few pro games; they use pub builds (see Stack and layout).
 - dota2protracker.com shows a bot check to automated access. Do not try to get around it.
 
 ## Deploy
