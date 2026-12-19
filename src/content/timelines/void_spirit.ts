@@ -4,54 +4,59 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 const timeline: TimelinePhase[] = [
   {
     "title": "Resonant Pulse mid",
-    "goal": "Last hit, harass with Resonant Pulse, and win the rune fights.",
-    "loop": "Resonant Pulse the wave and the enemy mid; it gives you a shield. Aether Remnant pulls a hero who walks through it.",
+    "goal": "Win the mid lane with Resonant Pulse and Aether Remnant, and buy Power Treads (pros: about 9 minutes).",
+    "loop": "Last hit, Pulse when the enemy mid is close, and use Aether Remnant to pull them in when your trade is good.",
     "tips": [
-      "Power Treads (pros: about 9 minutes).",
-      "Astral Step at level 6 jumps you through heroes and back.",
-      "Dissimilate hides you and hits the area you pick."
+      "Resonant Pulse hurts enemies around you and gives you a shield.",
+      "Aether Remnant pulls a hero who walks into it toward the remnant.",
+      "Dissimilate lets you hide for a moment and hit one of several spots.",
+      "A Magic Wand is common early (pros: about 4 minutes)."
     ],
-    "avoid": "Using Astral Step forward with no charge left to get back.",
-    "ahead": "Rotate to side lanes with Aether Remnant and Astral Step.",
-    "behind": "Farm the wave and the camps near mid."
+    "avoid": "Using Astral Step to chase into their tower. You have no way out after that.",
+    "ahead": "Gank a side lane with Astral Step and Remnant after level 6, then come back for the mid wave.",
+    "behind": "Farm the wave under your tower and use Dissimilate to dodge their spells."
   },
   {
-    "title": "Mage Slayer and ganks",
-    "goal": "Mage Slayer (pros: about 15 minutes) to fight spell casters.",
-    "loop": "Farm, then Astral Step onto a lone hero, Aether Remnant to hold them, and Resonant Pulse.",
+    "title": "Mage Slayer ganks",
+    "goal": "Buy Mage Slayer (pros: about 15 minutes) and kill heroes on the side lanes with your full combo.",
+    "loop": "Smoke into a lane, place Aether Remnant in their path, Astral Step through them, Pulse, and finish with Dissimilate.",
     "tips": [
-      "Astral Step has charges; keep one to escape.",
-      "Dissimilate dodges spells and hurts heroes near you.",
-      "Gank with your team."
+      "Astral Step moves you through enemies, hits them, and slows them.",
+      "Mage Slayer lowers the spell damage of the hero you hit.",
+      "Dissimilate dodges many spells that are already flying at you.",
+      "Ward their jungle before you gank so you know who can help."
     ],
-    "avoid": "Diving into a group alone.",
-    "ahead": "Keep ganking with your team and take the tower after each kill.",
-    "behind": "Farm safely and join fights near your towers."
+    "avoid": "Going into a fight with no Astral Step charge left. It is your only quick way out.",
+    "ahead": "Take towers with your team after every won fight, and keep ganking the lane with the weakest heroes.",
+    "behind": "Farm safely near your towers and pick off heroes who walk alone, instead of joining their grouped fights."
   },
   {
-    "title": "Manta Style and fights",
-    "goal": "Manta Style (pros: about 26 minutes) to remove slows and survive.",
-    "loop": "Wait for the fight, Astral Step in, Aether Remnant the group, Dissimilate and Resonant Pulse.",
+    "title": "Manta Style fights",
+    "goal": "Buy Manta Style (pros: about 26 minutes) and fight with your team, killing their supports first.",
+    "loop": "Wait at the edge of the fight for their stuns, then Astral Step in, Remnant a support, and Pulse while you hit them.",
     "tips": [
-      "Aghanim's Scepter (pros: about 27 minutes) adds more power.",
-      "Hit their backline after their stuns are used.",
-      "Black King Bar (pros: about 32 minutes) keeps you safe."
+      "Manta Style removes many debuffs, such as slows and silences.",
+      "Kill their supports first; they hold the saves and stuns.",
+      "Ward around Roshan before your team goes there.",
+      "Dissimilate dodges their biggest spell if you time it."
     ],
-    "avoid": "Using all your Astral Steps to go in.",
+    "avoid": "Being the first hero they see in a fight. Wait until their stuns are used on someone else.",
     "ahead": "Take Roshan after a won fight and push high ground with the Aegis.",
-    "behind": "Defend high ground and catch heroes who climb the ramp."
+    "behind": "Fight only near your towers, and catch heroes who chase too far with Remnant."
   },
   {
-    "title": "Late game",
-    "goal": "Eye of Skadi (pros: about 35 minutes) to slow and survive.",
-    "loop": "Fight with your team, jump in, and kill their weakest hero.",
+    "title": "Late game assassin",
+    "goal": "Kill one key hero in every big fight with Eye of Skadi (pros: about 35 minutes) and your full combo.",
+    "loop": "Wait for their stuns, then jump on their carry or support with Astral Step, Remnant and Pulse, and get out with Dissimilate.",
     "tips": [
-      "Keep buyback gold.",
-      "Parasma (pros: about 40 minutes) adds more damage."
+      "Keep buyback gold in the late game.",
+      "Black King Bar and Parasma are common late items.",
+      "Dodge their biggest stun with Dissimilate as it flies at you.",
+      "Kill their supports first so their carry has no saves."
     ],
-    "avoid": "Getting caught with no Astral Step charges.",
-    "ahead": "End the game while their heroes are dead.",
-    "behind": "Defend your base and catch heroes who walk up first."
+    "avoid": "Being caught alone while farming. Their team will hunt you first in the late game.",
+    "ahead": "End the game while their heroes are dead, and use Astral Step to reach buybacks.",
+    "behind": "Defend your base and kill the first hero who walks up the ramp alone."
   }
 ];
 

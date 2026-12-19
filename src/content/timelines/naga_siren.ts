@@ -3,56 +3,60 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 // 0-10, 10-20, 20-30 and 30+ minutes
 const timeline: TimelinePhase[] = [
   {
-    "title": "Farm with images",
-    "goal": "Last hit every creep and stay safe. Naga is weak now and strong later.",
-    "loop": "Hit creeps, use Mirror Image to farm the wave and nearby camps, and Ensnare enemies who come close.",
+    "title": "Illusion lane",
+    "goal": "Farm the safe lane with Mirror Image illusions and keep yourself safe with Ensnare.",
+    "loop": "Last hit, send illusions to push the wave or farm the nearby camp, and Ensnare the hero who tries to gank you.",
     "tips": [
-      "Power Treads are the most common first item.",
-      "Images take extra damage; keep them on creeps.",
-      "Ensnare holds a hero in place."
+      "Mirror Image makes illusions that farm and push for you.",
+      "Ensnare roots a hero so they cannot move.",
+      "Rip Tide lowers armor of every enemy near you and your illusions.",
+      "Power Treads are the most common first boots in public games."
     ],
-    "avoid": "Fighting early. Farm and grow until you have items.",
-    "ahead": "Push the lane and farm their jungle with images.",
-    "behind": "Farm the jungle near your tower with images."
+    "avoid": "Using Mirror Image to fight heroes early. The illusions die fast before you have items.",
+    "ahead": "Push your wave with illusions and farm the nearby jungle camps between waves, so you are always earning gold.",
+    "behind": "Farm the wave under your tower with illusions and wait for Manta Style."
   },
   {
-    "title": "Manta Style farm",
-    "goal": "Manta Style for more images, stats and speed.",
-    "loop": "Send images to farm many camps and lanes at once, and join fights only near your towers.",
+    "title": "Manta Style and fast farm",
+    "goal": "Finish Manta Style, the most common big item, and farm the whole map with illusions.",
+    "loop": "Send illusions to farm lanes and camps, Rip Tide to clear waves, and push towers when you can.",
     "tips": [
-      "Rip Tide lowers armor around you and your images.",
-      "Song of the Siren stops a bad fight.",
-      "Heart of Tarrasque is common for health."
+      "Manta Style gives you two more illusions to farm and push with.",
+      "Rip Tide clears waves and camps fast with many illusions.",
+      "Song of the Siren puts all nearby enemies to sleep; use it to save your team.",
+      "Ward your jungle so you see ganks."
     ],
-    "avoid": "Using Song to start fights your team is not ready for.",
-    "ahead": "Push towers with images while you keep farming camps with the others.",
-    "behind": "Farm safely with images and use Song to save your team."
+    "avoid": "Farming without vision. Naga is weak when caught alone, and Song is your only escape.",
+    "ahead": "Push towers with illusions when their heroes are elsewhere, and take their jungle camps while they defend.",
+    "behind": "Farm safe camps near your towers, and use Song of the Siren to escape when they gank you."
   },
   {
-    "title": "Butterfly and Skadi",
-    "goal": "Butterfly and Eye of Skadi are common items to hit harder and survive.",
-    "loop": "Push lanes with images, and fight with Rip Tide and images when your team is ready.",
+    "title": "Song and fights",
+    "goal": "Use Song of the Siren to start or save fights, and buy Heart of Tarrasque or Butterfly, common items here.",
+    "loop": "Join fights with your illusions, Song when your team is in place, and Rip Tide the group as they wake up.",
     "tips": [
-      "Song lets your team get in place.",
-      "Send images to push other lanes.",
-      "Take Roshan with images."
+      "Song of the Siren puts every enemy near you to sleep for a few seconds.",
+      "Rip Tide lowers armor of every enemy hit, for your whole team.",
+      "Ward around Roshan before your team goes there.",
+      "Ensnare the carry who tries to run away low."
     ],
-    "avoid": "Using Song when your team needs to fight now.",
-    "ahead": "Take Roshan with your team, then push high ground with images in front.",
-    "behind": "Defend high ground and Song when they climb."
+    "avoid": "Casting Song when your team is already winning. Keep it to start a fight or to save your team.",
+    "ahead": "Take Roshan after a won fight and push high ground with illusions on the buildings.",
+    "behind": "Push far lanes with illusions so their team must split, and use Song to save your team when they are caught."
   },
   {
-    "title": "Late game carry",
-    "goal": "Naga is strongest now; push lanes and win fights with images.",
-    "loop": "Push with images, fight with your team, and keep Song for the big fight.",
+    "title": "Late game illusions",
+    "goal": "Push buildings with illusions and win big fights with Eye of Skadi and Butterfly, common late items.",
+    "loop": "Push the lanes they leave with illusions, join fights with your team, and keep Song ready to reset a bad fight.",
     "tips": [
-      "Keep buyback gold for the last fights.",
-      "Push buildings with images.",
-      "Avoid heroes who kill images fast."
+      "Keep buyback gold in the late game.",
+      "Eye of Skadi makes your illusions slow every hero they hit.",
+      "Song of the Siren can save your team from a lost fight.",
+      "Send illusions to push a far lane before every fight."
     ],
-    "avoid": "Getting caught alone in a side lane before the big fight.",
-    "ahead": "End the game while their heroes are dead.",
-    "behind": "Defend your base with Song on the ramp."
+    "avoid": "Fighting into heroes with big area damage. Your illusions die all at once.",
+    "ahead": "End the game while their heroes are dead, with illusions on every building.",
+    "behind": "Push far lanes with illusions to make them defend, and fight only when Song is ready."
   }
 ];
 

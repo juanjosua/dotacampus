@@ -3,55 +3,60 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 // 0-10, 10-20, 20-30 and 30+ minutes
 const timeline: TimelinePhase[] = [
   {
-    "title": "Dual Breath and Liquid Fire lane",
-    "goal": "Harass the enemy laners with Dual Breath and Liquid Fire, and keep your carry safe.",
-    "loop": "Dual Breath hits a cone of fire and ice; aim it at heroes behind their wave. Liquid Fire burns the hero you hit and slows their attacks.",
+    "title": "Dual Breath lane",
+    "goal": "Win the lane with Dual Breath and Ice Path, and set up kills for your carry.",
+    "loop": "Dual Breath both laners when they stand in line, Ice Path them when your carry can follow, and pull the small camp.",
     "tips": [
-      "Arcane Boots (pros: about 12 minutes).",
-      "Ice Path stuns everyone in a line after a short delay.",
-      "Liquid Fire also burns towers; hit towers with it."
+      "Dual Breath slows and burns every enemy in a cone.",
+      "Ice Path stuns every enemy it hits after a short delay.",
+      "Liquid Fire burns a building or hero and slows their attacks.",
+      "Boots of Speed are the first pro item on this role (pros: about 9 minutes)."
     ],
-    "avoid": "Missing Ice Path. Aim it where the hero will be, not where they are.",
-    "ahead": "Push the tower with Liquid Fire and rotate to mid.",
-    "behind": "Stay near your tower, ward, and keep your carry farming."
+    "avoid": "Using Ice Path on a hero who is walking freely. Aim it where they must stand still.",
+    "ahead": "Push their T1 with Liquid Fire on the tower, then rotate to mid with Ice Path.",
+    "behind": "Stay near your tower and keep Ice Path for the hero who dives your carry."
   },
   {
-    "title": "Macropyre and tower pushes",
-    "goal": "Wards around the map and Macropyre in every fight.",
-    "loop": "Ward before fights, Ice Path the group, and Macropyre where they stand; it burns the ground for a long time.",
+    "title": "Macropyre fights",
+    "goal": "Use Macropyre at level 6 to burn their team in fights, and push towers with Liquid Fire.",
+    "loop": "Join fights, Ice Path their group, cast Macropyre where they will stand, and Dual Breath them.",
     "tips": [
-      "Macropyre is strongest in narrow places such as ramps and jungle paths.",
-      "Liquid Fire takes towers fast; push with your team.",
-      "Dual Breath the group after Ice Path."
+      "Macropyre leaves fire on the ground that burns enemies who stand in it.",
+      "Liquid Fire on a tower makes it fall fast.",
+      "Ward the jungle so you push safely.",
+      "Force Staff saves you or an ally (pros: about 24 minutes)."
     ],
-    "avoid": "Casting Macropyre where enemies can walk out of it right away.",
-    "ahead": "Take towers with your team; Liquid Fire hits buildings hard.",
-    "behind": "Defend towers with Macropyre on the attackers."
+    "avoid": "Casting Macropyre where they can walk out at once. Ice Path them first.",
+    "ahead": "Take towers with Liquid Fire after every won fight; it makes towers fall much faster.",
+    "behind": "Defend towers with Macropyre on the ground they must walk through, and Ice Path them when they dive."
   },
   {
-    "title": "Force Staff and team fights",
-    "goal": "Force Staff (pros: about 24 minutes) to save yourself and allies.",
-    "loop": "Stand at the back, Ice Path the group, Macropyre, and Force Staff away from jumpers.",
+    "title": "Burn their team",
+    "goal": "Keep their team burning in every fight and save your cores with Force Staff and Glimmer Cape.",
+    "loop": "Stand behind your team, Ice Path the group, Macropyre the line they stand on, and save the ally they jump.",
     "tips": [
-      "Aether Lens (pros: about 27 minutes) gives more range.",
-      "Ward around Roshan.",
-      "Ice Path stops heroes who run."
+      "Aether Lens adds cast range so you stay safe.",
+      "Macropyre in a narrow place hurts the most.",
+      "Ward before Roshan and fight in narrow places.",
+      "Dual Breath slows heroes who try to run out of the fire."
     ],
-    "avoid": "Walking into fog alone to ward. One stun and you are dead before your team can help.",
-    "ahead": "Take Roshan and push high ground with Macropyre.",
-    "behind": "Defend high ground; Macropyre on the ramp burns everyone who climbs."
+    "avoid": "Standing in front of your team. Jakiro is slow and easy to catch.",
+    "ahead": "Take Roshan after a won fight and push high ground with Liquid Fire on their towers.",
+    "behind": "Fight only near your towers, where Macropyre covers the path they must walk to reach you."
   },
   {
-    "title": "Late game support",
-    "goal": "Solar Crest (pros: about 28 minutes) and Blink Dagger (about 35).",
-    "loop": "Ward, walk with your team, Ice Path and Macropyre the group.",
+    "title": "Late game fire",
+    "goal": "Land Ice Path and Macropyre in every big fight, and keep yourself alive behind your team.",
+    "loop": "Stay behind your team, Ice Path when they group, Macropyre where they fight, and save allies with Force Staff.",
     "tips": [
-      "Keep buyback gold.",
-      "Aghanim's Scepter (pros: about 39 minutes) makes Macropyre stronger."
+      "Keep buyback gold in the late game.",
+      "Aghanim's Scepter and Solar Crest are common late items.",
+      "Macropyre on their ramp when you push.",
+      "Liquid Fire still takes buildings down fast in the late game."
     ],
-    "avoid": "Dying first in a fight. Stay behind your team until the enemy shows where it will attack.",
-    "ahead": "End the game while their heroes are dead.",
-    "behind": "Defend your base with Macropyre on the ramp."
+    "avoid": "Dying first before you cast Ice Path. Stay behind your team until they commit.",
+    "ahead": "End the game while their heroes are dead, with Liquid Fire on their buildings.",
+    "behind": "Defend your base with Macropyre on the ramp and Ice Path the first group that walks up."
   }
 ];
 

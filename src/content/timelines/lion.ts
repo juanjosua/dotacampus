@@ -3,55 +3,60 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 // 0-10, 10-20, 20-30 and 30+ minutes
 const timeline: TimelinePhase[] = [
   {
-    "title": "Earth Spike and Hex lane",
-    "goal": "Stun with Earth Spike, Hex a hero who dives, and set up kills for your carry.",
-    "loop": "Earth Spike a hero in a line with creeps, then Hex them so your carry can hit. Mana Drain gives you mana from enemies.",
+    "title": "Earth Spike lane",
+    "goal": "Help your carry win the lane with Earth Spike and Hex, and buy Tranquil Boots (pros: about 7 minutes).",
+    "loop": "Earth Spike the enemy laners when they stand in line, Hex the one who dives your carry, and pull the small camp.",
     "tips": [
-      "Tranquil Boots (pros: about 7 minutes).",
-      "Finger of Death at level 6 kills low heroes.",
-      "Mana Drain can also break illusions."
+      "Earth Spike stuns every enemy in a line.",
+      "Hex turns a hero into a critter that cannot cast or attack.",
+      "Mana Drain takes mana from an enemy and gives it to you.",
+      "A Magic Wand is common early (pros: about 7 minutes)."
     ],
-    "avoid": "Using all your mana on harass and having none for Hex.",
-    "ahead": "Rotate to mid with Earth Spike and Hex.",
-    "behind": "Stay near your tower, ward, and keep your carry farming."
+    "avoid": "Using Earth Spike and Hex on the same hero at once. Chain them, one after the other.",
+    "ahead": "Rotate to mid at level 6 and kill their mid with Spike, Hex and Finger of Death.",
+    "behind": "Stay near your tower and keep Hex for the hero who dives your carry."
   },
   {
-    "title": "Blink Dagger and ganks",
-    "goal": "Blink Dagger (pros: about 19 minutes) to catch heroes.",
-    "loop": "Smoke with your team, blink onto a hero, Hex, Earth Spike, and Finger of Death.",
+    "title": "Blink Dagger and Finger",
+    "goal": "Buy Blink Dagger (pros: about 19 minutes) and kill heroes with Hex and Finger of Death.",
+    "loop": "Smoke with your team, Blink onto a hero, Hex them, Spike them, and Finger them to finish.",
     "tips": [
-      "Hex stops a hero from casting.",
-      "Finger of Death grows with every kill.",
-      "Ward the enemy jungle."
+      "Finger of Death deals huge damage to one hero.",
+      "Blink in from the fog so they cannot react.",
+      "Ward their jungle before you smoke so you can find a target.",
+      "Mana Drain refills your mana between fights."
     ],
-    "avoid": "Blinking in alone. Your spells set up kills; your team must be there to finish them.",
-    "ahead": "Keep ganking with your team and take the tower after each kill.",
-    "behind": "Defend towers and Hex the hero who dives."
+    "avoid": "Blinking in on a hero who has a save from their support. Wait for it to be used.",
+    "ahead": "Take towers with your team after every won fight, and keep ganking lanes with Smoke.",
+    "behind": "Defend towers with your team and Hex the first hero who dives under them, so your team can kill them."
   },
   {
-    "title": "Glimmer Cape and fights",
-    "goal": "Glimmer Cape (pros: about 28 minutes) to stay alive.",
-    "loop": "Stand back, blink in when the fight starts, Hex their key hero, and Earth Spike the group.",
+    "title": "Disable in fights",
+    "goal": "Disable their key hero in every fight, and stay alive with Glimmer Cape or Force Staff, common items here.",
+    "loop": "Stand behind your team, Spike the group, Hex their carry, and Finger the hero who is low.",
     "tips": [
-      "Force Staff (pros: about 29 minutes) saves an ally.",
-      "Ward around Roshan.",
-      "Finger of Death a low hero."
+      "Glimmer Cape saves an ally or yourself from magic damage.",
+      "Force Staff moves you out of danger.",
+      "Ward before Roshan and fight in narrow places.",
+      "Hex their carry when their Black King Bar has ended."
     ],
-    "avoid": "Walking into fog alone to ward. One stun and you are dead before your team can help.",
-    "ahead": "Take Roshan with your team and push high ground with the Aegis.",
-    "behind": "Defend high ground and Hex the hero who climbs."
+    "avoid": "Standing in front of your team. Lion has low health and dies fast.",
+    "ahead": "Take Roshan after a won fight and push high ground with the Aegis.",
+    "behind": "Fight only near your towers and Hex the first hero who comes up."
   },
   {
     "title": "Late game support",
-    "goal": "Aether Lens (pros: about 31 minutes) for more range.",
-    "loop": "Ward, walk with your team, and Hex their carry.",
+    "goal": "Keep Hex and Spike for their carry in every big fight and stay alive until the fight starts.",
+    "loop": "Stand behind your team, wait for their carry to jump, then Hex them and Spike the group.",
     "tips": [
-      "Keep buyback gold.",
-      "Aghanim's Shard (pros: about 31 minutes) gives more power."
+      "Keep buyback gold in the late game.",
+      "Aether Lens and Eul's Scepter are common late items.",
+      "Hex their carry before they hit your team.",
+      "Finger the hero who runs away low."
     ],
-    "avoid": "Dying first in a fight. Stay behind your team until the enemy shows where it will attack.",
-    "ahead": "End the game while their heroes are dead.",
-    "behind": "Defend your base, keep wards near the ramp, and wait for them to make a mistake."
+    "avoid": "Dying first before you use your disables. Their team will try to kill you first.",
+    "ahead": "End the game while their heroes are dead, with Hex ready for their buybacks.",
+    "behind": "Defend your base and Hex the first hero who walks up the ramp."
   }
 ];
 

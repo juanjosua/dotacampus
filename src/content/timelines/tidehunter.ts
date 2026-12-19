@@ -3,55 +3,60 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 // 0-10, 10-20, 20-30 and 30+ minutes
 const timeline: TimelinePhase[] = [
   {
-    "title": "Gush and Anchor Smash offlane",
-    "goal": "Take experience, harass with Gush and Anchor Smash, and stay alive with Kraken Shell.",
-    "loop": "Gush the enemy hero to slow and lower armor, then Anchor Smash them and the wave together.",
+    "title": "Tanky offlane",
+    "goal": "Survive the offlane with Kraken Shell, keep the enemy carry's farm low with Gush, and buy Phase Boots (pros: about 8 minutes).",
+    "loop": "Hit the enemy carry when they walk up for creeps, Gush them when your support can follow, and Anchor Smash the wave to take experience.",
     "tips": [
-      "Phase Boots (pros: about 8 minutes).",
-      "Kraken Shell blocks damage and removes debuffs when you take enough damage.",
-      "Ravage at level 6 stuns everyone around you."
+      "Kraken Shell blocks damage from every attack and removes debuffs after you take enough damage.",
+      "Gush slows and lowers armor, so your support's hits land harder.",
+      "Anchor Smash also lowers the damage of every enemy it hits.",
+      "A Magic Wand is common early (pros: about 4 minutes)."
     ],
-    "avoid": "Using Anchor Smash only on creeps. Hit heroes with it too.",
-    "ahead": "Kill the enemy support with Gush and Anchor Smash.",
-    "behind": "Farm the camps near your lane and stay alive."
+    "avoid": "Using Gush only to farm creeps. It is your slow for kills and for running away.",
+    "ahead": "Push their T1 with your support and take the enemy jungle camps with Anchor Smash.",
+    "behind": "Stay near the wave for experience, block harass with Kraken Shell, and wait for level 6 and Ravage."
   },
   {
-    "title": "Blink Dagger and Ravage",
-    "goal": "Blink Dagger (pros: about 21 minutes) for your first big Ravage.",
-    "loop": "Wait in fog, blink into the enemy group, Ravage, and Anchor Smash them.",
+    "title": "Ravage and Blink Dagger",
+    "goal": "Buy Blink Dagger (pros: about 21 minutes) and land Ravage on as many heroes as you can.",
+    "loop": "Hide near the fight, blink into the middle of their team, Ravage, and follow with Gush and Anchor Smash.",
     "tips": [
-      "Ravage hits everyone in a big circle around you.",
-      "Aghanim's Scepter (pros: about 22 minutes) gives more power.",
-      "Tell your team before you blink."
+      "Ravage stuns every enemy around you in a large circle.",
+      "Consecrated Wraps is a common item before Blink (pros: about 14 minutes).",
+      "Aghanim's Scepter often comes right after Blink (pros: about 22 minutes).",
+      "Ward the jungle so you know where they group."
     ],
-    "avoid": "Blinking in on one hero. Ravage is worth the most on three or more.",
-    "ahead": "Smoke with your team and catch them in their jungle.",
-    "behind": "Farm safely and save Ravage to defend a tower."
+    "avoid": "Using Ravage on one or two heroes when their whole team is coming. Save it for the big fight.",
+    "ahead": "Take towers with your team after every won fight, and Ravage the defenders who stand together.",
+    "behind": "Defend towers and Ravage them when they group to dive under the building."
   },
   {
-    "title": "Big Ravages",
-    "goal": "Shiva's Guard (pros: about 34 minutes) for more fighting power.",
-    "loop": "Hide near the fight, blink in when they group, Ravage, and Anchor Smash.",
+    "title": "Fight leader",
+    "goal": "Start every big fight with Blink and Ravage, and stay in the fight with Kraken Shell and Anchor Smash.",
+    "loop": "Smoke with your team, Blink in, Ravage the group, Anchor Smash to lower their damage, and Gush their carry.",
     "tips": [
-      "Fight near Roshan; enemies stand close.",
-      "Kraken Shell keeps you alive in the middle.",
-      "Gush their carry to slow them."
+      "Anchor Smash makes their whole team hit softer.",
+      "Kraken Shell removes many debuffs on its own.",
+      "Ward before Roshan and fight in narrow places.",
+      "Let them use their big spells before you blink in."
     ],
-    "avoid": "Showing yourself before the fight. If they see you, they spread out and your big spell catches only one hero.",
+    "avoid": "Blinking in before your team is in range. Ravage stuns are wasted if nobody hits them.",
     "ahead": "Take Roshan after a won fight and push high ground with the Aegis.",
-    "behind": "Defend high ground and Ravage them on the ramp."
+    "behind": "Fight only near your towers, where Ravage catches heroes who walk up together."
   },
   {
-    "title": "Late game control",
-    "goal": "Refresher Orb (pros: about 44 minutes) for a second Ravage.",
-    "loop": "Walk with your team, hide, and Ravage their group.",
+    "title": "Late game Ravage",
+    "goal": "Land Ravage in every big fight and tank damage with Shiva's Guard (pros: about 34 minutes) or Refresher Orb.",
+    "loop": "Stay hidden until they group, Blink in, Ravage, and keep Anchor Smash on them while your team kills.",
     "tips": [
-      "Keep buyback gold.",
-      "Black King Bar (pros: about 36 minutes) keeps you safe."
+      "Keep buyback gold in the late game.",
+      "Refresher Orb gives you a second Ravage in one fight.",
+      "Shiva's Guard slows their attacks and adds armor.",
+      "Ravage their carry when their Black King Bar has ended."
     ],
-    "avoid": "Using Ravage on a split enemy.",
-    "ahead": "End the game while their heroes are dead.",
-    "behind": "Defend your base and Ravage them on the ramp."
+    "avoid": "Using Ravage first to start a fight when their Black King Bars are ready. Bait them out first.",
+    "ahead": "End the game while their heroes are dead, with Ravage ready for their buybacks.",
+    "behind": "Defend your base and Ravage them on the ramp when they walk up together."
   }
 ];
 
