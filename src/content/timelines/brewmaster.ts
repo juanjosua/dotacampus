@@ -4,54 +4,59 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 const timeline: TimelinePhase[] = [
   {
     "title": "Thunder Clap offlane",
-    "goal": "Survive, take experience, and win short trades with Thunder Clap and Cinder Brew.",
-    "loop": "Cinder Brew the enemy and the wave, then Thunder Clap to slow and hurt them. Drunken Brawler makes you dodge and hit hard.",
+    "goal": "Survive the offlane with Thunder Clap and Drunken Brawler, and buy Phase Boots (pros: about 8 minutes).",
+    "loop": "Hit the enemy laners when they walk up, Thunder Clap them when they stand close, and stay near the wave for experience.",
     "tips": [
-      "Phase Boots (pros: about 8 minutes).",
-      "Cinder Brew makes enemies take fire damage from your spells.",
-      "Primal Split at level 6 splits you into three spirits; it is your big fight spell."
+      "Thunder Clap hurts and slows enemies around you.",
+      "Cinder Brew slows enemies and burns them if you hit them with a spell.",
+      "Drunken Brawler gives you dodge or critical hits, depending on the stance.",
+      "A Magic Wand is common early (pros: about 6 minutes)."
     ],
-    "avoid": "Using Thunder Clap on creeps alone. Keep it for heroes.",
-    "ahead": "Kill the enemy support with Clap and Brew.",
-    "behind": "Farm the camps near your lane and stay alive."
+    "avoid": "Fighting early without Primal Split. Brewmaster is much weaker before level 6.",
+    "ahead": "Push their T1 with your support and take their jungle camps while their carry is in lane.",
+    "behind": "Stay near the wave for experience, Thunder Clap from close, and wait for level 6 and Primal Split."
   },
   {
     "title": "Hand of Midas and Primal Split",
-    "goal": "Hand of Midas (pros: about 13 minutes) for fast levels and gold.",
-    "loop": "Farm, then join fights with Primal Split: the earth spirit stuns, the storm spirit cyclones, and the fire spirit hits.",
+    "goal": "Buy Hand of Midas (pros: about 13 minutes) and Aghanim's Scepter (pros: about 21 minutes), and fight with Primal Split.",
+    "loop": "Join fights near you, Primal Split, stun their key hero with Hurl Boulder, and Cyclone their carry out of the fight.",
     "tips": [
-      "Each spirit has its own spells; practice using them.",
-      "Primal Split makes you hard to kill; the spirits must all die.",
-      "Aghanim's Scepter (pros: about 21 minutes) gives more power."
+      "Primal Split turns you into several spirits, each with its own skills.",
+      "The Earth spirit can stun a hero with Hurl Boulder.",
+      "Ward their jungle before you gank so you can find a target.",
+      "The Storm spirit can Cyclone a hero so they cannot fight."
     ],
-    "avoid": "Using Primal Split when the enemy can just run away.",
-    "ahead": "Take towers with your team while the enemy is weaker than you.",
-    "behind": "Farm safely and save Primal Split to defend."
+    "avoid": "Splitting before their stuns are used. Your spirits die fast when they focus them one by one.",
+    "ahead": "Take towers with your team after every won fight, and keep joining fights with Primal Split ready.",
+    "behind": "Defend towers with your team and Split when they dive, so they fight your spirits under the tower."
   },
   {
     "title": "Blink Dagger and big splits",
-    "goal": "Blink Dagger (pros: about 25 minutes) to start fights.",
-    "loop": "Blink in, Thunder Clap, Cinder Brew, then Primal Split and use each spirit's spells.",
+    "goal": "Buy Blink Dagger (pros: about 25 minutes) and start fights with Thunder Clap and Primal Split.",
+    "loop": "Blink into their team, Thunder Clap, Primal Split, and use each spirit's skills on their key heroes.",
     "tips": [
-      "Clap first; your spirits keep the debuffs going.",
-      "Use the storm spirit's cyclone on their carry.",
-      "Use the earth spirit's stun on a key hero."
+      "Blink lets you start the fight before they can run.",
+      "Cyclone their carry so your team can kill the others first.",
+      "Ward around Roshan before your team goes there.",
+      "Hurl Boulder their support before they use their saves."
     ],
-    "avoid": "Blinking in without your team close.",
+    "avoid": "Blinking in before your team is ready to follow. Your spirits cannot win the fight alone.",
     "ahead": "Take Roshan after a won fight and push high ground with the Aegis.",
-    "behind": "Defend high ground with Primal Split."
+    "behind": "Fight only near your towers and Split when they walk up together."
   },
   {
     "title": "Late game control",
-    "goal": "Assault Cuirass (pros: about 34 minutes) for more armor for your team.",
-    "loop": "Walk with your team, blink in, and Primal Split their group.",
+    "goal": "Control big fights with Primal Split, and buy Assault Cuirass (pros: about 34 minutes) or Refresher Orb.",
+    "loop": "Stay near your team, Blink in when they group, Primal Split, and Cyclone their carry out of the fight.",
     "tips": [
-      "Keep buyback gold.",
-      "Refresher Orb (pros: about 40 minutes) gives a second Primal Split."
+      "Keep buyback gold in the late game.",
+      "Refresher Orb gives you a second Primal Split in one fight.",
+      "Cyclone their carry when they jump on your team.",
+      "Black King Bar and Aeon Disk are common late items."
     ],
-    "avoid": "Showing yourself before the fight. If they see you, they spread out and your big spell catches only one hero.",
-    "ahead": "End the game while their heroes are dead.",
-    "behind": "Defend your base and Primal Split them on the ramp."
+    "avoid": "Dying first before you cast Primal Split. Wait for their stuns to land on someone else.",
+    "ahead": "End the game while their heroes are dead, with Primal Split ready for their buybacks.",
+    "behind": "Defend your base and Split when they walk up the ramp together."
   }
 ];
 

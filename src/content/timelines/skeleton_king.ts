@@ -4,54 +4,59 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 const timeline: TimelinePhase[] = [
   {
     "title": "Stun and farm the lane",
-    "goal": "Last hit well and use Wraithfire Blast to stop an enemy who trades with you.",
-    "loop": "Hit creeps and stun a hero who comes close, then hit them while they are slowed.",
+    "goal": "Farm the safe lane, stun the enemy laner with Wraithfire Blast, and buy Phase Boots, a common first item here.",
+    "loop": "Last hit, Wraithfire Blast the enemy laner who walks up, and hit them while they are stunned.",
     "tips": [
-      "Mortal Strike gives critical hits; long trades favour you.",
-      "Vampiric Spirit makes skeletons when creeps die near you; they push and fight.",
-      "Keep mana for Reincarnation once you have it at level 6."
+      "Wraithfire Blast stuns a hero and burns them.",
+      "Vampiric Spirit heals you from your hits.",
+      "Mortal Strike gives you big critical hits.",
+      "Armlet of Mordiggian is a common early item."
     ],
-    "avoid": "Using your mana on stuns and having none left for Reincarnation.",
-    "ahead": "Push the lane and take the tower with your skeletons.",
-    "behind": "Farm the jungle near your tower and wait for your first item."
+    "avoid": "Fighting early without Reincarnation. Your second life only comes at level 6.",
+    "ahead": "Push your wave and farm the nearby camps, then look for kills with Wraithfire Blast.",
+    "behind": "Farm the wave under your tower and wait for level 6 and Reincarnation."
   },
   {
     "title": "Farm and join fights",
-    "goal": "Your first big item to farm fast and fight with your team.",
-    "loop": "Farm lanes and camps, then walk to fights with Reincarnation ready.",
+    "goal": "Farm fast with Radiance or Desolator, common items here, and join fights with your second life ready.",
+    "loop": "Farm lanes and camps, join fights near you, and stun their key hero with Wraithfire Blast.",
     "tips": [
-      "Reincarnation brings you back to life; play to make them use spells on you.",
-      "Stun the enemy carry or the hero who would run.",
-      "Skeletons push lanes for you while you farm."
+      "Reincarnation brings you back to life once when you die.",
+      "Blink Dagger helps you reach their key hero.",
+      "Ward the jungle so you see their movement.",
+      "Keep enough mana for Reincarnation before every fight."
     ],
-    "avoid": "Fighting when Reincarnation is on cooldown.",
-    "ahead": "Fight at towers with your team.",
-    "behind": "Farm safely and wait for your next item."
+    "avoid": "Dying with no mana for Reincarnation. It needs mana to work, so watch your mana bar.",
+    "ahead": "Take towers with your team after every won fight, and farm their jungle while they defend.",
+    "behind": "Farm safe camps near your towers and wait for your items before you fight."
   },
   {
     "title": "Front line in fights",
-    "goal": "Stay in the fight longer than anyone and make the enemy kill you twice.",
-    "loop": "Walk in first, stun a key hero, hit them with critical hits, and come back with Reincarnation.",
+    "goal": "Stand in front of your team, stun their carry, and take their spells with your two lives.",
+    "loop": "Blink in, Wraithfire Blast their carry, hit them hard, and come back with Reincarnation if they kill you.",
     "tips": [
-      "Blink Dagger lets you start fights on the backline.",
-      "Black King Bar keeps you hitting through stuns.",
-      "Your skeletons help take Roshan fast."
+      "Blade Mail sends damage back to their team.",
+      "Their team must kill you twice, which wastes their spells.",
+      "Ward around Roshan before your team goes there.",
+      "Harpoon pulls you to a hero who runs."
     ],
-    "avoid": "Walking into a fight without mana for Reincarnation.",
-    "ahead": "Take Roshan and push with two lives.",
-    "behind": "Defend high ground; they must kill you twice."
+    "avoid": "Fighting with Reincarnation on cooldown. Wait for it before you take a big fight.",
+    "ahead": "Take Roshan after a won fight and push high ground with the Aegis.",
+    "behind": "Fight only near your towers and stun the first hero who walks up."
   },
   {
     "title": "Late game with two lives",
-    "goal": "Keep mana for Reincarnation and push buildings with your team.",
-    "loop": "Fight first, let them use their spells on you, and come back to win the fight.",
+    "goal": "Win the late game with Assault Cuirass or Black King Bar, common late items, and your two lives.",
+    "loop": "Stand in front of your team, stun their carry, and keep hitting them with Mortal Strike.",
     "tips": [
-      "Keep buyback gold too; Reincarnation is not enough late.",
-      "Hit buildings after fights; your skeletons help."
+      "Keep buyback gold in the late game.",
+      "Reincarnation and the Aegis give you three lives.",
+      "Stun their carry before they hit your team.",
+      "Bloodthorn and Nullifier are common late items."
     ],
-    "avoid": "Getting caught alone when Reincarnation is on cooldown.",
-    "ahead": "End the game with Aegis and Reincarnation together.",
-    "behind": "Defend high ground and turn the fight with two lives."
+    "avoid": "Fighting late with Reincarnation on cooldown. Your team needs your second life to win.",
+    "ahead": "End the game while their heroes are dead, with Reincarnation ready if they buy back.",
+    "behind": "Defend your base and stun the first hero who walks up the ramp."
   }
 ];
 

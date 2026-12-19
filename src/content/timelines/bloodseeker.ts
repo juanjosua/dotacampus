@@ -4,55 +4,59 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 const timeline: TimelinePhase[] = [
   {
     "title": "Thirst and aggressive lane",
-    "goal": "Win the lane with Bloodrage and keep your health high with Blood Rite.",
-    "loop": "Bloodrage yourself, last hit, and hit the enemy when they come to fight. Killing creeps heals you.",
+    "goal": "Win the safe lane with Bloodrage and Thirst, and buy Phase Boots (pros: about 6 minutes).",
+    "loop": "Last hit, hit the enemy laner with Bloodrage on, and chase them when their health is low.",
     "tips": [
-      "Blood Rite silences and damages; place it where the enemy stands.",
-      "Thirst makes you fast when enemies are low on health.",
-      "Pros buy Phase Boots at about 6 minutes."
+      "Bloodrage makes you attack faster and hit harder, but hurts you a little.",
+      "Thirst makes you faster when enemies are low on health.",
+      "Blood Rite silences enemies in an area after a delay.",
+      "A Wraith Band is common early (pros: about 2 minutes)."
     ],
-    "avoid": "Bloodraging an enemy you cannot beat. It makes them stronger.",
-    "ahead": "Rotate to mid with Rupture when you have Thirst vision.",
-    "behind": "Farm the jungle near your lane and wait for Maelstrom."
+    "avoid": "Chasing heroes past the river early. Their support can stun you and turn the fight.",
+    "ahead": "Push your wave and farm the nearby camps, then look for kills with Rupture.",
+    "behind": "Farm the wave under your tower and wait for Maelstrom before you fight."
   },
   {
     "title": "Maelstrom and ganks",
-    "goal": "Maelstrom (pros: about 13 minutes) for fast farm, then hunt low heroes.",
-    "loop": "Farm lanes and camps with Maelstrom. When Thirst shows a low enemy, run to them and Rupture.",
+    "goal": "Finish Maelstrom (pros: about 13 minutes) and Mjollnir (pros: about 19 minutes), and gank low heroes.",
+    "loop": "Farm lanes and camps, find a hero with low health, and Rupture them so they cannot run.",
     "tips": [
-      "Rupture hurts a hero who moves; make them run.",
-      "Mjollnir (about 19 minutes) makes your farm and fights much faster.",
-      "Farm near the side lanes where enemies walk alone."
+      "Rupture hurts a hero more the farther they move.",
+      "Thirst shows you heroes with low health.",
+      "Ward their jungle before you gank so you can find a target.",
+      "Blood Rite silences heroes who try to escape."
     ],
-    "avoid": "Chasing a low hero into the enemy team.",
-    "ahead": "Gank side lanes with Rupture and take the towers after.",
-    "behind": "Farm safely and join fights near your towers."
+    "avoid": "Rupturing a hero who will not move. Rupture is best on heroes who must run.",
+    "ahead": "Take towers with your team after every won fight, and keep catching low heroes.",
+    "behind": "Farm safe camps near your towers and catch heroes who walk too far."
   },
   {
     "title": "Black King Bar and team fights",
-    "goal": "Black King Bar (pros: about 25 minutes) to hit freely in fights.",
-    "loop": "Wait for the fight to start, Rupture their carry or the hero who must run, then hit the lowest heroes.",
+    "goal": "Buy Black King Bar (pros: about 25 minutes) and join fights to kill heroes who run.",
+    "loop": "Wait for their stuns, join the fight with Black King Bar, Rupture their key hero, and chase low heroes.",
     "tips": [
-      "Blood Rite the place where enemies must walk through.",
-      "Bloodrage heals you when you kill a hero.",
-      "Aghanim's Shard gives more Blood Rite damage."
+      "Black King Bar stops their stuns while you hit.",
+      "Rupture their carry so they cannot run.",
+      "Ward around Roshan before your team goes there.",
+      "Blood Rite silences their group when they stand together."
     ],
-    "avoid": "Rupturing a hero who can just stand still and hit you.",
-    "ahead": "Take Roshan and push high ground with your team.",
-    "behind": "Defend towers and look for a Rupture on their carry."
+    "avoid": "Being the first hero in a fight. Let their stuns land on someone else first.",
+    "ahead": "Take Roshan after a won fight and push high ground with the Aegis.",
+    "behind": "Fight only near your towers and catch heroes who chase too far."
   },
   {
     "title": "Chase and finish",
-    "goal": "Manta Style or Skadi (pros: about 26-36 minutes) to stay alive longer.",
-    "loop": "Fight with your team, kill low heroes and chase those who run.",
+    "goal": "Win the late game by chasing and killing heroes, and buy Eye of Skadi or Butterfly, common late items.",
+    "loop": "Stay near your team, Rupture their key hero, and chase the ones who try to run.",
     "tips": [
-      "Blink Dagger helps you reach the backline.",
-      "Butterfly makes you dodge attacks from carries.",
-      "Keep buyback gold."
+      "Keep buyback gold in the late game.",
+      "Aghanim's Shard (pros: about 29 minutes) is a common late item.",
+      "Thirst makes you faster when enemies are low.",
+      "Rupture hurts heroes who run, so most of them must stop."
     ],
-    "avoid": "Being first into fights without your team.",
-    "ahead": "End the game while they are dead.",
-    "behind": "Defend high ground and Rupture the carry who climbs it."
+    "avoid": "Being caught alone without Black King Bar ready. Their stuns stop your chase.",
+    "ahead": "End the game while their heroes are dead, and chase the ones who buy back.",
+    "behind": "Defend your base and catch the first hero who walks up the ramp alone."
   }
 ];
 

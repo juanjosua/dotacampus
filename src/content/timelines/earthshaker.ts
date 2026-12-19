@@ -4,54 +4,59 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 const timeline: TimelinePhase[] = [
   {
     "title": "Fissure and roaming",
-    "goal": "Help your lane win with Fissure, then roam to mid and the other side lane.",
-    "loop": "Fissure blocks a hero's path and stuns them; Enchant Totem makes your next hit very strong. Aftershock stuns everyone near you each time you cast a spell.",
+    "goal": "Help your lane with Fissure and Enchant Totem, and roam to other lanes for kills.",
+    "loop": "Fissure the enemy laners when your carry can follow, block their escape path, and pull the small camp.",
     "tips": [
-      "Soul Ring (pros: about 7 minutes) gives you mana for more spells.",
-      "Fissure can block a hero against a wall; they cannot escape.",
-      "Echo Slam at level 6 hurts more for each enemy unit near you."
+      "Fissure stuns enemies in a line and makes a wall that blocks their path.",
+      "Enchant Totem makes your next hit much stronger.",
+      "Aftershock stuns enemies near you every time you cast a spell.",
+      "A Magic Wand is common early (pros: about 6 minutes)."
     ],
-    "avoid": "Using Fissure badly and blocking your own team.",
-    "ahead": "Roam to mid and kill the enemy mid with Fissure and Totem.",
-    "behind": "Stay near your lane, ward, and keep your carry farming."
+    "avoid": "Using Fissure to block your own team. Aim it so only their heroes are stuck.",
+    "ahead": "Rotate to mid at level 6 and gank with Fissure and Echo Slam.",
+    "behind": "Stay near your tower and Fissure the hero who dives your carry."
   },
   {
     "title": "Blink Dagger and Echo Slam",
-    "goal": "Blink Dagger (pros: about 12 minutes) for your first big Echo Slam.",
-    "loop": "Wait in fog, blink into the enemy group, Echo Slam, then Enchant Totem and Fissure.",
+    "goal": "Buy Blink Dagger and start fights with Echo Slam when their team stands close.",
+    "loop": "Smoke with your team, Blink into their group, Echo Slam, and Fissure the heroes who try to run.",
     "tips": [
-      "Echo Slam hits harder the more enemies are near you.",
-      "Aftershock stuns after each spell; cast many spells in a row.",
-      "Tell your team before you blink."
+      "Echo Slam does more damage for every enemy near you.",
+      "Blink in from the fog so they cannot react.",
+      "Ward their jungle before you gank so you can find a target.",
+      "Enchant Totem after Echo Slam triggers Aftershock and stuns them again."
     ],
-    "avoid": "Blinking in on one hero. Echo Slam is worth the most on three or more.",
-    "ahead": "Smoke with your team and catch them in their jungle.",
-    "behind": "Farm safely and save Echo Slam to defend a tower."
+    "avoid": "Echo Slamming one hero when their team is far. Wait for a group.",
+    "ahead": "Take towers with your team after every won fight, and keep catching heroes with Blink.",
+    "behind": "Defend towers with your team and Echo Slam the divers under your tower."
   },
   {
     "title": "Big Echo Slams",
-    "goal": "Aghanim's Scepter (pros: about 23 minutes) lets Enchant Totem jump you into the fight.",
-    "loop": "Hide near the fight, blink in when they group, Echo Slam, and Fissure the heroes who run.",
+    "goal": "Buy Aghanim's Shard or Aghanim's Scepter, common items here, and land big Echo Slams.",
+    "loop": "Hide in the fog near their team, Blink in, Echo Slam, and Fissure the heroes who escape.",
     "tips": [
-      "Black King Bar (pros: about 29 minutes) keeps you safe.",
-      "Fight near Roshan; enemies stand close.",
-      "Enemy illusions and summons make Echo Slam stronger."
+      "Creeps and illusions near them make Echo Slam stronger.",
+      "Aftershock stuns enemies near you every time you cast a spell.",
+      "Ward around Roshan before your team goes there.",
+      "Let their supports use their spells first."
     ],
-    "avoid": "Showing yourself before the fight. If they see you, they spread out and your big spell catches only one hero.",
+    "avoid": "Blinking in before your team is in range. Your stuns end before they arrive.",
     "ahead": "Take Roshan after a won fight and push high ground with the Aegis.",
-    "behind": "Defend high ground and Echo Slam them on the ramp."
+    "behind": "Fight only near your towers and Echo Slam the group that walks up together."
   },
   {
     "title": "Late game initiator",
-    "goal": "Octarine Core (pros: about 35 minutes) for more spells.",
-    "loop": "Walk with your team, hide, and Echo Slam their group.",
+    "goal": "Start every big fight with Blink and Echo Slam, and buy Black King Bar, a common late item.",
+    "loop": "Stay hidden until they group, Blink in, Echo Slam, and stun them again with Aftershock and Fissure.",
     "tips": [
-      "Keep buyback gold.",
-      "Fissure blocks their escape."
+      "Keep buyback gold in the late game.",
+      "Black King Bar lets you Blink in through their stuns.",
+      "Echo Slam their group on the high-ground ramp when they defend.",
+      "Fissure blocks their escape after Echo Slam."
     ],
-    "avoid": "Using Echo Slam on a split enemy.",
-    "ahead": "End the game while their heroes are dead.",
-    "behind": "Defend your base and Echo Slam them on the ramp."
+    "avoid": "Dying first before you cast Echo Slam. Stay hidden until they commit.",
+    "ahead": "End the game while their heroes are dead, with Echo Slam ready for their buybacks.",
+    "behind": "Defend your base and Echo Slam them on the ramp when they walk up together."
   }
 ];
 
