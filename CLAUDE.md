@@ -93,6 +93,7 @@ Hero pages have a "Game timeline" section (`src/components/TimelinePanel.tsx` on
   python timeline.py ../.. 7.42 <npc...>
   ```
   The `lane_pos` to map fit is in `timeline.py`. Re-check it on a new map render.
+  The numbers come from pro matches only, and `timeline.py` needs at least 5 games, so 55 heroes have none (the page says so). Public matches on the explorer have no per-minute data.
 - The written plan is in `src/content/timelines/<id>.ts`. It is optional; the page says when one is missing.
   - Write a spec with `TIMELINES = {id: [4 phases]}`. Each phase has: title, goal, loop, tips (1–4), avoid, ahead, behind.
   - Run `python scripts/timeline-gen.py spec.py`, then `python scripts/hero-index.py`, then translate as above.
@@ -111,6 +112,7 @@ Hero pages have a "Game timeline" section (`src/components/TimelinePanel.tsx` on
 ## Matchup stats
 
 - `python scripts/opendota/matchups.py . 7.42 <YYYY-MM-DD patch date> [first match id]` builds `src/data/matchups.json` from Divine+ public matches in 5M-id chunks. It sleeps through OpenDota 429s, which can last hours (the limit looks daily), so run it in the background.
+- Each 5M-id chunk is cached in `scripts/opendota/cache/mu_*.json`. A chunk the explorer rejects with HTTP 400 is split in half, down to 250k ids. `matchups.json` is rewritten after every chunk, so a run that stalls still leaves usable data.
 - `src/components/MatchupStats.tsx` shows best/worst matchups and best allies on the hero page. It hides itself until the file has at least 10000 games.
 
 ## Deploy
