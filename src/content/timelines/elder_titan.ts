@@ -12,7 +12,7 @@ const timeline: TimelinePhase[] = [
       "Natural Order lowers enemy armor around you."
     ],
     "avoid": "Channeling Echo Stomp in front of enemy stuns. It can be stopped.",
-    "ahead": "Rotate to mid with Echo Stomp.",
+    "ahead": "Rotate to mid with Echo Stomp and Astral Spirit to kill the enemy mid.",
     "behind": "Stay near your tower and harass with the Spirit."
   },
   {
@@ -24,12 +24,12 @@ const timeline: TimelinePhase[] = [
       "Natural Order makes your team hit harder.",
       "Astral Spirit gives vision."
     ],
-    "avoid": "Casting Splitter where they can walk out.",
+    "avoid": "Casting Earth Splitter where they can just walk out before it breaks.",
     "ahead": "Smoke and catch them with Stomp and Splitter.",
-    "behind": "Defend towers with Splitter on the dive."
+    "behind": "Defend towers and cast Earth Splitter on the heroes who dive them."
   },
   {
-    "title": "Team fights",
+    "title": "Earth Splitter team fights",
     "goal": "Aghanim's Scepter is a common pick for stronger fights.",
     "loop": "Send the Spirit in first, Echo Stomp both places, then Splitter the group.",
     "tips": [
@@ -37,20 +37,20 @@ const timeline: TimelinePhase[] = [
       "Stand where Natural Order touches their front line.",
       "Glimmer Cape or Force Staff keep you alive."
     ],
-    "avoid": "Walking into fog alone to ward.",
-    "ahead": "Take Roshan and push high ground.",
+    "avoid": "Walking into fog alone to ward. You are slow and die before your team arrives.",
+    "ahead": "Take Roshan with your team, then push high ground with Natural Order on their tanks.",
     "behind": "Defend high ground with Splitter on the ramp."
   },
   {
     "title": "Late game support",
-    "goal": "Keep Earth Splitter for the big fight.",
+    "goal": "Keep Earth Splitter ready for the big fight that decides the game.",
     "loop": "Walk with your team, wait for them to group, and Splitter them.",
     "tips": [
       "Natural Order makes their tanks weak.",
       "Stomp heroes who chase your carry.",
       "Ward around Roshan."
     ],
-    "avoid": "Dying before you cast Splitter.",
+    "avoid": "Dying before you cast Earth Splitter. Stay behind your team until they group.",
     "ahead": "End the game while their heroes are dead.",
     "behind": "Defend your base and Splitter them on the ramp."
   }

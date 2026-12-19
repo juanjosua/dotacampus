@@ -13,7 +13,7 @@ const timeline: TimelinePhase[] = [
     ],
     "avoid": "Losing your creeps by sending them alone into enemy heroes.",
     "ahead": "Push the enemy tower early with your creeps.",
-    "behind": "Stack camps and keep your carry alive."
+    "behind": "Stack camps with your creeps so your carry can farm them, and keep your carry alive."
   },
   {
     "title": "Creep army push",
@@ -25,7 +25,7 @@ const timeline: TimelinePhase[] = [
       "Solar Crest (pros: about 23 minutes) helps your carry."
     ],
     "avoid": "Waiting for the late game. Your creeps fall off.",
-    "ahead": "Take towers and the enemy jungle.",
+    "ahead": "Take towers and the enemy jungle while your creeps are still stronger than their heroes.",
     "behind": "Defend towers with your creeps and Hand of God."
   },
   {
@@ -38,8 +38,8 @@ const timeline: TimelinePhase[] = [
       "Divine Favor protects your front line."
     ],
     "avoid": "Using Hand of God too early, before your team takes damage.",
-    "ahead": "Take Roshan with your creeps.",
-    "behind": "Defend high ground and heal your team."
+    "ahead": "Take Roshan with your creeps; a big creep army kills it fast.",
+    "behind": "Defend high ground, send creeps first on the ramp, and heal your team with Hand of God."
   },
   {
     "title": "Late game support",
@@ -50,7 +50,7 @@ const timeline: TimelinePhase[] = [
       "Keep your creeps alive; they carry auras.",
       "Ward around Roshan."
     ],
-    "avoid": "Dying first. Your heal decides the fight.",
+    "avoid": "Dying first in the fight. Your Hand of God decides who wins, so stay at the back.",
     "ahead": "End the game while their heroes are dead.",
     "behind": "Defend your base and heal through their push."
   }

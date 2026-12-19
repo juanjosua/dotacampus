@@ -11,9 +11,9 @@ const timeline: TimelinePhase[] = [
       "Grappling Claw works on trees too; use it to escape.",
       "Kazurai Katana makes your hits burn over time."
     ],
-    "avoid": "Clawing onto a hero when their support has a stun ready.",
-    "ahead": "Push the tower and kill the support.",
-    "behind": "Farm the jungle and wait for Desolator."
+    "avoid": "Clawing onto a hero when their support has a stun ready. You arrive and cannot leave.",
+    "ahead": "Push the tower and kill the enemy support when they walk up to harass you.",
+    "behind": "Farm the jungle near your tower and wait for Desolator before you fight."
   },
   {
     "title": "Desolator and ganks",
@@ -24,9 +24,9 @@ const timeline: TimelinePhase[] = [
       "Raven's Veil marks heroes near you.",
       "Falcon Rush lets you jump between targets."
     ],
-    "avoid": "Diving with no escape ready.",
-    "ahead": "Take towers with Desolator.",
-    "behind": "Farm safely and pick off lone supports."
+    "avoid": "Diving in with no escape ready. Keep Grappling Claw or Raven's Veil to get out.",
+    "ahead": "Take towers with Desolator after every kill, before they can teleport to defend.",
+    "behind": "Farm safely and pick off supports who walk alone to ward."
   },
   {
     "title": "Black King Bar fights",
@@ -37,22 +37,22 @@ const timeline: TimelinePhase[] = [
       "Talon Toss silences a caster.",
       "Fight near trees for Grappling Claw."
     ],
-    "avoid": "Using all spells and having no Claw to escape.",
-    "ahead": "Take Roshan and push.",
-    "behind": "Defend high ground and pick off heroes."
+    "avoid": "Using all your spells to go in and having no Claw left to escape.",
+    "ahead": "Take Roshan with your team, then push high ground with the Aegis.",
+    "behind": "Defend high ground and pick off heroes who climb the ramp first."
   },
   {
     "title": "Late game assassin",
     "goal": "Keep Black King Bar and both weapons ready for the big fight.",
     "loop": "Fight with your team, kill their weakest hero, and switch weapons for each job.",
     "tips": [
-      "Keep buyback gold.",
-      "Push buildings after fights.",
-      "Silence their key caster first."
+      "Keep buyback gold for the last fights.",
+      "Push buildings after every won fight.",
+      "Silence their key caster first with Talon Toss."
     ],
-    "avoid": "Getting caught alone.",
-    "ahead": "End the game.",
-    "behind": "Defend and pick off heroes who walk up first."
+    "avoid": "Getting caught alone in a side lane. Kez is strong in fights, not against five.",
+    "ahead": "End the game while their key heroes are dead.",
+    "behind": "Defend your base and pick off heroes who walk up the ramp first."
   }
 ];
 

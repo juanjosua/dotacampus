@@ -12,7 +12,7 @@ const timeline: TimelinePhase[] = [
       "Normal Punch stuns harder the farther you walked first."
     ],
     "avoid": "Standing still in front of your creeps. Surge away when they come.",
-    "ahead": "Push the tower with Shelled creeps.",
+    "ahead": "Push the tower with Shelled creeps while you stay out of their reach.",
     "behind": "Farm camps with Ion Shell and stay alive."
   },
   {
@@ -25,8 +25,8 @@ const timeline: TimelinePhase[] = [
       "Wall of Replica copies every enemy who walks through it."
     ],
     "avoid": "Using Vacuum on one hero when several stand close.",
-    "ahead": "Push lanes with Shelled creeps.",
-    "behind": "Farm safely and save Vacuum for defending."
+    "ahead": "Push lanes with Shelled creeps and join your team when they take a tower.",
+    "behind": "Farm safely near your towers and save Vacuum for the heroes who dive them."
   },
   {
     "title": "Blink Dagger and Vacuum",
@@ -38,7 +38,7 @@ const timeline: TimelinePhase[] = [
       "Surge yourself out after the combo."
     ],
     "avoid": "Blinking in before your team is ready to follow.",
-    "ahead": "Take Roshan and push high ground.",
+    "ahead": "Take Roshan with your team, then push high ground with Ion Shell on your creeps.",
     "behind": "Defend high ground with Vacuum on the ramp."
   },
   {

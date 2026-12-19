@@ -29,7 +29,7 @@ const timeline: TimelinePhase[] = [
     "behind": "Defend towers and Stomp the heroes who dive."
   },
   {
-    "title": "Fight leader",
+    "title": "Leading every fight",
     "goal": "Items that keep you alive at the front, such as Shiva's Guard or Pipe of Insight.",
     "loop": "Walk in first, Stomp the group, and stay in the middle while your team kills.",
     "tips": [
@@ -38,8 +38,8 @@ const timeline: TimelinePhase[] = [
       "Fight near Roshan."
     ],
     "avoid": "Stomping before your team is close. They must hit the stunned heroes.",
-    "ahead": "Take Roshan and push high ground.",
-    "behind": "Defend high ground and Stomp on the ramp."
+    "ahead": "Take Roshan with your team, then Stampede up the ramp to push high ground.",
+    "behind": "Defend high ground and Stomp the group that climbs the narrow ramp."
   },
   {
     "title": "Late game tank",

@@ -13,7 +13,7 @@ const timeline: TimelinePhase[] = [
     ],
     "avoid": "Using Lick on enemies when your ally needs a save.",
     "ahead": "Kill the enemy support with Lick and Frogstomp.",
-    "behind": "Farm camps near your lane."
+    "behind": "Farm the camps near your lane and take experience from the waves you can reach safely."
   },
   {
     "title": "Songs for your team",
@@ -25,12 +25,12 @@ const timeline: TimelinePhase[] = [
       "Island Elixir heals your team."
     ],
     "avoid": "Missing the beat. Songs only work when played on the beat.",
-    "ahead": "Take towers with your team.",
-    "behind": "Defend towers and heal with Island Elixir."
+    "ahead": "Take towers with your team while Bullbelly Blitz makes their spells hit harder.",
+    "behind": "Defend towers and keep your team alive with Island Elixir through their push."
   },
   {
     "title": "Kaya and Sange fights",
-    "goal": "Kaya and Sange (pros: about 19 minutes).",
+    "goal": "Kaya and Sange (pros: about 19 minutes) for more mana and health in long fights.",
     "loop": "Walk with your team, Frogstomp the group, Lick a hero back in, and play songs.",
     "tips": [
       "Pick the song your team needs now.",
@@ -38,21 +38,21 @@ const timeline: TimelinePhase[] = [
       "Croak of Genius on your best caster."
     ],
     "avoid": "Standing far from your team; songs reach only nearby allies.",
-    "ahead": "Take Roshan and push.",
-    "behind": "Defend high ground."
+    "ahead": "Take Roshan with your team, then push high ground with Hotfeet Hustle.",
+    "behind": "Defend high ground; Frogstomp on the narrow ramp hits everyone who climbs."
   },
   {
     "title": "Late game songs",
     "goal": "Black King Bar and Aghanim's Scepter (pros: about 31-34 minutes).",
     "loop": "Black King Bar in fights so you can keep playing.",
     "tips": [
-      "Keep buyback gold.",
+      "Keep buyback gold for the last fights.",
       "Lick your carry out when they are caught.",
       "Speed song to start or escape a fight."
     ],
-    "avoid": "Dying first; your songs carry the fight.",
-    "ahead": "End the game.",
-    "behind": "Defend your base and heal your team."
+    "avoid": "Dying first in a fight. Your songs carry your team, so stay alive until the end.",
+    "ahead": "End the game while their heroes are dead, with the speed song to reach the base fast.",
+    "behind": "Defend your base and heal your team through their push with Island Elixir."
   }
 ];
 

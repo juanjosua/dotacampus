@@ -38,7 +38,7 @@ const timeline: TimelinePhase[] = [
       "Take Roshan with your animals; you kill it fast."
     ],
     "avoid": "Roaring the hero at the front. The heroes behind still fight.",
-    "ahead": "Take Roshan and push high ground.",
+    "ahead": "Take Roshan with your animals, then push high ground while the boar slows the defenders.",
     "behind": "Defend high ground and Roar the hero who walks up first."
   },
   {

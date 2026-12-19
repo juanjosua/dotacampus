@@ -11,9 +11,9 @@ const timeline: TimelinePhase[] = [
       "Diabolic Edict hits buildings when no other enemies are near.",
       "Nihilism disarms enemies near you."
     ],
-    "avoid": "Using all your mana on the wave.",
-    "ahead": "Take the tower with Diabolic Edict.",
-    "behind": "Farm the wave near your tower."
+    "avoid": "Using all your mana on the wave and having none left for Split Earth when they gank you.",
+    "ahead": "Take the tower with Diabolic Edict while their mid is back at the fountain.",
+    "behind": "Farm the wave near your tower with Lightning Storm and wait for Blink Dagger."
   },
   {
     "title": "Blink Dagger and pushes",
@@ -25,8 +25,8 @@ const timeline: TimelinePhase[] = [
       "Take towers fast."
     ],
     "avoid": "Leaving Pulse Nova on with no enemies near.",
-    "ahead": "Take towers with your team.",
-    "behind": "Farm and defend with Split Earth."
+    "ahead": "Take towers with your team; Edict kills buildings fast when no creeps are near.",
+    "behind": "Farm safe lanes and defend towers with Split Earth on the heroes who dive."
   },
   {
     "title": "Black King Bar fights",
@@ -37,22 +37,22 @@ const timeline: TimelinePhase[] = [
       "Nihilism stops their carry from hitting.",
       "Bloodstone or Shiva's Guard are common."
     ],
-    "avoid": "Blinking in before your team.",
-    "ahead": "Take Roshan and push.",
+    "avoid": "Blinking in before your team. You are strong only when they follow you in.",
+    "ahead": "Take Roshan with your team, then push high ground with the Aegis.",
     "behind": "Defend high ground with Pulse Nova on the ramp."
   },
   {
-    "title": "Late game",
-    "goal": "Keep your mana high for long fights.",
+    "title": "Late game mana",
+    "goal": "Keep your mana high for long fights; Pulse Nova needs it every second.",
     "loop": "Fight with your team, Pulse Nova on in the group, Split Earth the runners.",
     "tips": [
-      "Keep buyback.",
+      "Keep buyback gold for the last fights.",
       "Push buildings with Edict.",
       "Avoid heroes who burn mana."
     ],
-    "avoid": "Running out of mana in the fight.",
-    "ahead": "End the game.",
-    "behind": "Defend your base with Pulse Nova."
+    "avoid": "Running out of mana in the middle of the fight. Pulse Nova turns off and you do little.",
+    "ahead": "End the game while their heroes are dead; Edict takes the last buildings fast.",
+    "behind": "Defend your base with Pulse Nova on the ramp, where they must stand close together."
   }
 ];
 

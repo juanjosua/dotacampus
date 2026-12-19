@@ -3,7 +3,7 @@ import type { TimelinePhase } from "@/schemas/guide.schema";
 // 0-10, 10-20, 20-30 and 30+ minutes
 const timeline: TimelinePhase[] = [
   {
-    "title": "Firestorm offlane",
+    "title": "Firestorm in the offlane",
     "goal": "Take experience, push the wave with Firestorm, and stay alive with your big health.",
     "loop": "Firestorm the wave so it burns the enemy heroes behind it. Pit of Malice a hero who walks up to last hit.",
     "tips": [

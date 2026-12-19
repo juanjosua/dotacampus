@@ -5,54 +5,54 @@ const timeline: TimelinePhase[] = [
   {
     "title": "Burning Spear mid",
     "goal": "Win the mid lane with Burning Spear and stay at low health without dying.",
-    "loop": "Hit the enemy mid with Burning Spear when they come to last hit. Berserker's Blood heals you when you are low.",
+    "loop": "Hit the enemy mid with Burning Spear when they come to last hit. Berserker's Blood heals you faster the lower your health is.",
     "tips": [
       "Armlet of Mordiggian is the usual first item.",
-      "Inner Fire knocks enemies away and silences them.",
-      "Take the rune for haste or double damage."
+      "Inner Fire knocks enemies away and silences them; use it when they jump on you.",
+      "Take the rune for haste or double damage before you go for a kill."
     ],
-    "avoid": "Going so low that one spell kills you.",
-    "ahead": "Kill the enemy mid and rotate to a side lane.",
-    "behind": "Farm the wave near your tower."
+    "avoid": "Going so low that one spell kills you. Watch for supports coming from the river.",
+    "ahead": "Kill the enemy mid, then rotate to a side lane while your wave pushes their tower.",
+    "behind": "Farm the wave near your tower and wait for Armlet before you fight again."
   },
   {
     "title": "Life Break ganks",
-    "goal": "Rotate and kill supports with Life Break.",
-    "loop": "Find a lone support, Life Break, then hit with Burning Spear.",
+    "goal": "Rotate to side lanes and kill supports with Life Break while you are stronger than them.",
+    "loop": "Find a support who walks alone, Life Break onto them, and hit with Burning Spear until they die.",
     "tips": [
-      "Life Break takes a share of their health; full-health heroes lose more.",
-      "Inner Fire stops the hero who comes to help.",
-      "Your team should follow you in."
+      "Life Break takes a share of their current health; full-health heroes lose the most.",
+      "Inner Fire stops the hero who comes to help them.",
+      "Tell your team before you jump, so they follow you in."
     ],
-    "avoid": "Jumping on a hero with stuns ready.",
-    "ahead": "Take towers after kills.",
-    "behind": "Farm safely and pick off lone heroes."
+    "avoid": "Jumping on a hero while their support has a stun ready. You land and get stunned.",
+    "ahead": "Take towers after each kill; your burning spears hit buildings too.",
+    "behind": "Farm safely and only jump on supports who stand alone at the edge of the map."
   },
   {
     "title": "Black King Bar fights",
-    "goal": "Black King Bar so magic and stuns cannot stop you.",
-    "loop": "Life Break onto their support, Black King Bar, and keep hitting.",
+    "goal": "Black King Bar, so magic and stuns cannot stop you in the middle of the fight.",
+    "loop": "Life Break onto their support, Black King Bar, and keep hitting while Berserker's Blood keeps you alive.",
     "tips": [
-      "Huskar is strong now; fight often.",
-      "Inner Fire the group.",
-      "Satanic or Heart help you stay alive."
+      "Huskar is strong at this time; fight often and end the game early.",
+      "Inner Fire the whole group when they surround you.",
+      "Satanic or Heart of Tarrasque keep you alive in long fights."
     ],
-    "avoid": "Waiting for late game.",
-    "ahead": "Take Roshan and push.",
-    "behind": "Defend high ground and jump on heroes who climb."
+    "avoid": "Waiting for late game. Their carries get stronger than you every minute.",
+    "ahead": "Take Roshan with your team, then push high ground with the Aegis.",
+    "behind": "Defend high ground and jump on the heroes who climb the ramp first."
   },
   {
     "title": "End before late",
-    "goal": "End the game before their carry gets strong.",
-    "loop": "Push with your team, jump the weakest hero, and keep hitting.",
+    "goal": "End the game before their carry has the items to beat you.",
+    "loop": "Push with your team, jump on the weakest hero, and keep hitting until they die.",
     "tips": [
-      "Keep buyback.",
-      "Push buildings after fights.",
-      "Avoid heroes who stop healing."
+      "Keep buyback gold for the last fights.",
+      "Push buildings after every won fight.",
+      "Avoid heroes who stop healing, such as Ancient Apparition."
     ],
-    "avoid": "Fighting long games against strong carries.",
-    "ahead": "End the game now.",
-    "behind": "Defend and look for one good fight."
+    "avoid": "Playing a slow game against strong carries. Huskar is weaker the longer the game goes.",
+    "ahead": "End the game now; take the last buildings while their heroes are dead.",
+    "behind": "Defend your base and wait for one good fight where you can jump their support."
   }
 ];
 
