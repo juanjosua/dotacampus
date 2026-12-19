@@ -13,7 +13,7 @@ const timeline: TimelinePhase[] = [
     ],
     "avoid": "Shackleshot with nothing behind the hero. Without a tree or unit behind them, the stun is very short.",
     "ahead": "Walk to mid with Shackleshot ready; the mid hero often stands near trees.",
-    "behind": "Stay near your tower, ward, and keep your carry farming."
+    "behind": "Stay near your tower, ward your side, and keep your carry farming with Shackleshot ready."
   },
   {
     "title": "Ganks from the trees",
@@ -26,7 +26,7 @@ const timeline: TimelinePhase[] = [
     ],
     "avoid": "Throwing Shackleshot from a bad angle. Move first until the tree is behind your target.",
     "ahead": "Keep ganking side lanes and hit the tower after each kill with Focus Fire.",
-    "behind": "Defend under your towers and Shackleshot heroes who dive."
+    "behind": "Defend under your towers with your team and Shackleshot the heroes who dive."
   },
   {
     "title": "Force Staff and team fights",
@@ -46,7 +46,7 @@ const timeline: TimelinePhase[] = [
     "goal": "Blink Dagger (pros: about 33 minutes) to reach the right angle for Shackleshot.",
     "loop": "Wait in fog near the fight, blink to a spot behind their key hero, Shackleshot them, and Focus Fire.",
     "tips": [
-      "Keep buyback gold.",
+      "Keep buyback gold; one death late can lose the game.",
       "Black King Bar (pros: about 40 minutes) lets you Focus Fire through stuns.",
       "Shackle their carry first; a carry who cannot move cannot fight."
     ],

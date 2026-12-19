@@ -37,7 +37,7 @@ const timeline: TimelinePhase[] = [
       "Force Staff can push you out of danger if a hero runs at you.",
       "Keep smoke and wards; vision decides fights now."
     ],
-    "avoid": "Blinking in before your team. You become the first target.",
+    "avoid": "Blinking in before your team is close. You become the first target and die.",
     "ahead": "Take Roshan with your team and push high ground with Death Ward behind your creeps.",
     "behind": "Defend high ground. They must climb the ramp into your Death Ward."
   },
@@ -51,8 +51,8 @@ const timeline: TimelinePhase[] = [
       "A smoke gank on an enemy support can open the game."
     ],
     "avoid": "Walking into fog alone to ward. One stun and you are dead.",
-    "ahead": "End the game while they are dead.",
-    "behind": "Defend your base and look for one good Death Ward."
+    "ahead": "End the game while their heroes are dead, with Death Ward on their high ground.",
+    "behind": "Defend your base and look for one good Death Ward from a safe spot."
   }
 ];
 

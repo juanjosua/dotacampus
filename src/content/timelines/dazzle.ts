@@ -12,8 +12,8 @@ const timeline: TimelinePhase[] = [
       "Nothl Projection at level 6 sends your soul to cast from safety."
     ],
     "avoid": "Using Shallow Grave too early. Wait until the ally would really die.",
-    "ahead": "Rotate to mid with Poison Touch.",
-    "behind": "Stay near your tower, ward, and keep your carry farming."
+    "ahead": "Rotate to mid with Poison Touch and Shallow Grave ready, and set up a kill.",
+    "behind": "Stay near your tower, ward your side, and keep your carry farming with your heals."
   },
   {
     "title": "Arcane Boots and saves",
@@ -21,7 +21,7 @@ const timeline: TimelinePhase[] = [
     "loop": "Ward ahead of your team, walk just behind your cores, and Shallow Grave the first ally the enemy jumps on.",
     "tips": [
       "Shadow Wave heals the ally you cast it on and bounces to allies near them.",
-      "Holy Locket makes your heals stronger.",
+      "Holy Locket makes your heals stronger for the whole team.",
       "Poison Touch slows a hero who chases your team."
     ],
     "avoid": "Standing at the front of the fight. If they kill you first, nobody saves your carry.",
@@ -51,7 +51,7 @@ const timeline: TimelinePhase[] = [
       "Ward the paths around the high ground before you push."
     ],
     "avoid": "Dying first in a fight. Stay back until they show where they will attack.",
-    "ahead": "End the game while their heroes are dead.",
+    "ahead": "End the game while their heroes are dead, with Shallow Grave ready for your carry.",
     "behind": "Defend your base and keep your carry alive with Shallow Grave until the fight turns."
   }
 ];

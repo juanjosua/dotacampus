@@ -25,7 +25,7 @@ const timeline: TimelinePhase[] = [
       "Tell your team before you jump, so they follow you in."
     ],
     "avoid": "Jumping on a hero while their support has a stun ready. You land and get stunned.",
-    "ahead": "Take towers after each kill; your burning spears hit buildings too.",
+    "ahead": "Take towers after each kill; your burning spears hurt their buildings too.",
     "behind": "Farm safely and only jump on supports who stand alone at the edge of the map."
   },
   {
@@ -47,7 +47,7 @@ const timeline: TimelinePhase[] = [
     "loop": "Push with your team, jump on the weakest hero, and keep hitting until they die.",
     "tips": [
       "Keep buyback gold for the last fights.",
-      "Push buildings after every won fight.",
+      "Push buildings right after every won fight.",
       "Avoid heroes who stop healing, such as Ancient Apparition."
     ],
     "avoid": "Playing a slow game against strong carries. Huskar is weaker the longer the game goes.",

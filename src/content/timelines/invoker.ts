@@ -13,7 +13,7 @@ const timeline: TimelinePhase[] = [
     ],
     "avoid": "Invoking spells and forgetting your orbs. Wrong orbs make your hero weak.",
     "ahead": "Take the tower with Forge Spirits and Meteor Hammer, then help the side lanes.",
-    "behind": "Farm safely with Forge Spirits and jungle camps near mid."
+    "behind": "Farm safely with Forge Spirits and the jungle camps near mid until your items."
   },
   {
     "title": "Push and fight with combos",
@@ -25,8 +25,8 @@ const timeline: TimelinePhase[] = [
       "Ghost Walk helps you escape if you are caught alone."
     ],
     "avoid": "Starting your long combo in front of the enemy without Black King Bar.",
-    "ahead": "Push towers with your team; Forge Spirits help hit buildings.",
-    "behind": "Farm with Boots of Travel and join fights near your towers."
+    "ahead": "Push towers with your team after won fights; Forge Spirits help hit buildings.",
+    "behind": "Farm with Boots of Travel and join fights near your towers from far away."
   },
   {
     "title": "Black King Bar and team fights",

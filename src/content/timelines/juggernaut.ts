@@ -12,7 +12,7 @@ const timeline: TimelinePhase[] = [
       "Pros finish Power Treads at about 6 minutes."
     ],
     "avoid": "Using Blade Fury just to farm creeps early. Then you have no escape when they gank.",
-    "ahead": "Push the lane and take the enemy offlane tower early.",
+    "ahead": "Push the lane, take the enemy offlane tower early, and farm their jungle.",
     "behind": "Farm the jungle camps behind your tower until your Battle Fury is done."
   },
   {
@@ -22,10 +22,10 @@ const timeline: TimelinePhase[] = [
     "tips": [
       "Join fights only when your team is close and Omnislash is ready.",
       "Omnislash an isolated hero so every slash hits them.",
-      "Yasha follows Battle Fury for speed."
+      "Yasha often follows Battle Fury for more speed."
     ],
     "avoid": "Using Omnislash on a group; the slashes spread and kill no one.",
-    "ahead": "Farm the enemy jungle with your team nearby.",
+    "ahead": "Farm the enemy jungle with your team nearby, and take towers after won fights.",
     "behind": "Farm your own jungle safely and finish Manta Style before you fight."
   },
   {
@@ -50,7 +50,7 @@ const timeline: TimelinePhase[] = [
       "Aghanim's Scepter makes Omnislash longer and lets you use it more often.",
       "Monkey King Bar if the enemy has evasion, like Phantom Assassin's Blur."
     ],
-    "avoid": "Going up high ground alone. Wait for your team and creeps.",
+    "avoid": "Going up high ground alone. Wait for your team and a creep wave first.",
     "ahead": "End the game with the Aegis before the enemy carry is ready.",
     "behind": "Defend your base, catch the hero who walks in first, and push back after a won fight."
   }
