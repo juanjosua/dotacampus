@@ -34,7 +34,10 @@ function unpack(buf) {
 }
 
 const now = Date.now() / 1000;
-const done = new Set(fs.readdirSync(outDir).map((f) => f.split('.')[0]));
+// Dossiers from an older extractor are collected again while Valve still has the replay
+const DOSSIER_VERSION = 2;
+const isCurrent = (f) => { try { return JSON.parse(fs.readFileSync(path.join(outDir, f))).v >= DOSSIER_VERSION; } catch { return false; } };
+const done = new Set(fs.readdirSync(outDir).filter((f) => f.endsWith('.json') && isCurrent(f)).map((f) => f.split('.')[0]));
 let saved = 0;
 let lessThan = '';
 while (saved < MAX) {
@@ -46,7 +49,6 @@ while (saved < MAX) {
     const age = now - m.start_time;
     if (age > 13 * 86400) { console.log('older than Valve keeps replays, stopping'); process.exit(0); }
     if (age < 8 * 3600 || m.match_id % shards !== shard || done.has(String(m.match_id))) continue;
-    if (fs.existsSync(path.join(outDir, `${m.match_id}.json`))) continue;
     done.add(String(m.match_id));
     try {
       await sleep(1100); // OpenDota free tier: 60 calls a minute

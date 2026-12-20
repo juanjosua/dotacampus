@@ -286,7 +286,8 @@ const ReportPage = () => {
 
   useAsyncEffect(async () => {
     const cached = localStorage.getItem(DOSSIER_KEY(id));
-    if (cached) { setDossier(JSON.parse(cached)); return undefined; }
+    const old = cached && JSON.parse(cached);
+    if (old && old.v >= 2) { setDossier(old); return undefined; } // older dossiers lack buildings and HP: extract again
     const match = /^\d+$/.test(id)
       ? await db.models.Match.query.get({ matchID: +id })
       : await db.models.Match.query.get({ uuid: id });

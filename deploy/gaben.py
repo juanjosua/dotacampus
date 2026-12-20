@@ -19,6 +19,8 @@ DRILLS = {
     "FEW_WARDS": {"name": "Ward on every restock", "how": "Buy an observer ward each time one is in stock and place it within a minute, on the route your cores will use next.", "minutes": 0, "measure": "Observer wards per 10 minutes."},
     "LOW_KP": {"name": "Minimap every creep wave", "how": "Look at the minimap every time a creep wave arrives. If three or more allies are together, walk to them.", "minutes": 0, "measure": "Kill participation and fights joined."},
     "MISSED_DETECTION": {"name": "Detection check at the draft", "how": "When the enemy picks an invisible hero, note it at the start and buy dust or sentries before your first big fight.", "minutes": 0, "measure": "Detection bought in games against invisible heroes."},
+    "DEATH_LOST_FIGHT": {"name": "Count before you commit", "how": "In your next three games, before every fight count allies and enemies on screen. Fewer allies and below half HP: walk away.", "minutes": 0, "measure": "Deaths the report marks as lost fights."},
+    "UNUSED_SAVE_ITEM": {"name": "Save-item reflex", "how": "In Demo Hero mode, have a friend or bots jump you 20 times; press your save item within half a second each time.", "minutes": 10, "measure": "Deaths with a save item ready in your next reports."},
     "OFF_PRO_MAP": {"name": "Copy the pro lane", "how": "Open the movement maps for your hero and copy where pros stand in the first 10 minutes for three games.", "minutes": 5, "measure": "% of your first 10 minutes on pro spots."},
 }
 GENERIC_DRILL = {"name": "Replay review", "how": "Watch your two worst deaths in the full replay from 20 seconds before, and write what you would do differently.", "minutes": 15, "measure": "Avoidable deaths next game."}

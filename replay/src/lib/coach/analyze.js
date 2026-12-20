@@ -1,8 +1,11 @@
 // Turns a Match Dossier (extract.js) plus pro benchmarks into the coach report for one player.
 // Pure function: no DOM, no network, so it runs and is tested in Node too.
 import { MINUTE_FIELDS } from './extract.js';
-import { heroesByName } from '../definitions/index.js';
+import { heroesByName, itemsByName } from '../definitions/index.js';
 import teamplay from './teamplay.js';
+import winCurve from './winchance.js';
+import suggestItems from './itemsuggest.js';
+import { riskContext, riskFeatures, riskOf } from './risk.js';
 import { movementMatch } from './heat.js';
 
 const F = Object.fromEntries(MINUTE_FIELDS.map((k, i) => [k, i]));
@@ -14,8 +17,11 @@ const INVIS_HEROES = new Set([
   'riki', 'bounty_hunter', 'clinkz', 'nyx_assassin', 'weaver', 'templar_assassin',
   'mirana', 'invoker', 'sand_king', 'treant', 'broodmother', 'slark',
 ]);
+const SAVE_ITEMS = new Set(['black_king_bar', 'force_staff', 'hurricane_pike', 'glimmer_cape', 'ghost', 'cyclone', 'wind_waker',
+  'manta', 'satanic', 'lotus_orb', 'blink', 'overwhelming_blink', 'swift_blink', 'arcane_blink', 'blade_mail', 'pipe', 'crimson_guard']);
 const DETECTION = new Set(['dust', 'ward_sentry', 'ward_dispenser', 'gem', 'necronomicon']);
 
+const itemLabel = (key) => itemsByName[key]?.dname || key.replace(/_/g, ' ');
 const npcId = (hero) => (hero || '').replace('npc_dota_hero_', '');
 const clamp = (v, lo = 0, hi = 100) => Math.max(lo, Math.min(hi, v));
 const ratioScore = (r) => clamp(Math.round(80 * r + 5));
@@ -32,6 +38,8 @@ export const RULES = {
   FEW_WARDS: 'Buy an observer ward every time one is in stock and place it before the next rune.',
   LOW_KP: 'When your team starts a fight on the minimap, drop the wave and walk there.',
   MISSED_DETECTION: 'When the enemy picks an invisible hero, carry dust or a sentry from the first fight on.',
+  DEATH_LOST_FIGHT: 'If the enemies near you outnumber your allies, back off before the first spell lands.',
+  UNUSED_SAVE_ITEM: 'When you are jumped, press your save item first and think after.',
   OFF_PRO_MAP: 'Before the game, look at where pros on your hero stand in the first 10 minutes, and play from those spots.',
 };
 
@@ -117,6 +125,13 @@ export default function analyze(dossier, bench, slot, heat = null) {
 
   // ---- Deaths
   const myWards = dossier.wards.filter((w) => w.team === me.team);
+  // Death risk from the pro-trained model: chance of dying within 10 s at each second
+  const rctx = bench.risk ? riskContext(dossier) : null;
+  const riskAt = (t) => {
+    if (!rctx || t < 0) return null;
+    const x = riskFeatures(dossier, rctx, slot, t);
+    return x ? riskOf(bench.risk, x) : null;
+  };
   const deaths = dossier.deaths.filter((d) => d.p === slot).map((d) => {
     const pos = [d.x, d.y];
     const reasons = [];
@@ -132,12 +147,25 @@ export default function analyze(dossier, bench, slot, heat = null) {
     const side = (d.x - MAP_CENTER) + (d.y - MAP_CENTER);
     const forward = me.team === 'radiant' ? side > 0 : side < 0;
     if (forward) reasons.push('ENEMY_HALF');
-    // Alone on the enemy half, and either blind or still in the laning/mid game
-    const avoidable = alone && forward && (!seen || d.t < 20 * 60);
-    return { ...d, reasons, avoidable };
+    // Save items that were ready (no cooldown) when the hero died
+    const unused = (d.inv || []).filter(([item, cd]) => SAVE_ITEMS.has(item) && cd === 0).map(([item]) => item);
+    if (unused.length) reasons.push('UNUSED_ITEM');
+    let risk = null;
+    // Alone on the enemy half, and either blind or still in the laning/mid game: a gank you could have seen coming
+    let avoidable = alone && forward && (!seen || d.t < 20 * 60);
+    if (rctx) {
+      // How dangerous the spot already was 5 to 15 s before: above the pros' 80th percentile is exposure pros rarely take
+      const r = [];
+      for (let t = d.t - 15; t <= d.t - 5; t++) { const v = riskAt(t); if (v !== null) r.push(v); }
+      risk = r.length ? r.reduce((a, b) => a + b, 0) / r.length : null;
+      // ...or a fight you stayed in although it already looked lost from the positions
+      if (risk !== null && risk >= bench.risk.avoidable) { avoidable = true; reasons.push('HIGH_RISK'); }
+    }
+    return { ...d, reasons, avoidable, risk: risk === null ? null : Math.round(risk * 100), unused };
   });
   for (const d of deaths.filter((x) => x.avoidable)) {
-    const tag = d.reasons.includes('NO_VISION') ? 'DEATH_NO_VISION' : 'DEATH_ALONE';
+    const tag = d.reasons.includes('HIGH_RISK') && !d.reasons.includes('ALONE') ? 'DEATH_LOST_FIGHT'
+      : d.reasons.includes('NO_VISION') ? 'DEATH_NO_VISION' : 'DEATH_ALONE';
     mistakes.push({
       tag, t: d.t, severity: d.t < 20 * 60 ? 3 : 2,
       title: `Avoidable death at ${clock(d.t)}`,
@@ -145,11 +173,36 @@ export default function analyze(dossier, bench, slot, heat = null) {
         d.reasons.includes('NO_VISION') && 'no ward of your team covered the spot',
         d.reasons.includes('ALONE') && 'no teammate was within reach',
         d.reasons.includes('ENEMY_HALF') && 'you were on the enemy half of the map',
+        d.reasons.includes('HIGH_RISK') && `5 to 15 seconds before, the pro-trained model already gave you a ${d.risk}% chance to die, riskier than 4 of 5 pro deaths`,
+        d.unused.length && `${d.unused.map(itemLabel).join(' and ')} was ready and unused`,
       ].filter(Boolean).join(', ').replace(/^./, (c) => c.toUpperCase()) + '.',
-      fix: tag === 'DEATH_NO_VISION'
+      fix: tag === 'DEATH_LOST_FIGHT'
+        ? 'When more enemies than allies are around you and your HP drops, walk out before the fight is decided.'
+        : tag === 'DEATH_NO_VISION'
         ? 'Only farm or walk where your team has a ward, or where you can see the enemy heroes on the minimap.'
         : 'Move with a teammate or stay on your side of the river until you know where the enemy heroes are.',
     });
+  }
+  // Deaths that were not avoidable but still had a save item ready
+  for (const d of deaths.filter((x) => !x.avoidable && x.unused.length)) {
+    mistakes.push({
+      tag: 'UNUSED_SAVE_ITEM', t: d.t, severity: 1,
+      title: `Died at ${clock(d.t)} with ${d.unused.map(itemLabel).join(' and ')} ready`,
+      detail: 'The item had no cooldown when you died, so it was never used in that fight.',
+      fix: 'Put save items on keys you can reach without looking, and press them as soon as you are jumped.',
+    });
+  }
+  // Share of alive seconds in spots the model rates riskier than 90% of pro seconds
+  let danger = null;
+  if (rctx) {
+    let alive = 0; let risky = 0;
+    for (let t = 0; t < dossier.track[slot].length; t += 3) {
+      const v = riskAt(t);
+      if (v === null) continue;
+      alive += 1;
+      if (v >= bench.risk.pro_pct['90']) risky += 1;
+    }
+    danger = alive ? Math.round((100 * risky) / alive) : null;
   }
   const minutesPlayed = Math.max(1, dossier.duration / 60);
   const deathsPer10 = (deaths.length / minutesPlayed) * 10;
@@ -203,6 +256,21 @@ export default function analyze(dossier, bench, slot, heat = null) {
     });
   }
 
+  // Items pros on this hero nearly always buy against this lineup, which the player never bought
+  if (bench.items_model) {
+    const mine = new Set(dossier.items.filter((i) => i.p === slot).map((i) => i.item));
+    const detectionCovered = missed.length > 0 || teamBought.some((i) => DETECTION.has(i.item));
+    const ids = (side) => dossier.players.filter((p, i) => i !== slot && (p.team === me.team) === side).map((p) => npcId(p.hero));
+    const name = (h) => h.replace(/_/g, ' ');
+    for (const s of suggestItems(bench.items_model, npcId(me.hero), ids(false), ids(true), dossier.duration / 60)) {
+      if (s.p < 0.6 || mine.has(s.key) || (DETECTION.has(s.key) && detectionCovered)) continue;
+      const pct = Math.round(s.p * 100);
+      const why = s.because.length ? `; ${s.because.map(name).join(' and ')} make it more likely` : '';
+      missed.push({ key: s.key, pct, reason: `Pros on ${name(npcId(me.hero))} buy it in about ${pct}% of games against this lineup${why}.` });
+      if (missed.length >= 4) break;
+    }
+  }
+
   // ---- Vision
   const myObs = dossier.wards.filter((w) => w.p === slot && w.kind === 'obs');
   const mySen = dossier.wards.filter((w) => w.p === slot && w.kind === 'sen');
@@ -236,7 +304,8 @@ export default function analyze(dossier, bench, slot, heat = null) {
     {
       key: 'survival', label: 'Survival', score: survivalScore, weight: 3,
       rows: [compareRow('Deaths', deaths.length, null), compareRow('Avoidable deaths', deaths.filter((d) => d.avoidable).length, 0),
-        compareRow('Deaths per 10 min', +deathsPer10.toFixed(1), 0.8)],
+        compareRow('Deaths per 10 min', +deathsPer10.toFixed(1), 0.8),
+        ...(danger !== null ? [compareRow('Time in danger', danger, 10, '%')] : [])],
     },
     {
       key: 'fight', label: 'Fighting', score: ratioScore(kp / proKp), weight: 2,
@@ -275,18 +344,10 @@ export default function analyze(dossier, bench, slot, heat = null) {
   if (lastMin >= 20) story.push(`Mid game (10–20:00): you reached ${at(20, 'gold')} gold earned, with ${at(20, 'k')} kills and ${at(20, 'd')} deaths; ${leadText(20)}.`);
   if (lastMin > 20) story.push(`Late game (20:00–${clock(dossier.duration)}): you ended ${at(lastMin, 'k')}/${at(lastMin, 'd')}/${at(lastMin, 'a')} and ${won === null ? 'the result is unknown' : won ? 'your team won' : 'your team lost'}.`);
 
-  // ---- Win chance per minute (pro model on net worth and XP lead) and the swings that decided it
+  // ---- Win chance per minute (pro model: leads, buildings, Aegis) and the swings that decided it
   let win = null;
-  if (bench.win?.bins?.length) {
-    const xpOf = (m, team) => dossier.minutes[m].reduce((s, row, i) => (dossier.players[i].team === team ? s + row[F.xp] : s), 0);
-    const curve = dossier.minutes.map((_, m) => {
-      const b = bench.win.bins[Math.min(bench.win.bins.length - 1, Math.floor(m / bench.win.bin))];
-      const nw = lead(m) / 1000;
-      const xp = (xpOf(m, me.team) - xpOf(m, enemyTeam)) / 1000;
-      const sign = me.team === 'radiant' ? 1 : -1; // the model is fitted on Radiant's lead
-      const radiant = 1 / (1 + Math.exp(-(b.bias + b.nw * nw * sign + b.xp * xp * sign)));
-      return Math.round((me.team === 'radiant' ? radiant : 1 - radiant) * 100);
-    });
+  if (bench.win?.trees?.length) {
+    const curve = winCurve(dossier, me.team, bench.win);
     const turns = [];
     for (let m = 2; m < curve.length; m++) {
       const swing = curve[m] - curve[m - 2];
@@ -303,15 +364,25 @@ export default function analyze(dossier, bench, slot, heat = null) {
       turns: turns.map(({ m, swing }) => {
         const inWindow = dossier.deaths.filter((d) => d.t > (m - 2) * 60 && d.t <= m * 60);
         const ours = inWindow.filter((d) => dossier.players[d.p].team === me.team).length;
-        return { t: (m - 2) * 60, end: m * 60, from: curve[m - 2], to: curve[m], swing, ours, theirs: inWindow.length - ours };
+        const fell = (b) => b.died !== null && b.died > (m - 2) * 60 && b.died <= m * 60 && b.kind !== 'fort';
+        const ourBuildings = (dossier.buildings || []).filter((b) => fell(b) && b.team === me.team).length;
+        const theirBuildings = (dossier.buildings || []).filter((b) => fell(b) && b.team !== me.team).length;
+        const aegis = dossier.items.find((it) => it.item === 'aegis' && it.t > (m - 2) * 60 && it.t <= m * 60);
+        return {
+          t: (m - 2) * 60, end: m * 60, from: curve[m - 2], to: curve[m], swing, ours, theirs: inWindow.length - ours,
+          ourBuildings, theirBuildings, aegis: aegis ? (dossier.players[aegis.p].team === me.team ? 'yours' : 'theirs') : null,
+        };
       }),
     };
     for (const tp of win.turns.slice(0, 3)) {
       // Only blame kills when they point the same way as the swing; otherwise it was farm and objectives
       const kills = (tp.swing < 0 && tp.ours > tp.theirs) || (tp.swing > 0 && tp.theirs > tp.ours);
-      const what = kills
-        ? `your team lost ${tp.ours} heroes and the enemy ${tp.theirs}`
-        : `${tp.swing < 0 ? 'the enemy' : 'your team'} pulled ahead in farm and objectives`;
+      const parts = [];
+      if (kills) parts.push(`your team lost ${tp.ours} heroes and the enemy ${tp.theirs}`);
+      if (tp.ourBuildings) parts.push(`you lost ${tp.ourBuildings} building${tp.ourBuildings > 1 ? 's' : ''}`);
+      if (tp.theirBuildings) parts.push(`you took ${tp.theirBuildings} building${tp.theirBuildings > 1 ? 's' : ''}`);
+      if (tp.aegis) parts.push(tp.aegis === 'yours' ? 'your team took Roshan' : 'the enemy took Roshan');
+      const what = parts.length ? parts.join(', ') : `${tp.swing < 0 ? 'the enemy' : 'your team'} pulled ahead in farm`;
       story.push(`Turning point, ${clock(tp.t)}–${clock(tp.end)}: ${what}, and your team's win chance went from ${tp.from}% to ${tp.to}%.`);
     }
   }

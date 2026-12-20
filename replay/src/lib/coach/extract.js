@@ -6,6 +6,9 @@ import { GAME_PHASE, TEAM_RADIANT } from '../constants.js';
 // Placed wards are units named like this (not the item names)
 const WARD_KIND = { npc_dota_ward_base: 'obs', npc_dota_ward_base_truesight: 'sen' };
 const round = (v) => Math.round(v);
+const BUILDING_KIND = (name) => (name.includes('tower') && !name.includes('watch') ? 'tower'
+  : name.includes('rax') ? 'rax' : name.endsWith('_fort') ? 'fort' : null);
+const pct = (u) => (u.hpMax > 0 ? Math.round((100 * u.hp) / u.hpMax) : 0);
 
 // Per minute, per player: [networth, totalGold, totalXP, lastHits, denies, kills, deaths, assists, level]
 export const MINUTE_FIELDS = ['nw', 'gold', 'xp', 'lh', 'dn', 'k', 'd', 'a', 'lvl'];
@@ -19,7 +22,7 @@ export default function extract(buffer, { onProgress } = {}) {
   const players = replay.players.filter((p) => p.isPlayer).sort((a, b) => a.slot - b.slot);
   const slotByHero = new Map();
   const out = {
-    v: 1,
+    v: 2,
     players: players.map((p) => ({
       slot: p.slot,
       name: p.name,
@@ -27,12 +30,16 @@ export default function extract(buffer, { onProgress } = {}) {
       team: p.teamID === TEAM_RADIANT ? 'radiant' : 'dire',
       hero: p.hero?.refname || null,
     })),
-    track: players.map(() => []), // per second from the horn: [x, y] or null while dead
+    track: players.map(() => []), // per second from the horn: [x, y, hp %] or null while dead
     minutes: [],
     deaths: [],
     wards: [],
     items: [],
+    buildings: [], // towers, barracks, ancients: {kind, team, name, x, y, died}
+    roshan: [], // seconds Roshan died
   };
+  const buildingByHandle = new Map();
+  let roshanAlive = false;
 
   const seenItems = new Set();
   const liveWards = new Map();
@@ -54,9 +61,12 @@ export default function extract(buffer, { onProgress } = {}) {
       slotByHero.set(hero.handle, i);
       slotByHero.set(p.handle, i); // wards are owned by either the hero or the player controller
       const dead = hero.isDead || hero.isWaitingToSpawn;
-      out.track[i][second] = dead ? null : [round(hero.position.x), round(hero.position.y)];
+      out.track[i][second] = dead ? null : [round(hero.position.x), round(hero.position.y), pct(hero)];
       if (dead && !wasDead[i]) {
-        out.deaths.push({ t: second, p: i, x: round(hero.position.x), y: round(hero.position.y) });
+        // items still in the bag and how long until each was ready (seconds): was a save item left unused?
+        const inv = hero.inventoryHandles.map((h) => replay.items.get(h)).filter(Boolean)
+          .map((it) => [it.refname.replace('item_', ''), Math.max(0, Math.round(it.cooldown.remaining || 0))]);
+        out.deaths.push({ t: second, p: i, x: round(hero.position.x), y: round(hero.position.y), inv });
       }
       wasDead[i] = dead;
     });
@@ -85,7 +95,24 @@ export default function extract(buffer, { onProgress } = {}) {
     });
 
     const present = new Set();
+    let roshanNow = false;
     for (const unit of replay.units) {
+      if (unit.type === 'building') {
+        const bk = BUILDING_KIND(unit.refname);
+        if (bk && !buildingByHandle.has(unit.handle)) {
+          const b = {
+            kind: bk, team: unit.teamID === TEAM_RADIANT ? 'radiant' : 'dire', name: unit.refname,
+            x: round(unit.position.x), y: round(unit.position.y), died: null,
+          };
+          buildingByHandle.set(unit.handle, b);
+          out.buildings.push(b);
+        }
+        const b = buildingByHandle.get(unit.handle);
+        if (b && b.died === null && unit.hp <= 0) b.died = second;
+        if (b) present.add(unit.handle);
+        continue;
+      }
+      if (unit.refname === 'npc_dota_roshan' && unit.hp > 0) roshanNow = true;
       const kind = WARD_KIND[unit.refname];
       if (!kind) continue;
       present.add(unit.handle);
@@ -99,6 +126,11 @@ export default function extract(buffer, { onProgress } = {}) {
         liveWards.set(unit.handle, ward);
         out.wards.push(ward);
       }
+    }
+    if (roshanAlive && !roshanNow) out.roshan.push(second);
+    roshanAlive = roshanNow;
+    for (const [handle, b] of buildingByHandle) {
+      if (b.died === null && !present.has(handle)) b.died = second; // destroyed buildings leave the entity list
     }
     for (const [handle, ward] of liveWards) {
       if (!present.has(handle)) { ward.end = second; liveWards.delete(handle); }
