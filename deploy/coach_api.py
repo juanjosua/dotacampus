@@ -55,7 +55,7 @@ def open_db():
     conn.execute("PRAGMA foreign_keys = ON")
     if not _schema_ready:
         conn.execute("PRAGMA journal_mode = WAL")
-        conn.executescript(SCHEMA)
+        conn.executescript(SCHEMA + gaben.EXAMPLES_SQL + ";")
         _schema_ready = True
     return conn
 
@@ -262,7 +262,9 @@ def route(h):
         report = json.loads(row["body"])
         conn.execute("INSERT INTO gaben_calls VALUES (?, ?)", (user["id"], int(time.time())))
         conn.commit()
-        result = gaben.opinion(report, recurring_mistakes(conn, user["id"], m.group(1)))
+        rid = m.group(1)
+        result = gaben.opinion(report, recurring_mistakes(conn, user["id"], rid),
+                               log=lambda sheet, answer, wrong, attempt: gaben.save_example(conn, "user", rid, sheet, answer, wrong, attempt))
         report["gaben"] = result
         conn.execute("UPDATE reports SET body = ? WHERE id = ?", (json.dumps(report), m.group(1)))
         conn.commit()

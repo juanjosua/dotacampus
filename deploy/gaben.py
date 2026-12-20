@@ -9,6 +9,22 @@ import os
 import re
 
 MODEL = "claude-opus-5-5"
+PROMPT_VERSION = 1  # bump when SYSTEM or the fact sheet changes, so training data can be split by version
+
+# Every Claude answer is kept as a training example for our own coach model (fact sheet in, answer out).
+# Answers that failed the number check are kept too: they are the "rejected" side of preference pairs.
+EXAMPLES_SQL = """CREATE TABLE IF NOT EXISTS gaben_examples (
+  id INTEGER PRIMARY KEY, created INTEGER NOT NULL, origin TEXT NOT NULL, ref TEXT NOT NULL, model TEXT NOT NULL,
+  prompt INTEGER NOT NULL, attempt INTEGER NOT NULL, facts TEXT NOT NULL, answer TEXT NOT NULL, wrong TEXT NOT NULL, ok INTEGER NOT NULL)"""
+
+
+def save_example(conn, origin, ref, sheet, answer, wrong, attempt):
+    """origin: 'user' (a saved report) or 'pro' (offline builder); ref: report id or '<match>:<slot>'. No user ids."""
+    conn.execute(
+        "INSERT INTO gaben_examples (created, origin, ref, model, prompt, attempt, facts, answer, wrong, ok) VALUES (?,?,?,?,?,?,?,?,?,?)",
+        (int(__import__("time").time()), origin, ref, MODEL, PROMPT_VERSION, attempt, json.dumps(sheet, ensure_ascii=False),
+         json.dumps(answer, ensure_ascii=False), json.dumps(wrong), 0 if wrong else 1),
+    )
 
 DRILLS = {
     "CS_BEHIND": {"name": "Last-hit lab", "how": "Demo Hero mode with your hero, no items bought. Last hit for 10 minutes without denying, then 10 minutes with denies.", "minutes": 20, "measure": "Count last hits at 10:00; aim for 60, then 70."},
@@ -116,11 +132,16 @@ def template(report, recurring):
     }
 
 
+def user_message(fact_sheet):
+    """The user turn Claude sees; the export writes the same text so training matches use."""
+    return "Fact sheet (JSON):\n" + json.dumps(fact_sheet, ensure_ascii=False)
+
+
 def ask_claude(fact_sheet, extra=None):
     import anthropic  # only needed when a key is set
 
     client = anthropic.Anthropic()
-    content = "Fact sheet (JSON):\n" + json.dumps(fact_sheet, ensure_ascii=False)
+    content = user_message(fact_sheet)
     if extra:
         content += "\n\n" + extra
     response = client.beta.messages.create(
@@ -138,8 +159,9 @@ def ask_claude(fact_sheet, extra=None):
     return json.loads(text)
 
 
-def opinion(report, recurring, ask=ask_claude):
-    """{verdict, strengths, focus, drills, source}; source is 'gaben' or 'template'."""
+def opinion(report, recurring, ask=ask_claude, log=None):
+    """{verdict, strengths, focus, drills, source}; source is 'gaben' or 'template'.
+    log(sheet, answer, wrong, attempt) is called for every Claude answer, accepted or not."""
     if not os.environ.get("ANTHROPIC_API_KEY"):
         return template(report, recurring) | {"source": "template"}
     sheet = facts(report, recurring)
@@ -151,6 +173,8 @@ def opinion(report, recurring, ask=ask_claude):
             print("gaben: claude failed:", e)
             break
         wrong = bad_numbers(answer, sheet)
+        if log:
+            log(sheet, answer, wrong, _ + 1)
         if not wrong:
             answer["drills"] = answer["drills"][:3]
             return answer | {"source": "gaben"}

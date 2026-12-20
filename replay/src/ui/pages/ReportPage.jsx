@@ -374,7 +374,14 @@ const ReportPage = () => {
           {username === null && <LoginBox why="Log in to save this report, share it and track your progress" onLogin={setUsername} />}
           {username && (
             <div className="card">
-              {!saved && <button type="button" className="pick" onClick={save}>Save and ask Gaben</button>}
+              {!saved && (
+                <>
+                  <button type="button" className="pick" onClick={save}>Save and ask Gaben</button>
+                  <p className="muted" style={{ fontSize: '0.8rem', margin: '6px 0 0' }}>
+                    Gaben's answer and the match numbers it reads (no username) are kept to train Dotacampus's own coach model.
+                  </p>
+                </>
+              )}
               {saved?.id && (
                 <span>
                   Saved. Share link: <input readOnly value={api.shareUrl(saved.id)} onFocus={(e) => e.target.select()} style={{ width: '60%', background: '#0d0d10', color: '#ffd98a', border: '1px solid #a3a5ae', padding: 4 }} />

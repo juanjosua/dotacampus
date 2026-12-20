@@ -41,4 +41,23 @@ def boom(s, extra=None): raise RuntimeError("down")
 assert gaben.opinion(report, recurring, boom)["source"] == "template"
 t = gaben.template(report, recurring)
 assert t["drills"][0]["name"] == "Ward-or-retreat rule" and "Farming" in t["strengths"][0]
+# every Claude answer is logged, the rejected one too
+import sqlite3
+conn = sqlite3.connect(":memory:")
+conn.execute(gaben.EXAMPLES_SQL)
+log = lambda sheet, answer, wrong, attempt: gaben.save_example(conn, "user", "r1", sheet, answer, wrong, attempt)
+gaben.opinion(report, recurring, fake([bad, good]), log=log)
+rows = conn.execute("SELECT attempt, ok, wrong FROM gaben_examples ORDER BY id").fetchall()
+assert rows == [(1, 0, '["17:20", "63"]'), (2, 1, "[]")], rows
+# export: one accepted chat, one preference pair
+import tempfile, export_examples
+db = os.path.join(tempfile.mkdtemp(), "ex.db")
+c2 = sqlite3.connect(db); c2.execute(gaben.EXAMPLES_SQL)
+gaben.opinion(report, recurring, fake([bad, good]), log=lambda *a: gaben.save_example(c2, "user", "r1", *a)); c2.commit()
+out = tempfile.mkdtemp()
+assert export_examples.export(db, out) == (1, 1)
+chat = json.loads(open(os.path.join(out, "sft.jsonl")).readline())["messages"]
+assert [m["role"] for m in chat] == ["system", "user", "assistant"] and "source" not in json.loads(chat[2]["content"])
+pair = json.loads(open(os.path.join(out, "dpo.jsonl")).readline())
+assert "63" in pair["rejected"] and "63" not in pair["chosen"]
 print("gaben ok")

@@ -21,6 +21,7 @@ const SAVE_ITEMS = new Set(['black_king_bar', 'force_staff', 'hurricane_pike', '
   'manta', 'satanic', 'lotus_orb', 'blink', 'overwhelming_blink', 'swift_blink', 'arcane_blink', 'blade_mail', 'pipe', 'crimson_guard']);
 const DETECTION = new Set(['dust', 'ward_sentry', 'ward_dispenser', 'gem', 'necronomicon']);
 
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : word.endsWith('o') ? 'es' : 's'}`;
 const itemLabel = (key) => itemsByName[key]?.dname || key.replace(/_/g, ' ');
 const npcId = (hero) => (hero || '').replace('npc_dota_hero_', '');
 const clamp = (v, lo = 0, hi = 100) => Math.max(lo, Math.min(hi, v));
@@ -341,7 +342,7 @@ export default function analyze(dossier, bench, slot, heat = null) {
   };
   const story = [];
   story.push(`Laning (0–${m10}:00): ${at(m10, 'lh')} last hits and level ${at(m10, 'lvl')} on ${heroesByName[me.hero]?.localized_name || hero.replace(/_/g, ' ')}; ${leadText(m10)}.`);
-  if (lastMin >= 20) story.push(`Mid game (10–20:00): you reached ${at(20, 'gold')} gold earned, with ${at(20, 'k')} kills and ${at(20, 'd')} deaths; ${leadText(20)}.`);
+  if (lastMin >= 20) story.push(`Mid game (10–20:00): you reached ${at(20, 'gold')} gold earned, with ${plural(at(20, 'k'), 'kill')} and ${plural(at(20, 'd'), 'death')}; ${leadText(20)}.`);
   if (lastMin > 20) story.push(`Late game (20:00–${clock(dossier.duration)}): you ended ${at(lastMin, 'k')}/${at(lastMin, 'd')}/${at(lastMin, 'a')} and ${won === null ? 'the result is unknown' : won ? 'your team won' : 'your team lost'}.`);
 
   // ---- Win chance per minute (pro model: leads, buildings, Aegis) and the swings that decided it
@@ -378,7 +379,11 @@ export default function analyze(dossier, bench, slot, heat = null) {
       // Only blame kills when they point the same way as the swing; otherwise it was farm and objectives
       const kills = (tp.swing < 0 && tp.ours > tp.theirs) || (tp.swing > 0 && tp.theirs > tp.ours);
       const parts = [];
-      if (kills) parts.push(`your team lost ${tp.ours} heroes and the enemy ${tp.theirs}`);
+      if (kills) {
+        parts.push(tp.ours === 0 ? `the enemy lost ${plural(tp.theirs, 'hero')}`
+          : tp.theirs === 0 ? `your team lost ${plural(tp.ours, 'hero')}`
+            : `your team lost ${plural(tp.ours, 'hero')} and the enemy ${tp.theirs}`);
+      }
       if (tp.ourBuildings) parts.push(`you lost ${tp.ourBuildings} building${tp.ourBuildings > 1 ? 's' : ''}`);
       if (tp.theirBuildings) parts.push(`you took ${tp.theirBuildings} building${tp.theirBuildings > 1 ? 's' : ''}`);
       if (tp.aegis) parts.push(tp.aegis === 'yours' ? 'your team took Roshan' : 'the enemy took Roshan');
