@@ -41,3 +41,7 @@ yarn-error.log*
 next-env.d.ts
 scripts/opendota/cache/
 scripts/scenarios/out/
+
+# replay viewer (replay/)
+/replay/node_modules
+/replay/dota/compiled.cjs

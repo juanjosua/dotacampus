@@ -1,12 +1,50 @@
 """Serve the static Next.js export (site/) on 127.0.0.1:8003 for the Cloudflare tunnel."""
 import http.server
 import os
+import re
+import urllib.error
+import urllib.parse
+import urllib.request
 from functools import partial
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site")
 
 
+# Only Valve's Dota 2 replay files, so the proxy cannot be used to reach anything else
+REPLAY_URL = re.compile(r"^https?://replay\d{1,4}\.valve\.net/570/\d{1,20}_\d{1,20}\.dem(\.bz2|\.zst)?$")
+
+
 class Handler(http.server.SimpleHTTPRequestHandler):
+    def do_GET(self):
+        if self.path.startswith("/api/replay?"):
+            return self.proxy_replay()
+        super().do_GET()
+
+    def proxy_replay(self):
+        """Stream a replay file from Valve for the browser viewer (Valve sends no CORS headers)."""
+        url = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query).get("replay", [""])[0]
+        if not REPLAY_URL.match(url):
+            return self.send_error(400, "not a Dota 2 replay URL")
+        try:
+            up = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "dotacampus-replay"}), timeout=30)
+        except urllib.error.HTTPError as e:
+            # Valve answers 404 (or 403 from its cache) once a replay has expired
+            return self.send_error(404 if e.code in (403, 404) else 502, "replay not available")
+        except OSError:
+            return self.send_error(502, "replay server unreachable")
+        with up:
+            self.send_response(200)
+            self.send_header("Content-Type", "application/octet-stream")
+            for h in ("Content-Length", "Last-Modified"):
+                if up.headers.get(h):
+                    self.send_header(h, up.headers[h])
+            self.end_headers()
+            try:
+                while chunk := up.read(1 << 16):
+                    self.wfile.write(chunk)
+            except (BrokenPipeError, ConnectionResetError):
+                pass  # the viewer cancelled the download
+
     def send_error(self, code, message=None, explain=None):
         # serve the site's own 404 page instead of the stdlib one
         if code == 404 and os.path.exists(os.path.join(ROOT, "404.html")):

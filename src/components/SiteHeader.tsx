@@ -23,6 +23,10 @@ export function SiteHeader({ lang }: { lang: Lang }) {
           <Link href={href(lang, "/map/")} className="rounded-full px-3 py-1.5 transition hover:bg-white/5 hover:text-white">
             {t.navMap}
           </Link>
+          {/* the replay viewer is a separate app in public/replay, so a plain link, not next/link */}
+          <a href="/replay/" className="rounded-full px-3 py-1.5 transition hover:bg-white/5 hover:text-white">
+            {t.navReplay}
+          </a>
         </nav>
         <div className="ml-auto flex items-center gap-2">
           <span

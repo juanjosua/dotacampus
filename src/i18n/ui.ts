@@ -168,6 +168,7 @@ const en = {
   riverCamp: "River camp",
 
   navMap: "Map",
+  navReplay: "Replay",
   mapPageTitle: "Map & timings",
   mapMetaDesc: "Where every neutral camp, rune, Roshan pit, Tormentor, Lotus Pool, Wisdom Shrine and Twin Gate is on the patch {patch} map, and when each one spawns.",
   mapEyebrow: "Patch {patch} map",
@@ -400,6 +401,7 @@ const id: typeof en = {
   riverCamp: "Camp river",
 
   navMap: "Peta",
+  navReplay: "Replay",
   mapPageTitle: "Peta & timing",
   mapMetaDesc: "Letak setiap camp neutral, rune, pit Roshan, Tormentor, Lotus Pool, Wisdom Shrine, dan Twin Gate di peta patch {patch}, serta kapan masing-masing muncul.",
   mapEyebrow: "Peta patch {patch}",

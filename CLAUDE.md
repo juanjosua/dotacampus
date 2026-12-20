@@ -115,6 +115,15 @@ Hero pages have a "Game timeline" section (`src/components/TimelinePanel.tsx` on
 - Each 5M-id chunk is cached in `scripts/opendota/cache/mu_*.json`. A chunk the explorer rejects with HTTP 400 is split in half, down to 250k ids. `matchups.json` is rewritten after every chunk, so a run that stalls still leaves usable data.
 - `src/components/MatchupStats.tsx` shows best/worst matchups and best allies on the hero page. It hides itself until the file has at least 10000 games.
 
+## Replay viewer (`/replay/`)
+
+- `replay/` is a copy of timkurvers/redota (MIT): a React 17 + webpack app with a JavaScript `.dem` parser that runs in the browser. It is a separate app, not part of the Next build. The header links to it with a plain `<a>`.
+- Build it with `cd replay && npm install --ignore-scripts && npm run build:protos && npm run build`. That writes `public/replay/` (committed; the viewer images live only in `public/replay/images`), which `build:site` copies into `site/`. Rebuild after any change under `replay/src`.
+- Match ID search asks OpenDota for `replay_url`, then downloads through `/api/replay?replay=<url>` in `deploy/serve.py`. Only `replayNNN.valve.net/570/<id>_<salt>.dem[.bz2|.zst]` URLs are allowed. Valve keeps replays for about two weeks, and new ones appear some hours after the match.
+- Patch 7.42 replays need the "fixed8" decoder (`fixed8Decoder` in `replay/src/lib/parser/FieldDecoder.js`, ported from dotabuff/manta#182). Without it the parser fails with "cannot read 1 bytes". Self-check: `node replay/spec/fixed8.test.mjs`. When a new patch breaks parsing, check manta and clarity commits for the same fix.
+- dotaconstants only knows patches up to 7.41, so 7.42 replays use the 7.40 map backdrop.
+- The coach ("Gaben") plan is in `D:/ai projects/dota-ai/PLAN.md`.
+
 ## Deploy
 
 1. Run `npm run build:site`. It writes `site/`, which is committed.
