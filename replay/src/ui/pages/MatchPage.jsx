@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import styled from 'styled-components';
-import { useHistory, useParams } from 'react-router-dom';
+import { useHistory, useLocation, useParams } from 'react-router-dom';
 
 import Replay from '../../lib/replay/Replay.js';
 import ReplayView from '../replay/ReplayView.jsx';
@@ -30,6 +30,9 @@ const StyledMatchPage = styled.div`
 const MatchPage = () => {
   const history = useHistory();
   const { id } = useParams();
+  const query = new URLSearchParams(useLocation().search);
+  const startAt = query.has('t') ? +query.get('t') : null;
+  const focusSlot = query.has('p') ? +query.get('p') : null;
   const isMatchID = /^\d+$/.test(id);
 
   const [replay, setReplay] = useState(null);
@@ -73,7 +76,7 @@ const MatchPage = () => {
       </StyledCloseLink>
 
       <ErrorBoundary context="replay">
-        <ReplayView replay={replay} />
+        <ReplayView replay={replay} startAt={startAt} focusSlot={focusSlot} />
       </ErrorBoundary>
     </StyledMatchPage>
   );

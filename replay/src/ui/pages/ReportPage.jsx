@@ -11,6 +11,7 @@ import { heroesByName, itemsByName } from '../../lib/definitions/index.js';
 import { useAsyncEffect, useTitle } from '../hooks/index.js';
 import * as api from '../../lib/coach/api.js';
 import { AccountBar, LoginBox, useAccount } from './coach/Account.jsx';
+import { DeathClips, MovementSection, TeamplaySection } from './coach/ReportExtras.jsx';
 
 // Dotacampus palette
 export const C = {
@@ -106,7 +107,19 @@ export const DeathMap = ({ deaths, wards }) => (
   </div>
 );
 
+// Pro movement heat map of a hero: undefined while loading, false when there is none
+export const useHeat = (hero) => {
+  const [heat, setHeat] = useState(undefined);
+  useEffect(() => {
+    if (!hero) return;
+    setHeat(undefined);
+    fetch(`./promoves/${hero}.json`).then((r) => (r.ok ? r.json() : false)).then(setHeat).catch(() => setHeat(false));
+  }, [hero]);
+  return heat;
+};
+
 export const Report = ({ report }) => {
+  const heat = useHeat(report.player.hero);
   const { player, grade, areas } = report;
   const d2pt = `https://dota2protracker.com/hero/${encodeURIComponent(heroName(player.hero))}`;
   return (
@@ -216,6 +229,10 @@ export const Report = ({ report }) => {
         </div>
       </section>
 
+      <MovementSection report={report} heat={heat} />
+      <TeamplaySection report={report} />
+      <DeathClips report={report} />
+
       <section>
         <h2>Items</h2>
         <table>
@@ -287,9 +304,11 @@ const ReportPage = () => {
     if (found >= 0) setSlot(found);
   }, [dossier, slot]);
 
+  const chosenHero = dossier && slot !== null ? (dossier.players[slot].hero || '').replace('npc_dota_hero_', '') : null;
+  const heat = useHeat(chosenHero);
   const report = useMemo(() => (
-    dossier && bench && slot !== null ? analyze(dossier, bench, slot) : null
-  ), [dossier, bench, slot]);
+    dossier && bench && slot !== null && heat !== undefined ? analyze(dossier, bench, slot, heat || null) : null
+  ), [dossier, bench, slot, heat]);
 
   const [username, setUsername] = useAccount();
   const [saved, setSaved] = useState(null);

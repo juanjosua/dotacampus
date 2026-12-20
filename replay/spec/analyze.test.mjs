@@ -21,13 +21,23 @@ assert.ok(r.mistakes.some((m) => m.tag === 'CS_BEHIND'));
 assert.ok(r.deaths[0].avoidable);
 assert.ok(r.mistakes.some((m) => m.tag === 'MISSED_DETECTION'), 'riki on enemy team, no detection');
 assert.ok(r.grade.score >= 0 && r.grade.score <= 100);
+assert.equal(r.clips.length, 1); assert.equal(r.clips[0].frames.length, 23);
+assert.equal(r.ganks.ganked.length, 0, 'nobody around in the synthetic game');
+assert.equal(r.teamplay.withAllyPct, 100, 'all heroes stand on one spot');
 
 if (process.argv[2]) {
   const real = JSON.parse(fs.readFileSync(process.argv[2]));
   for (let s = 0; s < 10; s++) {
     const x = analyze(real, bench, s);
+    console.log(JSON.stringify(x.teamplay), x.fights.filter(f=>f.present).length, x.ganks.ganked.length, x.ganks.kills.length, JSON.stringify(x.clips).length);
     console.log(x.player.hero, x.player.role, x.grade.letter, x.grade.score, x.areas.map((a) => `${a.key}:${a.letter}`).join(' '), '|', x.mistakes.map((m) => m.tag).join(','));
   }
   console.log(JSON.stringify(analyze(real, bench, 1), null, 1).slice(0, 2500));
 }
 console.log('analyze ok');
+// Heat-map cells: Radiant fountain area is bottom left, Dire turned onto the same cell
+import { cellOf, radiantSide, GRID } from '../src/lib/coach/heat.js';
+assert.equal(cellOf([16384 - 9000, 16384 - 9000]), 0);
+assert.equal(cellOf(radiantSide([16384 + 9000, 16384 + 9000], 'dire')), 0);
+assert.equal(cellOf([16384 + 9000, 16384 + 9000]), GRID * GRID - 1);
+console.log('heat ok');

@@ -132,6 +132,11 @@ Hero pages have a "Game timeline" section (`src/components/TimelinePanel.tsx` on
 - Benchmarks: `python scripts/opendota/benchmarks.py . 7.42` writes `public/replay/benchmarks.json` from the `cache/tl_<npc>.json` rows of `fetch_timeline.py` (fetch any missing hero first) and the item timings in `src/data/builds.json`. Webpack keeps that file when it cleans `public/replay`.
 - Checked against OpenDota on match 9155014743: last hits, gold, XP, item times and ward counts match.
 
+## Fights, death replays and pro movement
+
+- `replay/src/lib/coach/teamplay.js` adds fights (two or more deaths within 15 s and 3000 units), ganks, teamplay percentages and death clips (every hero's position for the 20 s before each death of the player) to the report. The report page plays the clips on the minimap, and "Watch in the full replay" opens `#/matches/<id>?t=<seconds>&p=<slot>`, which jumps there with that player's camera.
+- Pro movement: `node replay/bin/collect-pro.mjs "D:/ai projects/dota-ai/pro-dossiers" 60 k/3` (run k = 0, 1, 2 side by side; downloads are slow, about 3 to 5 minutes per match) keeps one dossier per recent pro match and skips matches already there. Valve keeps replays for about two weeks, so run it every week. Then `cd replay && node bin/pro-heat.mjs "D:/ai projects/dota-ai/pro-dossiers"` writes `public/replay/promoves/<hero>.json` (32x32 grid per 10-minute phase, from Radiant's side). The report compares movement once a hero has 3 or more pro games, and flags OFF_PRO_MAP below 50% in the first 10 minutes.
+
 ## Accounts and saved reports
 
 - `deploy/coach_api.py` (stdlib only, called from `serve.py` for `/api/*` except the replay proxy): register/login with scrypt passwords and an HttpOnly `dc_session` cookie, saved reports (one per user, match and hero; anyone with the id can read it, which is the share link `/replay/#/r/<id>`), and goals. POSTs must be JSON, which blocks cross-site form posts. Ten failed logins per IP lock that IP out for 15 minutes.

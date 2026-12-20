@@ -14,7 +14,7 @@ const StyledReplayView = styled.div`
   height: 100%;
 `;
 
-const ReplayView = observer(({ replay }) => {
+const ReplayView = observer(({ replay, startAt = null, focusSlot = null }) => {
   const {
     camera,
     cameraID,
@@ -28,7 +28,7 @@ const ReplayView = observer(({ replay }) => {
     setPlaybackSpeed,
     setPlaying,
     setSelection,
-  } = useReplayController(replay);
+  } = useReplayController(replay, { startAt, focusSlot });
 
   return (
     <StyledReplayView>

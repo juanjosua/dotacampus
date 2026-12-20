@@ -2,6 +2,8 @@
 // Pure function: no DOM, no network, so it runs and is tested in Node too.
 import { MINUTE_FIELDS } from './extract.js';
 import { heroesByName } from '../definitions/index.js';
+import teamplay from './teamplay.js';
+import { movementMatch } from './heat.js';
 
 const F = Object.fromEntries(MINUTE_FIELDS.map((k, i) => [k, i]));
 const OBS_RADIUS = 1600;
@@ -30,6 +32,7 @@ export const RULES = {
   FEW_WARDS: 'Buy an observer ward every time one is in stock and place it before the next rune.',
   LOW_KP: 'When your team starts a fight on the minimap, drop the wave and walk there.',
   MISSED_DETECTION: 'When the enemy picks an invisible hero, carry dust or a sentry from the first fight on.',
+  OFF_PRO_MAP: 'Before the game, look at where pros on your hero stand in the first 10 minutes, and play from those spots.',
 };
 
 function roleOf(dossier, slot) {
@@ -62,7 +65,7 @@ function compareRow(label, you, pro, unit = '') {
   return { label, you, pro, unit, ratio: pro ? you / pro : null };
 }
 
-export default function analyze(dossier, bench, slot) {
+export default function analyze(dossier, bench, slot, heat = null) {
   const me = dossier.players[slot];
   const hero = npcId(me.hero);
   const { rank, role } = roleOf(dossier, slot);
@@ -215,6 +218,17 @@ export default function analyze(dossier, bench, slot) {
     });
   }
 
+  // ---- Movement against pro heat maps (only with enough pro games on this hero)
+  const movement = heat && heat.games >= 3 ? movementMatch(dossier.track[slot], me.team, heat) : null;
+  if (movement && movement[0].pct !== null && movement[0].pct < 50) {
+    mistakes.push({
+      tag: 'OFF_PRO_MAP', t: 0, severity: movement[0].pct < 30 ? 2 : 1,
+      title: `Only ${movement[0].pct}% of your first 10 minutes were where pros play this hero`,
+      detail: `Pros on this hero (${heat.games} recent games) spend their laning stage in other places; see the movement maps.`,
+      fix: 'Copy the pro laning spots: the lane they pick and where they stand between waves.',
+    });
+  }
+
   // ---- Areas and grade
   const areas = [
     { key: 'farm', label: 'Farming', score: ratioScore(avgRatio(farmRows)), rows: farmRows, weight: role === 'core' ? 3 : 1 },
@@ -272,7 +286,7 @@ export default function analyze(dossier, bench, slot) {
   const series = (field) => dossier.minutes.map((row) => row[slot][F[field]]);
 
   return {
-    v: 1,
+    v: 2,
     matchId: dossier.matchId,
     duration: dossier.duration,
     player: { slot, name: me.name, hero, team: me.team, won, role, rank },
@@ -293,5 +307,7 @@ export default function analyze(dossier, bench, slot) {
     wards: myWards.filter((w) => w.p === slot),
     items: itemRows,
     missed,
+    movement: movement && { games: heat.games, phases: movement },
+    ...teamplay(dossier, slot),
   };
 }
