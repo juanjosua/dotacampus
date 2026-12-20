@@ -3,7 +3,8 @@
 # site/ is the committed static build (npm run build:site), so the VPS needs no Node.
 set -euo pipefail
 cd /opt/dotacampus
-git pull --ff-only
+# re-run after the pull, so the new version of this script is the one that runs
+[ -n "${SETUP_PULLED:-}" ] || { git pull --ff-only; SETUP_PULLED=1 exec bash "$0"; }
 # Python packages for Gaben (deploy/requirements.txt) live in a venv; the site itself needs only the stdlib
 [ -x .venv/bin/python ] || python3 -m venv .venv
 .venv/bin/pip install -q -r deploy/requirements.txt
