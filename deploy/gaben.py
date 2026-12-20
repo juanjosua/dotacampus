@@ -18,11 +18,11 @@ EXAMPLES_SQL = """CREATE TABLE IF NOT EXISTS gaben_examples (
   prompt INTEGER NOT NULL, attempt INTEGER NOT NULL, facts TEXT NOT NULL, answer TEXT NOT NULL, wrong TEXT NOT NULL, ok INTEGER NOT NULL)"""
 
 
-def save_example(conn, origin, ref, sheet, answer, wrong, attempt):
+def save_example(conn, origin, ref, sheet, answer, wrong, attempt, model=MODEL):
     """origin: 'user' (a saved report) or 'pro' (offline builder); ref: report id or '<match>:<slot>'. No user ids."""
     conn.execute(
         "INSERT INTO gaben_examples (created, origin, ref, model, prompt, attempt, facts, answer, wrong, ok) VALUES (?,?,?,?,?,?,?,?,?,?)",
-        (int(__import__("time").time()), origin, ref, MODEL, PROMPT_VERSION, attempt, json.dumps(sheet, ensure_ascii=False),
+        (int(__import__("time").time()), origin, ref, model, PROMPT_VERSION, attempt, json.dumps(sheet, ensure_ascii=False),
          json.dumps(answer, ensure_ascii=False), json.dumps(wrong), 0 if wrong else 1),
     )
 
@@ -159,10 +159,29 @@ def ask_claude(fact_sheet, extra=None):
     return json.loads(text)
 
 
+def ask_ollama(model, num_ctx=5120, url="http://localhost:11434/api/chat"):
+    """An `ask` for opinion() that runs an open model through a local Ollama server (no Claude).
+    num_ctx 5120 keeps Qwen 2.5 14B fully on a 12 GB GPU and fits the largest fact sheets seen (about 3,800 tokens)."""
+    import urllib.request
+
+    def ask(fact_sheet, extra=None):
+        content = user_message(fact_sheet) + ("\n\n" + extra if extra else "")
+        body = {"model": model, "stream": False, "format": SCHEMA, "options": {"num_ctx": num_ctx},
+                "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": content}]}
+        req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
+        r = json.load(urllib.request.urlopen(req, timeout=900))
+        # Ollama silently drops the start of a prompt that does not fit; a full context means the facts were cut
+        if r.get("prompt_eval_count", 0) + r.get("eval_count", 0) >= num_ctx - 16:
+            raise RuntimeError(f"context full ({r.get('prompt_eval_count')} prompt tokens): facts may be cut")
+        return json.loads(r["message"]["content"])
+
+    return ask
+
+
 def opinion(report, recurring, ask=ask_claude, log=None):
     """{verdict, strengths, focus, drills, source}; source is 'gaben' or 'template'.
     log(sheet, answer, wrong, attempt) is called for every Claude answer, accepted or not."""
-    if not os.environ.get("ANTHROPIC_API_KEY"):
+    if ask is ask_claude and not os.environ.get("ANTHROPIC_API_KEY"):
         return template(report, recurring) | {"source": "template"}
     sheet = facts(report, recurring)
     extra = None
@@ -170,7 +189,7 @@ def opinion(report, recurring, ask=ask_claude, log=None):
         try:
             answer = ask(sheet, extra)
         except Exception as e:  # noqa: BLE001 - any API failure falls back to the template
-            print("gaben: claude failed:", e)
+            print("gaben: model failed:", e)
             break
         wrong = bad_numbers(answer, sheet)
         if log:

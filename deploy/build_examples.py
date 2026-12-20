@@ -8,6 +8,8 @@ database into training files. Reports already answered are skipped, so a stopped
 Usage:
   python deploy/build_examples.py <reports.jsonl> <examples.db> --dry-run     count and estimate cost, no API calls
   python deploy/build_examples.py <reports.jsonl> <examples.db> [--limit N]   needs ANTHROPIC_API_KEY
+  python deploy/build_examples.py <reports.jsonl> <examples.db> --ollama qwen2.5:14b [--limit N]
+                                                     a local open model through Ollama: free, about 16 s each on an RTX 3060
 """
 import json
 import os
@@ -24,6 +26,8 @@ PRICE_IN, PRICE_OUT, OUT_TOKENS = 4.0, 20.0, 1500
 def main(args):
     path, db = args[0], args[1]
     dry = "--dry-run" in args
+    ollama = args[args.index("--ollama") + 1] if "--ollama" in args else None
+
     limit = int(args[args.index("--limit") + 1]) if "--limit" in args else None
     conn = sqlite3.connect(db)
     conn.execute(gaben.EXAMPLES_SQL)
@@ -39,17 +43,20 @@ def main(args):
 
     tokens_in = sum((len(gaben.SYSTEM) + len(gaben.user_message(gaben.facts(r["report"], [])))) / 3.5 for r in todo)
     cost = tokens_in / 1e6 * PRICE_IN + len(todo) * OUT_TOKENS / 1e6 * PRICE_OUT
-    print(f"{len(done)} done, {len(todo)} to do, about {tokens_in / max(1, len(todo)):.0f} input tokens each, "
-          f"estimated ${cost:.2f} (retries add more)")
+    print(f"{len(done)} done, {len(todo)} to do, about {tokens_in / max(1, len(todo)):.0f} input tokens each"
+          + ("" if ollama else f", estimated ${cost:.2f} with Claude (retries add more)"))
+    if ollama:
+        print(f"with {ollama} on Ollama: free, roughly {len(todo) * 17 / 3600:.1f} hours at 17 s each")
     if dry:
         return
-    if not os.environ.get("ANTHROPIC_API_KEY"):
+    ask, model = (gaben.ask_ollama(ollama), f"ollama:{ollama}") if ollama else (gaben.ask_claude, gaben.MODEL)
+    if not ollama and not os.environ.get("ANTHROPIC_API_KEY"):
         sys.exit("ANTHROPIC_API_KEY is not set: nothing to do (use --dry-run for the estimate)")
 
     accepted = 0
     for i, row in enumerate(todo, 1):
-        result = gaben.opinion(row["report"], [], log=lambda sheet, answer, wrong, attempt: gaben.save_example(
-            conn, "pro", row["ref"], sheet, answer, wrong, attempt))
+        result = gaben.opinion(row["report"], [], ask=ask, log=lambda sheet, answer, wrong, attempt: gaben.save_example(
+            conn, "pro", row["ref"], sheet, answer, wrong, attempt, model))
         conn.commit()  # after every report, so a stopped run keeps its work
         accepted += result["source"] == "gaben"
         print(f"{i}/{len(todo)} {row['ref']} {result['source']}", flush=True)

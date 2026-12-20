@@ -144,6 +144,7 @@ Hero pages have a "Game timeline" section (`src/components/TimelinePanel.tsx` on
 - Self-checks: `python deploy/test_gaben.py` (no API calls) and `python deploy/test_coach_api.py`.
 - Training data for our own coach model: every Claude answer (accepted, and rejected by the number check) is saved in the `gaben_examples` table with its fact sheet, origin `user` or `pro`, and `PROMPT_VERSION` (bump it when the prompt or fact sheet changes). No user ids are stored. `python deploy/export_examples.py <coach.db> <out dir>` writes `sft.jsonl` (system, fact sheet, answer) and `dpo.jsonl` (rejected answer and accepted rewrite of one fact sheet).
 - Pro examples, built offline: `node replay/bin/pro-reports.mjs "D:/ai projects/dota-ai/pro-dossiers" reports.jsonl`, then `python deploy/build_examples.py reports.jsonl examples.db --dry-run` for the count and a cost estimate, and without `--dry-run` (needs `ANTHROPIC_API_KEY`, paid) to ask Claude. It resumes where it stopped.
+- Without Claude: add `--ollama qwen2.5:14b` to `build_examples.py` to have a local open model write the answers (`gaben.ask_ollama`, free). On the RTX 3060 it takes about 16 s per answer at `num_ctx` 5120, which keeps the 14B fully on the GPU; a reply that fills the context is refused, because Ollama silently cuts the start of a long prompt. The dataset lives in `D:/ai projects/dota-ai/gaben-data/` (`pro-reports.jsonl`, `examples.db`); the `model` column says who wrote each answer.
 
 ## Trained models (our own, from pro games)
 

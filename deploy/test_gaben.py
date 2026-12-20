@@ -60,4 +60,18 @@ chat = json.loads(open(os.path.join(out, "sft.jsonl")).readline())["messages"]
 assert [m["role"] for m in chat] == ["system", "user", "assistant"] and "source" not in json.loads(chat[2]["content"])
 pair = json.loads(open(os.path.join(out, "dpo.jsonl")).readline())
 assert "63" in pair["rejected"] and "63" not in pair["chosen"]
+# Ollama: works without an Anthropic key, and a full context (cut facts) is refused
+import io, urllib.request
+def fake_urlopen(reply):
+    return lambda req, timeout=0: io.BytesIO(json.dumps(reply).encode())
+real = urllib.request.urlopen
+os.environ.pop("ANTHROPIC_API_KEY", None)
+try:
+    urllib.request.urlopen = fake_urlopen({"message": {"content": json.dumps(good)}, "prompt_eval_count": 2300, "eval_count": 350})
+    r = gaben.opinion(report, recurring, ask=gaben.ask_ollama("qwen2.5:14b"))
+    assert r["source"] == "gaben", r
+    urllib.request.urlopen = fake_urlopen({"message": {"content": json.dumps(good)}, "prompt_eval_count": 4900, "eval_count": 300})
+    assert gaben.opinion(report, recurring, ask=gaben.ask_ollama("qwen2.5:14b"))["source"] == "template", "cut facts are not used"
+finally:
+    urllib.request.urlopen = real
 print("gaben ok")
