@@ -15,6 +15,14 @@ const ReportPage = loadable(() => (
   import(/* webpackChunkName: 'coach' */ './pages/ReportPage.jsx')
 ));
 
+const SharedReportPage = loadable(() => (
+  import(/* webpackChunkName: 'coach' */ './pages/coach/SharedReportPage.jsx')
+));
+
+const ProgressPage = loadable(() => (
+  import(/* webpackChunkName: 'coach' */ './pages/coach/ProgressPage.jsx')
+));
+
 const FindMatchModal = loadable(() => (
   import(/* webpackChunkName: 'parser+viewer' */ './pages/main/modals/FindMatchModal.jsx')
 ));
@@ -42,6 +50,14 @@ const ReDota = () => (
               <SelectReplayModal />
             </Route>
           </MainPage>
+        </Route>
+
+        <Route path="/r/:id">
+          <SharedReportPage />
+        </Route>
+
+        <Route path="/progress">
+          <ProgressPage />
         </Route>
 
         <Route path="/matches/:id/report">

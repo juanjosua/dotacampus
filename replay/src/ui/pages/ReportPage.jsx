@@ -9,9 +9,11 @@ import analyze, { clock } from '../../lib/coach/analyze.js';
 import db from '../../lib/database/index.js';
 import { heroesByName, itemsByName } from '../../lib/definitions/index.js';
 import { useAsyncEffect, useTitle } from '../hooks/index.js';
+import * as api from '../../lib/coach/api.js';
+import { AccountBar, LoginBox, useAccount } from './coach/Account.jsx';
 
 // Dotacampus palette
-const C = {
+export const C = {
   gold: '#f2b33d', pale: '#ffd98a', flame: '#f58220', ember: '#e3402a', crimson: '#9e1f1f', stone: '#a3a5ae', charcoal: '#0d0d10',
 };
 const GRADE_COLOR = { S: C.pale, A: C.gold, B: C.flame, C: C.stone, D: C.ember, F: C.crimson };
@@ -19,10 +21,10 @@ const MAP = { center: 16384, size: 19134, id: '7.40' };
 const DOSSIER_KEY = (id) => `coach:dossier:${id}`;
 const ME_KEY = 'coach:me';
 
-const heroName = (npc) => heroesByName[`npc_dota_hero_${npc}`]?.localized_name || npc.replace(/_/g, ' ');
-const itemName = (key) => itemsByName[key]?.dname || key.replace(/_/g, ' ');
+export const heroName = (npc) => heroesByName[`npc_dota_hero_${npc}`]?.localized_name || npc.replace(/_/g, ' ');
+export const itemName = (key) => itemsByName[key]?.dname || key.replace(/_/g, ' ');
 
-const Page = styled(ContentPage)`
+export const Page = styled(ContentPage)`
   section { margin: 2em 0; }
   h2 { color: ${C.gold}; }
   table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
@@ -35,7 +37,7 @@ const Page = styled(ContentPage)`
   button.pick:hover { border-color: ${C.gold}; }
 `;
 
-const Grade = ({ letter: l, big }) => (
+export const Grade = ({ letter: l, big }) => (
   <span style={{ color: GRADE_COLOR[l], fontWeight: 700, fontSize: big ? '4rem' : '1.2rem', lineHeight: 1 }}>{l}</span>
 );
 
@@ -69,7 +71,7 @@ const Chart = ({ title, you, pro: fullPro }) => {
 };
 
 const toPct = (v) => `${(0.5 + (v - MAP.center) / MAP.size) * 100}%`;
-const DeathMap = ({ deaths, wards }) => (
+export const DeathMap = ({ deaths, wards }) => (
   <div className="card">
     <strong>Deaths and wards</strong>
     <div style={{ position: 'relative', width: '100%', maxWidth: 420, aspectRatio: '1', marginTop: 8 }}>
@@ -104,7 +106,7 @@ const DeathMap = ({ deaths, wards }) => (
   </div>
 );
 
-const Report = ({ report }) => {
+export const Report = ({ report }) => {
   const { player, grade, areas } = report;
   const d2pt = `https://dota2protracker.com/hero/${encodeURIComponent(heroName(player.hero))}`;
   return (
@@ -276,8 +278,10 @@ const ReportPage = () => {
   }, () => {}, [id]);
 
   // Pick the player automatically when we have seen their Steam ID before
+  const [autoPicked, setAutoPicked] = useState(false);
   useEffect(() => {
-    if (!dossier || slot !== null) return;
+    if (!dossier || slot !== null || autoPicked) return;
+    setAutoPicked(true); // only once, so "Pick another player" shows the list
     const me = localStorage.getItem(ME_KEY);
     const found = dossier.players.findIndex((p) => p.steamId && p.steamId === me);
     if (found >= 0) setSlot(found);
@@ -287,6 +291,13 @@ const ReportPage = () => {
     dossier && bench && slot !== null ? analyze(dossier, bench, slot) : null
   ), [dossier, bench, slot]);
 
+  const [username, setUsername] = useAccount();
+  const [saved, setSaved] = useState(null);
+  useEffect(() => setSaved(null), [report]);
+  const save = async () => {
+    try { setSaved({ id: (await api.saveReport(report)).id }); } catch (e) { setSaved({ error: e.message }); }
+  };
+
   const choose = (i) => {
     const p = dossier.players[i];
     if (p.steamId) localStorage.setItem(ME_KEY, p.steamId);
@@ -295,7 +306,10 @@ const ReportPage = () => {
 
   return (
     <Page>
-      <p><Link to={`/matches/${id}`}>← Watch the replay</Link> · <Link to="/">All matches</Link></p>
+      <p>
+        <Link to={`/matches/${id}`}>← Watch the replay</Link> · <Link to="/">All matches</Link> · <Link to="/progress">My progress</Link>
+        {' '}<AccountBar username={username} setUsername={setUsername} />
+      </p>
       <h1>Coach report</h1>
       {error && <p style={{ color: C.ember }}>{error}</p>}
       {!error && !dossier && (
@@ -318,6 +332,19 @@ const ReportPage = () => {
           <p className="muted">
             Not you? <button type="button" className="pick" style={{ padding: '2px 8px' }} onClick={() => setSlot(null)}>Pick another player</button>
           </p>
+          {username === null && <LoginBox why="Log in to save this report, share it and track your progress" onLogin={setUsername} />}
+          {username && (
+            <div className="card">
+              {!saved && <button type="button" className="pick" onClick={save}>Save to my reports</button>}
+              {saved?.id && (
+                <span>
+                  Saved. Share link: <input readOnly value={api.shareUrl(saved.id)} onFocus={(e) => e.target.select()} style={{ width: '60%', background: '#0d0d10', color: '#ffd98a', border: '1px solid #a3a5ae', padding: 4 }} />
+                  {' '}<Link to="/progress">See my progress</Link>
+                </span>
+              )}
+              {saved?.error && <span style={{ color: C.ember }}>{saved.error}</span>}
+            </div>
+          )}
           <Report report={report} />
         </>
       )}

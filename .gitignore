@@ -45,3 +45,4 @@ scripts/scenarios/out/
 # replay viewer (replay/)
 /replay/node_modules
 /replay/dota/compiled.cjs
+/data

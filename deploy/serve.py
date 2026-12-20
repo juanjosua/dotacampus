@@ -7,6 +7,8 @@ import urllib.parse
 import urllib.request
 from functools import partial
 
+import coach_api
+
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site")
 
 
@@ -18,7 +20,32 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def do_GET(self):
         if self.path.startswith("/api/replay?"):
             return self.proxy_replay()
+        if self.path.startswith("/api/"):
+            return coach_api.handle(self)
         super().do_GET()
+
+    def do_POST(self):
+        if self.path.startswith("/api/"):
+            return coach_api.handle(self)
+        self.send_error(405)
+
+    def do_DELETE(self):
+        self.do_POST()
+
+    def end_headers_plain(self):
+        # API responses set their own Cache-Control
+        http.server.SimpleHTTPRequestHandler.end_headers(self)
+
+    def translate_path(self, path):
+        # Next 16 asks for "<dir>/__next.A.B.__PAGE__.txt" but the export writes "<dir>/__next.A/B/__PAGE__.txt"
+        local = super().translate_path(path)
+        head, name = os.path.split(local)
+        if name.startswith("__next.") and name.endswith(".txt") and not os.path.exists(local):
+            parts = name[len("__next."):-len(".txt")].split(".")
+            nested = os.path.join(head, "__next." + parts[0], *parts[1:]) + ".txt"
+            if os.path.exists(nested):
+                return nested
+        return local
 
     def proxy_replay(self):
         """Stream a replay file from Valve for the browser viewer (Valve sends no CORS headers)."""

@@ -132,6 +132,13 @@ Hero pages have a "Game timeline" section (`src/components/TimelinePanel.tsx` on
 - Benchmarks: `python scripts/opendota/benchmarks.py . 7.42` writes `public/replay/benchmarks.json` from the `cache/tl_<npc>.json` rows of `fetch_timeline.py` (fetch any missing hero first) and the item timings in `src/data/builds.json`. Webpack keeps that file when it cleans `public/replay`.
 - Checked against OpenDota on match 9155014743: last hits, gold, XP, item times and ward counts match.
 
+## Accounts and saved reports
+
+- `deploy/coach_api.py` (stdlib only, called from `serve.py` for `/api/*` except the replay proxy): register/login with scrypt passwords and an HttpOnly `dc_session` cookie, saved reports (one per user, match and hero; anyone with the id can read it, which is the share link `/replay/#/r/<id>`), and goals. POSTs must be JSON, which blocks cross-site form posts. Ten failed logins per IP lock that IP out for 15 minutes.
+- The database is SQLite in `$STATE_DIRECTORY/coach.db`: `/var/lib/dotacampus` on the VPS (`StateDirectory=` in the service), `data/coach.db` locally (gitignored). Back it up before risky server changes.
+- Self-check: `python deploy/test_coach_api.py` (throwaway database).
+- Pages: `replay/src/ui/pages/coach/` (Account, SharedReportPage, ProgressPage). The progress page works out trends, recurring mistakes and the death file in the browser from the saved reports.
+
 ## Deploy
 
 1. Run `npm run build:site`. It writes `site/`, which is committed.

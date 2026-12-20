@@ -21,7 +21,7 @@ export const letter = (s) => (s >= 90 ? 'S' : s >= 80 ? 'A' : s >= 65 ? 'B' : s 
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 export const clock = (t) => `${t < 0 ? '-' : ''}${Math.floor(Math.abs(t) / 60)}:${String(Math.abs(t) % 60).padStart(2, '0')}`;
 
-const RULES = {
+export const RULES = {
   DEATH_NO_VISION: 'Before you walk past the river, check the minimap for a ward of yours there. No ward, no walk.',
   DEATH_ALONE: 'In the first 20 minutes, never stand in the enemy half without a teammate in sight.',
   CS_BEHIND: 'For the first 10 minutes, say every last hit out loud and aim for 6 per minute.',
