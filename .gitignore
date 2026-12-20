@@ -46,3 +46,4 @@ scripts/scenarios/out/
 /replay/node_modules
 /replay/dota/compiled.cjs
 /data
+__pycache__/
