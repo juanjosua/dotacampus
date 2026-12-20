@@ -12,8 +12,8 @@ module.exports = {
   entry: './src/ui/bootstrap.jsx',
   output: {
     path: path.join(__dirname, '..', 'public', 'replay'),
-    // images live only in public/replay/images (committed once), so keep them
-    clean: { keep: /^images[\\/]/ },
+    // images and benchmarks.json are not webpack output, so keep them
+    clean: { keep: /^(images[\\/]|benchmarks\.json$)/ },
     filename: 'redota-[name]-[chunkhash:8].js',
   },
   resolve: {

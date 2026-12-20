@@ -3,11 +3,11 @@ import styled, { css } from 'styled-components';
 import { Link as RouterLink } from 'react-router-dom';
 
 const StyledLink = styled(RouterLink)`
-  color: #C22E1F;
+  color: #f58220;
   text-decoration: none;
 
   &:hover, &:focus {
-    color: #FF1700;
+    color: #ffd98a;
   }
 
   ${(props) => props.grayscale && css`

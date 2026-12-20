@@ -6,7 +6,7 @@ const StyledNotice = styled.p`
   text-align: center;
 
   ${(props) => props.kind === 'error' && css`
-    color: #C22E1F;
+    color: #e3402a;
   `}
 
   ${(props) => props.kind === 'warning' && css`

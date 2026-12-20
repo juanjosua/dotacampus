@@ -11,6 +11,10 @@ const MatchPage = loadable(() => (
   import(/* webpackChunkName: 'parser+viewer' */ './pages/MatchPage.jsx')
 ));
 
+const ReportPage = loadable(() => (
+  import(/* webpackChunkName: 'coach' */ './pages/ReportPage.jsx')
+));
+
 const FindMatchModal = loadable(() => (
   import(/* webpackChunkName: 'parser+viewer' */ './pages/main/modals/FindMatchModal.jsx')
 ));
@@ -38,6 +42,10 @@ const ReDota = () => (
               <SelectReplayModal />
             </Route>
           </MainPage>
+        </Route>
+
+        <Route path="/matches/:id/report">
+          <ReportPage />
         </Route>
 
         <Route path="/matches/:id">

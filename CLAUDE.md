@@ -124,6 +124,14 @@ Hero pages have a "Game timeline" section (`src/components/TimelinePanel.tsx` on
 - dotaconstants only knows patches up to 7.41, so 7.42 replays use the 7.40 map backdrop.
 - The coach ("Gaben") plan is in `D:/ai projects/dota-ai/PLAN.md`.
 
+## Coach report (`/replay/#/matches/<id>/report`)
+
+- `replay/src/lib/coach/extract.js` walks a whole replay once and returns the Match Dossier: per-second hero positions, per-minute net worth/gold/XP/last hits/K/D/A/level, deaths, wards (owner is the hero or the player controller handle) and items (first second a handle shows up in a hero's slots). In the browser it runs in `workers/CoachExtractor.worker.js` (about 20 s per 30-minute game); the dossier is cached in localStorage.
+- `replay/src/lib/coach/analyze.js` is pure: dossier + benchmarks + player slot gives grades, mistakes, story, timeline, charts, deaths and item rows. Role is the net worth rank inside the team at 10:00 (top 3 = core). The page is `replay/src/ui/pages/ReportPage.jsx`.
+- Node tools: `node replay/bin/extract.js <replay.dem> <out.json>` and `node replay/spec/analyze.test.mjs [dossier.json]` (self-check, prints every player's grade for a real dossier). Valve now serves zstd data under `.dem.bz2` names.
+- Benchmarks: `python scripts/opendota/benchmarks.py . 7.42` writes `public/replay/benchmarks.json` from the `cache/tl_<npc>.json` rows of `fetch_timeline.py` (fetch any missing hero first) and the item timings in `src/data/builds.json`. Webpack keeps that file when it cleans `public/replay`.
+- Checked against OpenDota on match 9155014743: last hits, gold, XP, item times and ward counts match.
+
 ## Deploy
 
 1. Run `npm run build:site`. It writes `site/`, which is committed.

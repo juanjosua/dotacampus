@@ -68,6 +68,9 @@ const MatchPage = () => {
       <StyledCloseLink to="/">
         <Icon name="times" /> Close Replay
       </StyledCloseLink>
+      <StyledCloseLink to={`/matches/${id}/report`} style={{ right: '140px' }}>
+        Coach report
+      </StyledCloseLink>
 
       <ErrorBoundary context="replay">
         <ReplayView replay={replay} />

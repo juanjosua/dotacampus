@@ -1,0 +1,297 @@
+// Turns a Match Dossier (extract.js) plus pro benchmarks into the coach report for one player.
+// Pure function: no DOM, no network, so it runs and is tested in Node too.
+import { MINUTE_FIELDS } from './extract.js';
+import { heroesByName } from '../definitions/index.js';
+
+const F = Object.fromEntries(MINUTE_FIELDS.map((k, i) => [k, i]));
+const OBS_RADIUS = 1600;
+const ALONE_RADIUS = 1200;
+const MAP_CENTER = 16384;
+// Heroes whose kit leans on invisibility, so detection is a must-buy against them
+const INVIS_HEROES = new Set([
+  'riki', 'bounty_hunter', 'clinkz', 'nyx_assassin', 'weaver', 'templar_assassin',
+  'mirana', 'invoker', 'sand_king', 'treant', 'broodmother', 'slark',
+]);
+const DETECTION = new Set(['dust', 'ward_sentry', 'ward_dispenser', 'gem', 'necronomicon']);
+
+const npcId = (hero) => (hero || '').replace('npc_dota_hero_', '');
+const clamp = (v, lo = 0, hi = 100) => Math.max(lo, Math.min(hi, v));
+const ratioScore = (r) => clamp(Math.round(80 * r + 5));
+export const letter = (s) => (s >= 90 ? 'S' : s >= 80 ? 'A' : s >= 65 ? 'B' : s >= 50 ? 'C' : s >= 35 ? 'D' : 'F');
+const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+export const clock = (t) => `${t < 0 ? '-' : ''}${Math.floor(Math.abs(t) / 60)}:${String(Math.abs(t) % 60).padStart(2, '0')}`;
+
+const RULES = {
+  DEATH_NO_VISION: 'Before you walk past the river, check the minimap for a ward of yours there. No ward, no walk.',
+  DEATH_ALONE: 'In the first 20 minutes, never stand in the enemy half without a teammate in sight.',
+  CS_BEHIND: 'For the first 10 minutes, say every last hit out loud and aim for 6 per minute.',
+  XP_BEHIND: 'Stay in range of dying enemy creeps for XP even when you cannot last hit them.',
+  LATE_CORE_ITEM: 'Plan your next core item at the fountain and farm the closest safe wave until you have it.',
+  FEW_WARDS: 'Buy an observer ward every time one is in stock and place it before the next rune.',
+  LOW_KP: 'When your team starts a fight on the minimap, drop the wave and walk there.',
+  MISSED_DETECTION: 'When the enemy picks an invisible hero, carry dust or a sentry from the first fight on.',
+};
+
+function roleOf(dossier, slot) {
+  const m = dossier.minutes[Math.min(10, dossier.minutes.length - 1)];
+  const team = dossier.players[slot].team;
+  const mates = dossier.players.map((p, i) => i).filter((i) => dossier.players[i].team === team);
+  const rank = mates.sort((a, b) => m[b][F.nw] - m[a][F.nw]).indexOf(slot) + 1;
+  return { rank, role: rank <= 3 ? 'core' : 'support' };
+}
+
+function benchFor(bench, hero, role) {
+  const h = bench.heroes[npcId(hero)];
+  if (h?.[role]) return { ...h[role], source: 'hero' };
+  return { ...bench.roles[role], source: 'role' };
+}
+
+// Pro item timings for this hero: the build position that matches the player's farm rank
+function proItems(bench, hero, rank) {
+  const byPos = bench.items[npcId(hero)] || {};
+  const positions = Object.keys(byPos);
+  if (!positions.length) return [];
+  const pos = positions.includes(String(rank)) ? String(rank)
+    : positions.sort((a, b) => Math.abs(a - rank) - Math.abs(b - rank))[0];
+  return byPos[pos];
+}
+
+const valueAt = (dossier, slot, minute, field) => dossier.minutes[minute]?.[slot]?.[F[field]];
+
+function compareRow(label, you, pro, unit = '') {
+  return { label, you, pro, unit, ratio: pro ? you / pro : null };
+}
+
+export default function analyze(dossier, bench, slot) {
+  const me = dossier.players[slot];
+  const hero = npcId(me.hero);
+  const { rank, role } = roleOf(dossier, slot);
+  const pro = benchFor(bench, me.hero, role);
+  const lastMin = dossier.minutes.length - 1;
+  const mates = dossier.players.map((p, i) => i).filter((i) => i !== slot && dossier.players[i].team === me.team);
+  const enemies = dossier.players.map((p, i) => i).filter((i) => dossier.players[i].team !== me.team);
+  const won = dossier.winner ? dossier.winner === me.team : null;
+  const mistakes = [];
+  const at = (m, field) => valueAt(dossier, slot, m, field);
+  const proAt = (key, m) => pro[key]?.[m]?.[1];
+  const cmpMin = (m) => Math.min(m, lastMin, (pro.gold?.length || 1) - 1);
+
+  // ---- Farming and experience
+  const m10 = cmpMin(10);
+  const m20 = cmpMin(20);
+  const farmRows = [
+    compareRow(`Last hits at ${m10}:00`, at(m10, 'lh'), proAt('lh', m10)),
+    compareRow(`Gold earned at ${m10}:00`, at(m10, 'gold'), proAt('gold', m10)),
+  ];
+  if (m20 > m10) {
+    farmRows.push(compareRow(`Last hits at ${m20}:00`, at(m20, 'lh'), proAt('lh', m20)));
+    farmRows.push(compareRow(`Gold earned at ${m20}:00`, at(m20, 'gold'), proAt('gold', m20)));
+  }
+  const xpRows = [compareRow(`XP at ${m10}:00`, at(m10, 'xp'), proAt('xp', m10))];
+  if (m20 > m10) xpRows.push(compareRow(`XP at ${m20}:00`, at(m20, 'xp'), proAt('xp', m20)));
+  const avgRatio = (rows) => {
+    const rs = rows.filter((r) => r.ratio !== null && Number.isFinite(r.ratio)).map((r) => r.ratio);
+    return rs.length ? rs.reduce((a, b) => a + b, 0) / rs.length : 1;
+  };
+
+  const lhRatio = farmRows[0].ratio;
+  if (role === 'core' && lhRatio !== null && lhRatio < 0.7) {
+    mistakes.push({
+      tag: 'CS_BEHIND', t: m10 * 60, severity: lhRatio < 0.5 ? 3 : 2,
+      title: `Only ${farmRows[0].you} last hits at ${m10}:00`,
+      detail: `Pros on ${hero.replace(/_/g, ' ')} have ${farmRows[0].pro} by then. Missing last hits in lane slows every item after.`,
+      fix: 'Watch the creep health bars instead of the enemy hero, and walk to the wave before it reaches your tower.',
+    });
+  }
+  if (xpRows[0].ratio !== null && xpRows[0].ratio < 0.7) {
+    mistakes.push({
+      tag: 'XP_BEHIND', t: m10 * 60, severity: 2,
+      title: `XP at ${m10}:00 is ${Math.round(xpRows[0].ratio * 100)}% of pro level`,
+      detail: 'Low XP means your spells come later and you lose fights you should win.',
+      fix: 'Soak XP from every wave nearby, and do not spend minutes walking between lanes without a purpose.',
+    });
+  }
+
+  // ---- Deaths
+  const myWards = dossier.wards.filter((w) => w.team === me.team);
+  const deaths = dossier.deaths.filter((d) => d.p === slot).map((d) => {
+    const pos = [d.x, d.y];
+    const reasons = [];
+    const seen = myWards.some((w) => w.kind === 'obs' && w.t <= d.t && (w.end === null || w.end >= d.t)
+      && dist([w.x, w.y], pos) <= OBS_RADIUS);
+    if (!seen) reasons.push('NO_VISION');
+    const before = Math.max(0, d.t - 3);
+    const alone = !mates.some((i) => {
+      const p = dossier.track[i][before];
+      return p && dist(p, pos) <= ALONE_RADIUS;
+    });
+    if (alone) reasons.push('ALONE');
+    const side = (d.x - MAP_CENTER) + (d.y - MAP_CENTER);
+    const forward = me.team === 'radiant' ? side > 0 : side < 0;
+    if (forward) reasons.push('ENEMY_HALF');
+    // Alone on the enemy half, and either blind or still in the laning/mid game
+    const avoidable = alone && forward && (!seen || d.t < 20 * 60);
+    return { ...d, reasons, avoidable };
+  });
+  for (const d of deaths.filter((x) => x.avoidable)) {
+    const tag = d.reasons.includes('NO_VISION') ? 'DEATH_NO_VISION' : 'DEATH_ALONE';
+    mistakes.push({
+      tag, t: d.t, severity: d.t < 20 * 60 ? 3 : 2,
+      title: `Avoidable death at ${clock(d.t)}`,
+      detail: [
+        d.reasons.includes('NO_VISION') && 'no ward of your team covered the spot',
+        d.reasons.includes('ALONE') && 'no teammate was within reach',
+        d.reasons.includes('ENEMY_HALF') && 'you were on the enemy half of the map',
+      ].filter(Boolean).join(', ').replace(/^./, (c) => c.toUpperCase()) + '.',
+      fix: tag === 'DEATH_NO_VISION'
+        ? 'Only farm or walk where your team has a ward, or where you can see the enemy heroes on the minimap.'
+        : 'Move with a teammate or stay on your side of the river until you know where the enemy heroes are.',
+    });
+  }
+  const minutesPlayed = Math.max(1, dossier.duration / 60);
+  const deathsPer10 = (deaths.length / minutesPlayed) * 10;
+  const survivalScore = clamp(Math.round(100 - 30 * Math.max(0, deathsPer10 - 0.8)
+    - 8 * deaths.filter((d) => d.avoidable).length));
+
+  // ---- Fighting
+  const teamKills = dossier.minutes[lastMin].reduce((s, row, i) => (
+    dossier.players[i].team === me.team ? s + row[F.k] : s), 0);
+  const kp = teamKills ? (at(lastMin, 'k') + at(lastMin, 'a')) / teamKills : 0;
+  const proKp = role === 'core' ? 0.6 : 0.65;
+  if (dossier.duration > 15 * 60 && teamKills >= 8 && kp < 0.4) {
+    mistakes.push({
+      tag: 'LOW_KP', t: lastMin * 60, severity: 2,
+      title: `You took part in ${Math.round(kp * 100)}% of your team's kills`,
+      detail: `Pros in this role are in about ${Math.round(proKp * 100)}%. Your team fought without you.`,
+      fix: 'Check the minimap every few seconds; when allies group up, join them or push the opposite lane on purpose.',
+    });
+  }
+
+  // ---- Items
+  const myItems = dossier.items.filter((i) => i.p === slot);
+  const firstBuy = new Map();
+  for (const it of myItems) if (!firstBuy.has(it.item)) firstBuy.set(it.item, it.t);
+  const itemRows = proItems(bench, me.hero, rank).map(([key, proMin]) => {
+    const t = firstBuy.get(key);
+    return { key, proMin, t: t ?? null, late: t != null ? t / 60 - proMin : null };
+  });
+  const bought = itemRows.filter((r) => r.t !== null);
+  for (const r of bought.filter((x) => x.late > 5).slice(0, 3)) {
+    mistakes.push({
+      tag: 'LATE_CORE_ITEM', t: r.t, severity: r.late > 10 ? 2 : 1,
+      title: `${r.key.replace(/_/g, ' ')} came ${Math.round(r.late)} minutes after the pro timing`,
+      detail: `Pros finish it around ${r.proMin}:00; you had it at ${clock(r.t)}.`,
+      fix: 'Cut fights you cannot win and farm the safe lane and jungle camps between waves.',
+    });
+  }
+  const avgLate = bought.length ? bought.reduce((s, r) => s + Math.max(0, r.late), 0) / bought.length : 0;
+  const itemScore = bought.length ? clamp(Math.round(95 - 6 * avgLate)) : null;
+
+  const missed = [];
+  const enemyInvis = enemies.map((i) => npcId(dossier.players[i].hero)).filter((h) => INVIS_HEROES.has(h));
+  const teamBought = dossier.items.filter((i) => dossier.players[i.p].team === me.team);
+  if (enemyInvis.length && !teamBought.some((i) => DETECTION.has(i.item))) {
+    missed.push({ key: 'dust', reason: `Enemy ${enemyInvis.map((h) => h.replace(/_/g, ' ')).join(' and ')} can go invisible; your team never bought detection.` });
+    mistakes.push({
+      tag: 'MISSED_DETECTION', t: 10 * 60, severity: 2,
+      title: 'No detection against invisible enemies',
+      detail: missed[0].reason,
+      fix: 'Carry Dust of Appearance or a Sentry Ward once the invisible hero has their spell.',
+    });
+  }
+
+  // ---- Vision
+  const myObs = dossier.wards.filter((w) => w.p === slot && w.kind === 'obs');
+  const mySen = dossier.wards.filter((w) => w.p === slot && w.kind === 'sen');
+  const obsPer10 = (myObs.length / minutesPlayed) * 10;
+  // Measured on 7.42 pro games: a support places about 3 observers per 10 minutes
+  const proObsPer10 = 3;
+  if (role === 'support' && obsPer10 < 1.5) {
+    mistakes.push({
+      tag: 'FEW_WARDS', t: lastMin * 60, severity: 2,
+      title: `${myObs.length} observer wards in ${Math.round(minutesPlayed)} minutes`,
+      detail: `Pro supports place about ${proObsPer10} per 10 minutes; you placed ${obsPer10.toFixed(1)}.`,
+      fix: 'Buy wards on every restock and put them where your cores farm next.',
+    });
+  }
+
+  // ---- Areas and grade
+  const areas = [
+    { key: 'farm', label: 'Farming', score: ratioScore(avgRatio(farmRows)), rows: farmRows, weight: role === 'core' ? 3 : 1 },
+    { key: 'xp', label: 'Experience', score: ratioScore(avgRatio(xpRows)), rows: xpRows, weight: 2 },
+    {
+      key: 'survival', label: 'Survival', score: survivalScore, weight: 3,
+      rows: [compareRow('Deaths', deaths.length, null), compareRow('Avoidable deaths', deaths.filter((d) => d.avoidable).length, 0),
+        compareRow('Deaths per 10 min', +deathsPer10.toFixed(1), 0.8)],
+    },
+    {
+      key: 'fight', label: 'Fighting', score: ratioScore(kp / proKp), weight: 2,
+      rows: [compareRow('Kill participation', Math.round(kp * 100), Math.round(proKp * 100), '%'),
+        compareRow('Kills / assists', `${at(lastMin, 'k')} / ${at(lastMin, 'a')}`, null)],
+    },
+  ];
+  if (itemScore !== null) {
+    areas.push({
+      key: 'items', label: 'Items', score: itemScore, weight: role === 'core' ? 2 : 1,
+      rows: bought.map((r) => compareRow(r.key.replace(/_/g, ' '), clock(r.t), `${r.proMin}:00`)),
+    });
+  }
+  if (role === 'support') areas.push({
+    key: 'vision', label: 'Vision', score: ratioScore(obsPer10 / proObsPer10), weight: 3,
+    rows: [compareRow('Observer wards', myObs.length, null), compareRow('Sentry wards', mySen.length, null),
+      compareRow('Observers per 10 min', +obsPer10.toFixed(1), proObsPer10)],
+  });
+  for (const a of areas) a.letter = letter(a.score);
+  const totalWeight = areas.reduce((s, a) => s + a.weight, 0);
+  const score = Math.round(areas.reduce((s, a) => s + a.score * a.weight, 0) / totalWeight);
+
+  mistakes.sort((a, b) => b.severity - a.severity || a.t - b.t);
+  const biggest = mistakes[0] || null;
+
+  // ---- Story
+  const teamNw = (m, team) => dossier.minutes[m].reduce((s, row, i) => (dossier.players[i].team === team ? s + row[F.nw] : s), 0);
+  const enemyTeam = me.team === 'radiant' ? 'dire' : 'radiant';
+  const lead = (m) => teamNw(m, me.team) - teamNw(m, enemyTeam);
+  const leadText = (m) => {
+    const l = lead(m);
+    return Math.abs(l) < 1000 ? 'the game was even' : `your team was ${l > 0 ? 'ahead' : 'behind'} by ${Math.abs(Math.round(l / 100) * 100)} net worth`;
+  };
+  const story = [];
+  story.push(`Laning (0–${m10}:00): ${at(m10, 'lh')} last hits and level ${at(m10, 'lvl')} on ${heroesByName[me.hero]?.localized_name || hero.replace(/_/g, ' ')}; ${leadText(m10)}.`);
+  if (lastMin >= 20) story.push(`Mid game (10–20:00): you reached ${at(20, 'gold')} gold earned, with ${at(20, 'k')} kills and ${at(20, 'd')} deaths; ${leadText(20)}.`);
+  if (lastMin > 20) story.push(`Late game (20:00–${clock(dossier.duration)}): you ended ${at(lastMin, 'k')}/${at(lastMin, 'd')}/${at(lastMin, 'a')} and ${won === null ? 'the result is unknown' : won ? 'your team won' : 'your team lost'}.`);
+
+  // ---- Timeline
+  const timeline = [
+    ...deaths.map((d) => ({ t: d.t, kind: d.avoidable ? 'mistake' : 'death', text: d.avoidable ? 'Avoidable death' : 'Death' })),
+    ...bought.map((r) => ({ t: r.t, kind: 'item', text: r.key.replace(/_/g, ' ') })),
+    ...myObs.map((w) => ({ t: w.t, kind: 'ward', text: 'Observer ward' })),
+    ...mistakes.filter((m) => !m.tag.startsWith('DEATH')).map((m) => ({ t: m.t, kind: 'mistake', text: m.title })),
+  ].sort((a, b) => a.t - b.t);
+
+  const series = (field) => dossier.minutes.map((row) => row[slot][F[field]]);
+
+  return {
+    v: 1,
+    matchId: dossier.matchId,
+    duration: dossier.duration,
+    player: { slot, name: me.name, hero, team: me.team, won, role, rank },
+    benchmark: { source: pro.source, games: pro.n },
+    grade: { score, letter: letter(score) },
+    areas,
+    story,
+    biggest,
+    rule: biggest ? RULES[biggest.tag] : 'Keep doing what worked: pick one area above below B and focus on it next game.',
+    mistakes,
+    timeline,
+    charts: {
+      gold: { you: series('gold'), pro: pro.gold || [] },
+      xp: { you: series('xp'), pro: pro.xp || [] },
+      lh: { you: series('lh'), pro: pro.lh || [] },
+    },
+    deaths,
+    wards: myWards.filter((w) => w.p === slot),
+    items: itemRows,
+    missed,
+  };
+}

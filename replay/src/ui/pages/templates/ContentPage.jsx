@@ -104,7 +104,7 @@ const ContentPage = (props) => {
           <Logo />
         </Link>
         <p>
-          Watch any Dota 2 match in the browser. <a href="/">Back to Dotacampus</a>
+          Watch any Dota 2 match in the browser. <a href="/" style={{ color: '#f2b33d' }}>Back to Dotacampus</a>
         </p>
       </StyledHeader>
 

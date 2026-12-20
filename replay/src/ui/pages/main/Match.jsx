@@ -135,6 +135,7 @@ const Match = (props) => {
     <StyledMatch>
       <StyledInfo>
         {!isPreview && <Link to={`/matches/${id}`}>{label}</Link>}
+        {!isPreview && <Link to={`/matches/${id}/report`}>Coach report</Link>}
         {gameModesByID[gameMode]?.name}
         <StyledMeta>
           <Date date={endedAt} />
