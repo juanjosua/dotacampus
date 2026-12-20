@@ -4,6 +4,7 @@ Routes (JSON in and out; the session is an HttpOnly cookie):
   POST /api/auth/register {username, password}   POST /api/auth/login {username, password}
   POST /api/auth/logout                          GET  /api/auth/me
   GET  /api/reports            (mine, newest first, full JSON, at most 100)
+  POST /api/reports/<id>/gaben (owner; writes the judge's opinion into the report, 30 a day per user)
   POST /api/reports {report}   -> {id}           GET /api/reports/<id> (anyone with the id: share link)
   DELETE /api/reports/<id>     (owner only)
   GET  /api/goals   POST /api/goals {text, area?}   DELETE /api/goals/<id>
@@ -18,6 +19,8 @@ import sqlite3
 import threading
 import time
 
+import gaben
+
 DB_PATH = os.path.join(os.environ.get("STATE_DIRECTORY") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data"), "coach.db")
 SESSION_DAYS = 60
 MAX_BODY = 512 * 1024
@@ -30,6 +33,7 @@ CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY, username TEXT UNIQUE N
 CREATE TABLE IF NOT EXISTS sessions (token TEXT PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, expires INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS reports (id TEXT PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   match_id TEXT, hero TEXT, grade INTEGER, created INTEGER NOT NULL, body TEXT NOT NULL, UNIQUE(user_id, match_id, hero));
+CREATE TABLE IF NOT EXISTS gaben_calls (user_id INTEGER NOT NULL, ts INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS goals (id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   text TEXT NOT NULL, area TEXT, created INTEGER NOT NULL);
 """
@@ -179,6 +183,16 @@ def report_summary(row):
     return {"id": row["id"], "created": row["created"], "report": json.loads(row["body"])}
 
 
+def recurring_mistakes(conn, user_id, skip_id):
+    """Mistake tags seen in two or more of the player's last 10 other saved games."""
+    counts = {}
+    rows = conn.execute("SELECT body FROM reports WHERE user_id = ? AND id != ? ORDER BY created DESC LIMIT 10", (user_id, skip_id))
+    for r in rows:
+        for tag in {m["tag"] for m in json.loads(r["body"]).get("mistakes", [])}:
+            counts[tag] = counts.get(tag, 0) + 1
+    return [{"tag": t, "games": n} for t, n in sorted(counts.items(), key=lambda x: -x[1]) if n >= 2]
+
+
 def route(h):
     path = h.path.split("?")[0].rstrip("/")
     method = h.command
@@ -234,6 +248,25 @@ def route(h):
                      (rid, user["id"], match_id, hero, int(report["grade"].get("score") or 0), int(time.time()), json.dumps(report)))
         conn.commit()
         return 200, {"id": rid}, None
+
+    m = re.match(r"^/api/reports/([^/]+)/gaben$", path)
+    if m and SHARE_ID.match(m.group(1)) and method == "POST":
+        user = need_user(h)
+        read_json(h)
+        row = conn.execute("SELECT body FROM reports WHERE id = ? AND user_id = ?", (m.group(1), user["id"])).fetchone()
+        if not row:
+            raise ApiError(404, "report not found")
+        day_ago = int(time.time()) - 86400
+        if conn.execute("SELECT COUNT(*) FROM gaben_calls WHERE user_id = ? AND ts > ?", (user["id"], day_ago)).fetchone()[0] >= 30:
+            raise ApiError(429, "Gaben has judged 30 games for you today; try again tomorrow")
+        report = json.loads(row["body"])
+        conn.execute("INSERT INTO gaben_calls VALUES (?, ?)", (user["id"], int(time.time())))
+        conn.commit()
+        result = gaben.opinion(report, recurring_mistakes(conn, user["id"], m.group(1)))
+        report["gaben"] = result
+        conn.execute("UPDATE reports SET body = ? WHERE id = ?", (json.dumps(report), m.group(1)))
+        conn.commit()
+        return 200, result, None
 
     m = re.match(r"^/api/reports/([^/]+)$", path)
     if m and SHARE_ID.match(m.group(1)):

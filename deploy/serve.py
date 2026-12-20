@@ -87,7 +87,14 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
     def end_headers(self):
         # hashed build assets never change; pages revalidate
-        cache = "public, max-age=31536000, immutable" if self.path.startswith("/_next/static/") else "public, max-age=300"
+        path = self.path.split("?")[0]
+        if path.startswith("/_next/static/"):
+            cache = "public, max-age=31536000, immutable"
+        elif path.endswith("/") or path.endswith(".html"):
+            # pages name hashed scripts; a stale page after a deploy would load scripts that are gone
+            cache = "no-cache"
+        else:
+            cache = "public, max-age=300"
         self.send_header("Cache-Control", cache)
         super().end_headers()
 

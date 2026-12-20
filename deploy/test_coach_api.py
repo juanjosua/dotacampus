@@ -2,6 +2,7 @@
 import http.client, http.server, json, os, sys, tempfile, threading
 from functools import partial
 os.environ["STATE_DIRECTORY"] = tempfile.mkdtemp()
+os.environ.pop("ANTHROPIC_API_KEY", None)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import serve
 
@@ -38,6 +39,12 @@ call("DELETE", f"/api/reports/{rid}", cookie=ck2)
 assert call("GET", f"/api/reports/{rid}")[0] == 200, "others cannot delete"
 call("DELETE", f"/api/reports/{rid}", cookie=ck)
 assert call("GET", f"/api/reports/{rid}")[0] == 404
+rep2 = {"matchId": "2", "player": {"hero": "lina", "role": "core", "won": True}, "grade": {"score": 80, "letter": "A"}, "areas": [], "mistakes": [], "story": ["Good game."]}
+rid2 = call("POST", "/api/reports", {"report": rep2}, cookie=ck)[1]["id"]
+s, g, _ = call("POST", f"/api/reports/{rid2}/gaben", {}, cookie=ck)
+assert s == 200 and g["source"] == "template" and g["drills"], (s, g)
+assert call("GET", f"/api/reports/{rid2}")[1]["report"]["gaben"]["source"] == "template", "opinion saved into the report"
+assert call("POST", f"/api/reports/{rid2}/gaben", {}, cookie=ck2)[0] == 404, "only the owner asks Gaben"
 s, d, _ = call("POST", "/api/goals", {"text": "6 last hits a minute", "area": "farm"}, cookie=ck)
 assert call("GET", "/api/goals", cookie=ck)[1]["goals"][0]["area"] == "farm"
 call("DELETE", f"/api/goals/{d['id']}", cookie=ck)

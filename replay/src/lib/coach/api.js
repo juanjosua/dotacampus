@@ -25,3 +25,4 @@ export const addGoal = (text, area) => call('POST', 'goals', { text, area });
 export const deleteGoal = (id) => call('DELETE', `goals/${id}`);
 
 export const shareUrl = (id) => `${window.location.origin}/replay/#/r/${id}`;
+export const askGaben = (id) => call('POST', `reports/${encodeURIComponent(id)}/gaben`, {});

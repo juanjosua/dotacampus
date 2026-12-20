@@ -3,7 +3,9 @@ Description=Dotacampus static site
 After=network.target
 
 [Service]
-ExecStart=/usr/bin/python3 /opt/dotacampus/deploy/serve.py
+ExecStart=/opt/dotacampus/.venv/bin/python /opt/dotacampus/deploy/serve.py
+# ANTHROPIC_API_KEY=... for Gaben (optional: without it Gaben uses its template)
+EnvironmentFile=-/etc/dotacampus.env
 Restart=always
 DynamicUser=yes
 # /var/lib/dotacampus keeps the coach database (accounts, saved reports) across restarts

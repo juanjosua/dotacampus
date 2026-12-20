@@ -194,3 +194,38 @@ export const MovementSection = ({ report, heat }) => {
     </section>
   );
 };
+
+export const GabenSection = ({ gaben, state }) => {
+  if (!gaben && !state) return null;
+  return (
+    <section>
+      <h2>The judge's opinion</h2>
+      {!gaben && state === 'loading' && <p className="muted">Gaben is reading your game…</p>}
+      {!gaben && state && state !== 'loading' && <p style={{ color: C.ember }}>{state}</p>}
+      {gaben && (
+        <>
+          <div className="card" style={{ borderColor: C.gold }}>
+            <strong style={{ color: C.gold }}>Gaben</strong>
+            {gaben.source === 'template' && <span className="muted"> · short version from the report (the AI coach was not available)</span>}
+            <p style={{ fontSize: '1.05rem' }}>{gaben.verdict}</p>
+            {gaben.strengths.length > 0 && (
+              <p><span style={{ color: C.gold }}>Keep doing:</span> {gaben.strengths.join(' ')}</p>
+            )}
+            <p><span style={{ color: C.ember }}>Next game:</span> {gaben.focus}</p>
+          </div>
+          <h3 style={{ color: C.pale }}>Your drills</h3>
+          <div className="grid">
+            {gaben.drills.map((d) => (
+              <div className="card" key={d.name}>
+                <strong>{d.name}</strong> <span className="muted">· {d.minutes ? `${d.minutes} min practice` : 'during your games'}</span>
+                <p style={{ margin: '6px 0' }}>{d.how}</p>
+                <p className="muted" style={{ margin: 0 }}>Measure: {d.measure}</p>
+              </div>
+            ))}
+          </div>
+          {gaben.source === 'gaben' && <p className="muted" style={{ fontSize: '0.8rem' }}>Written by an AI from the numbers in this report; every number it uses is checked against them.</p>}
+        </>
+      )}
+    </section>
+  );
+};

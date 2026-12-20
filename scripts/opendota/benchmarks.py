@@ -60,5 +60,7 @@ out = {
     "items": items,
 }
 path = os.path.join(root, "public", "replay", "benchmarks.json")
+if os.path.exists(path):  # keep the win model written by winmodel.py
+    out["win"] = json.load(open(path)).get("win")
 json.dump(out, open(path, "w"), separators=(",", ":"))
 print("heroes", len(heroes), "item heroes", len(items), "bytes", os.path.getsize(path))

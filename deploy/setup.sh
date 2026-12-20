@@ -4,6 +4,9 @@
 set -euo pipefail
 cd /opt/dotacampus
 git pull --ff-only
+# Python packages for Gaben (deploy/requirements.txt) live in a venv; the site itself needs only the stdlib
+[ -x .venv/bin/python ] || python3 -m venv .venv
+.venv/bin/pip install -q -r deploy/requirements.txt
 cp deploy/dotacampus.service /etc/systemd/system/
 systemctl daemon-reload
 systemctl enable -q dotacampus

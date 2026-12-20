@@ -47,3 +47,4 @@ scripts/scenarios/out/
 /replay/dota/compiled.cjs
 /data
 __pycache__/
+/.venv

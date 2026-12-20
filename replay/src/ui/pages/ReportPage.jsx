@@ -11,7 +11,9 @@ import { heroesByName, itemsByName } from '../../lib/definitions/index.js';
 import { useAsyncEffect, useTitle } from '../hooks/index.js';
 import * as api from '../../lib/coach/api.js';
 import { AccountBar, LoginBox, useAccount } from './coach/Account.jsx';
-import { DeathClips, MovementSection, TeamplaySection } from './coach/ReportExtras.jsx';
+import {
+  DeathClips, GabenSection, MovementSection, TeamplaySection,
+} from './coach/ReportExtras.jsx';
 
 // Dotacampus palette
 export const C = {
@@ -43,11 +45,11 @@ export const Grade = ({ letter: l, big }) => (
 );
 
 // Line chart of the player against the pro interquartile band and median
-const Chart = ({ title, you, pro: fullPro }) => {
+const Chart = ({ title, you, pro: fullPro, max: fixedMax = null, note = null }) => {
   const pro = fullPro.slice(0, you.length + 5); // a little pro curve past the game end, not 50 minutes
   const W = 300; const H = 150; const n = Math.max(you.length, pro.length);
   if (n < 2) return null;
-  const max = Math.max(1, ...you, ...pro.map((p) => p[2]));
+  const max = fixedMax || Math.max(1, ...you, ...pro.map((p) => p[2]));
   const x = (i) => (i / (n - 1)) * W;
   const y = (v) => H - (v / max) * H;
   const line = (vals) => vals.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('');
@@ -65,7 +67,7 @@ const Chart = ({ title, you, pro: fullPro }) => {
         <text x={W} y={H + 12} fill={C.stone} fontSize="10" textAnchor="end">{n - 1}:00</text>
       </svg>
       <div className="muted" style={{ fontSize: '0.8rem' }}>
-        <span style={{ color: C.gold }}>━</span> you · <span>┅</span> pro median · shaded: middle half of pro games
+        {note || <><span style={{ color: C.gold }}>━</span> you · <span>┅</span> pro median · shaded: middle half of pro games</>}
       </div>
     </div>
   );
@@ -118,7 +120,7 @@ export const useHeat = (hero) => {
   return heat;
 };
 
-export const Report = ({ report }) => {
+export const Report = ({ report, gabenState = null }) => {
   const heat = useHeat(report.player.hero);
   const { player, grade, areas } = report;
   const d2pt = `https://dota2protracker.com/hero/${encodeURIComponent(heroName(player.hero))}`;
@@ -139,6 +141,8 @@ export const Report = ({ report }) => {
           </div>
         </div>
       </section>
+
+      <GabenSection gaben={report.gaben} state={gabenState} />
 
       <section>
         <h2>Story of the game</h2>
@@ -225,6 +229,15 @@ export const Report = ({ report }) => {
           <Chart title="Gold earned" you={report.charts.gold.you} pro={report.charts.gold.pro} />
           <Chart title="Last hits" you={report.charts.lh.you} pro={report.charts.lh.pro} />
           <Chart title="Experience" you={report.charts.xp.you} pro={report.charts.xp.pro} />
+          {report.win && (
+            <Chart
+              title={`Your team's win chance (now ${report.win.curve[report.win.curve.length - 1]}%)`}
+              you={report.win.curve}
+              pro={report.win.curve.map(() => [50, 50, 50])}
+              max={100}
+              note="━ win chance from net worth and XP lead, by a model fitted on pro games · ┅ 50%"
+            />
+          )}
           <DeathMap deaths={report.deaths} wards={report.wards} />
         </div>
       </section>
@@ -312,9 +325,15 @@ const ReportPage = () => {
 
   const [username, setUsername] = useAccount();
   const [saved, setSaved] = useState(null);
-  useEffect(() => setSaved(null), [report]);
+  const [gaben, setGaben] = useState(null);
+  const [gabenState, setGabenState] = useState(null);
+  useEffect(() => { setSaved(null); setGaben(null); setGabenState(null); }, [report]);
   const save = async () => {
-    try { setSaved({ id: (await api.saveReport(report)).id }); } catch (e) { setSaved({ error: e.message }); }
+    let id;
+    try { id = (await api.saveReport(report)).id; setSaved({ id }); } catch (e) { setSaved({ error: e.message }); return; }
+    // Gaben judges the saved copy, so the opinion also shows on the share link
+    setGabenState('loading');
+    try { setGaben(await api.askGaben(id)); setGabenState(null); } catch (e) { setGabenState(e.message); }
   };
 
   const choose = (i) => {
@@ -354,7 +373,7 @@ const ReportPage = () => {
           {username === null && <LoginBox why="Log in to save this report, share it and track your progress" onLogin={setUsername} />}
           {username && (
             <div className="card">
-              {!saved && <button type="button" className="pick" onClick={save}>Save to my reports</button>}
+              {!saved && <button type="button" className="pick" onClick={save}>Save and ask Gaben</button>}
               {saved?.id && (
                 <span>
                   Saved. Share link: <input readOnly value={api.shareUrl(saved.id)} onFocus={(e) => e.target.select()} style={{ width: '60%', background: '#0d0d10', color: '#ffd98a', border: '1px solid #a3a5ae', padding: 4 }} />
@@ -364,7 +383,7 @@ const ReportPage = () => {
               {saved?.error && <span style={{ color: C.ember }}>{saved.error}</span>}
             </div>
           )}
-          <Report report={report} />
+          <Report report={gaben ? { ...report, gaben } : report} gabenState={gabenState} />
         </>
       )}
     </Page>

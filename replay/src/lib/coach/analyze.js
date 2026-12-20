@@ -275,6 +275,47 @@ export default function analyze(dossier, bench, slot, heat = null) {
   if (lastMin >= 20) story.push(`Mid game (10–20:00): you reached ${at(20, 'gold')} gold earned, with ${at(20, 'k')} kills and ${at(20, 'd')} deaths; ${leadText(20)}.`);
   if (lastMin > 20) story.push(`Late game (20:00–${clock(dossier.duration)}): you ended ${at(lastMin, 'k')}/${at(lastMin, 'd')}/${at(lastMin, 'a')} and ${won === null ? 'the result is unknown' : won ? 'your team won' : 'your team lost'}.`);
 
+  // ---- Win chance per minute (pro model on net worth and XP lead) and the swings that decided it
+  let win = null;
+  if (bench.win?.bins?.length) {
+    const xpOf = (m, team) => dossier.minutes[m].reduce((s, row, i) => (dossier.players[i].team === team ? s + row[F.xp] : s), 0);
+    const curve = dossier.minutes.map((_, m) => {
+      const b = bench.win.bins[Math.min(bench.win.bins.length - 1, Math.floor(m / bench.win.bin))];
+      const nw = lead(m) / 1000;
+      const xp = (xpOf(m, me.team) - xpOf(m, enemyTeam)) / 1000;
+      const sign = me.team === 'radiant' ? 1 : -1; // the model is fitted on Radiant's lead
+      const radiant = 1 / (1 + Math.exp(-(b.bias + b.nw * nw * sign + b.xp * xp * sign)));
+      return Math.round((me.team === 'radiant' ? radiant : 1 - radiant) * 100);
+    });
+    const turns = [];
+    for (let m = 2; m < curve.length; m++) {
+      const swing = curve[m] - curve[m - 2];
+      if (Math.abs(swing) < 15) continue;
+      const prev = turns[turns.length - 1];
+      if (prev && m - prev.m <= 3) {
+        if (Math.abs(swing) > Math.abs(prev.swing)) turns[turns.length - 1] = { m, swing };
+        continue;
+      }
+      turns.push({ m, swing });
+    }
+    win = {
+      curve,
+      turns: turns.map(({ m, swing }) => {
+        const inWindow = dossier.deaths.filter((d) => d.t > (m - 2) * 60 && d.t <= m * 60);
+        const ours = inWindow.filter((d) => dossier.players[d.p].team === me.team).length;
+        return { t: (m - 2) * 60, end: m * 60, from: curve[m - 2], to: curve[m], swing, ours, theirs: inWindow.length - ours };
+      }),
+    };
+    for (const tp of win.turns.slice(0, 3)) {
+      // Only blame kills when they point the same way as the swing; otherwise it was farm and objectives
+      const kills = (tp.swing < 0 && tp.ours > tp.theirs) || (tp.swing > 0 && tp.theirs > tp.ours);
+      const what = kills
+        ? `your team lost ${tp.ours} heroes and the enemy ${tp.theirs}`
+        : `${tp.swing < 0 ? 'the enemy' : 'your team'} pulled ahead in farm and objectives`;
+      story.push(`Turning point, ${clock(tp.t)}–${clock(tp.end)}: ${what}, and your team's win chance went from ${tp.from}% to ${tp.to}%.`);
+    }
+  }
+
   // ---- Timeline
   const timeline = [
     ...deaths.map((d) => ({ t: d.t, kind: d.avoidable ? 'mistake' : 'death', text: d.avoidable ? 'Avoidable death' : 'Death' })),
@@ -307,6 +348,7 @@ export default function analyze(dossier, bench, slot, heat = null) {
     wards: myWards.filter((w) => w.p === slot),
     items: itemRows,
     missed,
+    win,
     movement: movement && { games: heat.games, phases: movement },
     ...teamplay(dossier, slot),
   };
