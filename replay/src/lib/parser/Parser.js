@@ -160,6 +160,63 @@ class Parser extends Reader {
     this.seek(Infinity);
   }
 
+  // Decodes the demo command at a file position without moving the reader
+  commandAt(at) {
+    const { pos } = this;
+    this.pos = at;
+    const cmd = this.readVarUint32();
+    this.readVarUint32();
+    let data = this.readBytes(this.readVarUint32());
+    this.pos = pos;
+    if (cmd & EDemoCommands.DEM_IsCompressed) data = snappy.uncompress(data);
+    return commandToTypeMapping[cmd & ~EDemoCommands.DEM_IsCompressed][0].decode(data);
+  }
+
+  // File position and tick of every full packet (a complete snapshot of string tables and entities,
+  // written about once a minute). Reads only the command headers, so it costs little.
+  get fullPackets() {
+    if (!this._fullPackets) {
+      const { pos } = this;
+      this.pos = MAGIC_SOURCE_2.length + 8;
+      const list = [];
+      while (this.pos < this.length) {
+        const start = this.pos;
+        const cmd = this.readVarUint32();
+        const tick = this.readVarUint32();
+        const size = this.readVarUint32();
+        if ((cmd & ~EDemoCommands.DEM_IsCompressed) === EDemoCommands.DEM_FullPacket) list.push({ pos: start, tick });
+        this.pos += size;
+      }
+      this.pos = pos;
+      this._fullPackets = list;
+    }
+    return this._fullPackets;
+  }
+
+  // Moves to any tick, backwards too: restarts from the last full packet at or before the target
+  // when that is behind us or more than one packet ahead, then reads forward.
+  jump(target) {
+    const k = this.fullPackets.findLastIndex((p) => p.tick <= target);
+    const packet = this.fullPackets[k];
+    if (packet && (target < this.tick || packet.tick > this.tick)) {
+      // A full packet only lists the string tables that changed since the one before: take each table from
+      // the latest full packet that has it
+      const tables = new Map();
+      for (let j = k; j >= 0 && tables.size < this.stringTables.size; --j) {
+        for (const table of this.commandAt(this.fullPackets[j].pos).stringTable?.tables || []) {
+          if (!tables.has(table.tableName)) tables.set(table.tableName, table);
+        }
+      }
+      this.onCDemoStringTables({ tables: [...tables.values()] });
+      this.pos = packet.pos;
+      this.tick = packet.tick - 1;
+      this.parsing = true;
+      this.entities.clear();
+      this.entityFullPacketCount = 0; // let the full packet's entity list through
+    }
+    this.seek(target);
+  }
+
   stop() {
     this.parsing = false;
   }
@@ -205,9 +262,7 @@ class Parser extends Reader {
   }
 
   onCDemoFullPacket({ stringTable, packet }) {
-    if (stringTable) {
-      // TODO: Handle string tables
-    }
+    // String tables: playing forward, the deltas already hold them; jump() restores them itself
     if (packet) {
       this.onCDemoPacket(packet);
     }

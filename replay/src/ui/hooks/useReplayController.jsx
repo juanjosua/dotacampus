@@ -52,9 +52,8 @@ const useReplayController = (replay, { startAt = null, focusSlot = null } = {}) 
   const selectedUnit = replay?.units.find((u) => u.handle === selectionID);
 
   const requestTick = useCallback((target) => {
-    // TODO: Remove this optimization once `jump` is optimized and not broken
     const diff = target - replay.tick;
-    if (diff < 1000) {
+    if (diff >= 0 && diff < 1000) {
       replay.seek(target);
     } else {
       replay.jump(target);

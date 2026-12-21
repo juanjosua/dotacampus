@@ -52,13 +52,17 @@ const Timeline = observer((props) => {
     requestTick(+e.target.value);
   }, [requestTick]);
 
+  const onStepBackward = useCallback(() => {
+    requestTick(Math.max(0, tick - 10 * ticksPerSecond));
+  }, [requestTick, tick, ticksPerSecond]);
+
   const onStepForward = useCallback(() => {
     requestTick(tick + 10 * ticksPerSecond);
   }, [requestTick, tick, ticksPerSecond]);
 
   return (
     <StyledTimeline>
-      <Button disabled label="Jump backwards 10s (not yet supported)">
+      <Button onClick={onStepBackward} label="Jump backwards 10s">
         <Icon name="step-backward" />
       </Button>
       <Button onClick={onTogglePlaying}>

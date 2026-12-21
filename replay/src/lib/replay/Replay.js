@@ -159,16 +159,16 @@ class Replay {
     return this.parser.stringTables.get('EntityNames').entries[index].key;
   }
 
-  // TODO: Rather than temporarily not listening for parser events, resetting
-  // all observables, and then forcefully updating all entities, the parser
-  // should optimally support seeking to full packets properly
+  // Any tick, backwards too: the parser restarts from a full packet; the views are rebuilt from its entities
   jump(target) {
     this.parser.off('entities', this.onEntities);
     this.parser.off('tick', this.onTick);
-    this.parser.seek(target);
+    this.parser.jump(target);
     this.parser.on('entities', this.onEntities);
     this.parser.on('tick', this.onTick);
 
+    this.abilities.clear();
+    this.items.clear();
     this.players.clear();
     this.teams.clear();
     this.units.clear();
