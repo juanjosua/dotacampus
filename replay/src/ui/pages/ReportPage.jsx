@@ -154,7 +154,7 @@ export const Report = ({ report, gabenState = null }) => {
           <strong style={{ color: C.ember }}>Your biggest mistake</strong>
           {report.biggest ? (
             <>
-              <p><strong>{report.biggest.title}</strong> ({clock(report.biggest.t)})</p>
+              <p><strong>{report.biggest.title}</strong>{!report.biggest.title.includes(clock(report.biggest.t)) && ` (${clock(report.biggest.t)})`}</p>
               <p>{report.biggest.detail}</p>
               <p><span style={{ color: C.gold }}>Fix:</span> {report.biggest.fix}</p>
             </>
