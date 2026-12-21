@@ -4,7 +4,7 @@ import { huffmanTree } from './FieldPathHuffmanTree.js';
 // See: https://github.com/dotabuff/manta/blob/master/field_path.go
 class FieldPath {
   constructor() {
-    this.path = [-1, 0, 0, 0, 0, 0];
+    this.path = [-1, 0, 0, 0, 0, 0, 0]; // 7 levels, like manta: event games nest deeper than 6
     this.last = 0;
     this.done = false;
   }

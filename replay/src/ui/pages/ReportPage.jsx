@@ -299,6 +299,10 @@ const ReportPage = () => {
       if (data.type === 'error') { setError(data.message); worker.terminate(); }
       if (data.type === 'complete') {
         worker.terminate();
+        if (data.dossier.players.length !== 10 || !data.dossier.minutes.length) {
+          setError('The coach report only works for normal 5v5 Dota matches. This one looks like a custom or event game, but you can still watch it in the replay viewer.');
+          return;
+        }
         // shortcut: dossiers live in localStorage (~250 KB each); move to the server with accounts (phase 3)
         try { localStorage.setItem(DOSSIER_KEY(id), JSON.stringify(data.dossier)); } catch { /* storage full: just do not cache */ }
         setDossier(data.dossier);
