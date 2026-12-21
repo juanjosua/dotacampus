@@ -3,7 +3,6 @@ import { useCallback, useEffect, useState } from 'react';
 import { GAME_PHASE } from '../../lib/constants.js';
 
 import useDebugging from './useDebugging.jsx';
-import useInterval from './useInterval.jsx';
 
 const useReplayController = (replay, { startAt = null, focusSlot = null } = {}) => {
   const [freeCamera, setFreeCamera] = useState({
@@ -43,11 +42,28 @@ const useReplayController = (replay, { startAt = null, focusSlot = null } = {}) 
     }
   }, [replay]);
 
-  // Replay files seem to (mostly) hop over every other tick, so decrease the
-  // tick rate by a factor two
-  useInterval(() => {
-    replay.step(2);
-  }, replay && playing ? replay.ticksPerSecond * 2 * (1 / playbackSpeed) : null);
+  // Playback follows real elapsed time, once per frame: steady at any speed, and never more renders than the screen
+  // shows. A frame is capped at 100 ms so a tab coming back from the background does not leap ahead.
+  useEffect(() => {
+    if (!replay || !playing) return undefined;
+    let last = performance.now();
+    // Our own clock: packets come every other tick, so building on replay.tick would add each overshoot
+    let target = replay.tick;
+    let frame;
+    const loop = (now) => {
+      if (replay.tick > target + 1 || replay.tick < target - 1) target = replay.tick; // the user jumped meanwhile
+      target += (Math.min(now - last, 100) / 1000) * replay.ticksPerSecond * playbackSpeed;
+      last = now;
+      if (Math.floor(target) > replay.tick) replay.seek(Math.floor(target));
+      if (!replay.parser.parsing || replay.tick >= replay.lastTick) {
+        setPlaying(false);
+        return;
+      }
+      frame = requestAnimationFrame(loop);
+    };
+    frame = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(frame);
+  }, [replay, playing, playbackSpeed]);
 
   const selectedUnit = replay?.units.find((u) => u.handle === selectionID);
 

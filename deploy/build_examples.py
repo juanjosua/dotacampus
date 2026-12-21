@@ -53,13 +53,22 @@ def main(args):
     if not ollama and not os.environ.get("ANTHROPIC_API_KEY"):
         sys.exit("ANTHROPIC_API_KEY is not set: nothing to do (use --dry-run for the estimate)")
 
-    accepted = 0
+    accepted = silent = 0
     for i, row in enumerate(todo, 1):
-        result = gaben.opinion(row["report"], [], ask=ask, log=lambda sheet, answer, wrong, attempt: gaben.save_example(
-            conn, "pro", row["ref"], sheet, answer, wrong, attempt, model))
+        answers = []
+
+        def log(sheet, answer, wrong, attempt, ref=row["ref"]):
+            answers.append(answer)
+            gaben.save_example(conn, "pro", ref, sheet, answer, wrong, attempt, model)
+
+        result = gaben.opinion(row["report"], [], ask=ask, log=log)
         conn.commit()  # after every report, so a stopped run keeps its work
         accepted += result["source"] == "gaben"
         print(f"{i}/{len(todo)} {row['ref']} {result['source']}", flush=True)
+        # No answer at all (not even a rejected one) means the model is unreachable: stop instead of skipping everything
+        silent = 0 if answers else silent + 1
+        if silent >= 3:
+            sys.exit("the model gave no answer 3 times in a row (is it running?): stopped, run again to resume")
     print(f"accepted {accepted} of {len(todo)}")
 
 

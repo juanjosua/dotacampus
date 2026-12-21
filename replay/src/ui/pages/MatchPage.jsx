@@ -14,6 +14,17 @@ const StyledCloseLink = styled(Link)`
   right: 15px;
   z-index: 5;
 
+  /* the hero bar is centred at the top: on medium screens it reaches the corner, so the links sit above the timeline */
+  @media screen and (min-width: 601px) and (max-width: 1440px) {
+    top: auto;
+    bottom: 64px;
+  }
+
+  @media screen and (max-width: 600px) {
+    top: 26px;
+    font-size: .85rem;
+  }
+
   i {
     position: relative;
     top: 1px;
@@ -21,6 +32,10 @@ const StyledCloseLink = styled(Link)`
 `;
 
 const StyledMatchPage = styled.div`
+  /* a full-screen app: the map pans inside, the page itself never scrolls */
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
   text-shadow: 1px 1px 1px #111,
                -1px 1px 1px #111,
                1px -1px 1px #111,

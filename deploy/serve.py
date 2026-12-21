@@ -13,7 +13,8 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site")
 
 
 # Only Valve's Dota 2 replay files, so the proxy cannot be used to reach anything else
-REPLAY_URL = re.compile(r"^https?://replay\d{1,4}\.valve\.net/570/\d{1,20}_\d{1,20}\.dem(\.bz2|\.zst)?$")
+# Valve's replay servers: replayNNN.valve.net, and replayNNN.dota2.com.cn for the China clusters
+REPLAY_URL = re.compile(r"^https?://replay\d{1,4}\.(valve\.net|dota2\.com\.cn)/570/\d{1,20}_\d{1,20}\.dem(\.bz2|\.zst)?$")
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):

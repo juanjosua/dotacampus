@@ -2,7 +2,8 @@
 
 Usage: python deploy/export_examples.py <coach.db> <out dir>
 Writes two JSON Lines files:
-  sft.jsonl  one chat per accepted answer: system prompt, fact sheet, answer
+  sft.jsonl  one chat per accepted answer: system prompt, fact sheet, answer ("ref" names the match and slot,
+             so a test split can hold out whole matches)
   dpo.jsonl  preference pairs: the same fact sheet with an answer that failed the number check (rejected)
              and the accepted rewrite (chosen)
 Only examples from the current prompt version are written, and only the four answer fields.
@@ -38,10 +39,10 @@ def export(db, out):
             if not ok:
                 rejected[facts] = clean(answer)
                 continue
-            f_sft.write(json.dumps({"messages": prompt + [{"role": "assistant", "content": clean(answer)}]}, ensure_ascii=False) + "\n")
+            f_sft.write(json.dumps({"ref": ref, "messages": prompt + [{"role": "assistant", "content": clean(answer)}]}, ensure_ascii=False) + "\n")
             sft += 1
             if facts in rejected:
-                f_dpo.write(json.dumps({"prompt": prompt, "chosen": clean(answer), "rejected": rejected.pop(facts)}, ensure_ascii=False) + "\n")
+                f_dpo.write(json.dumps({"ref": ref, "prompt": prompt, "chosen": clean(answer), "rejected": rejected.pop(facts)}, ensure_ascii=False) + "\n")
                 dpo += 1
     return sft, dpo
 

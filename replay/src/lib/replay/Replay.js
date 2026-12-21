@@ -167,6 +167,7 @@ class Replay {
     this.parser.on('entities', this.onEntities);
     this.parser.on('tick', this.onTick);
 
+    this.game.reset();
     this.abilities.clear();
     this.items.clear();
     this.players.clear();
@@ -282,9 +283,11 @@ class Replay {
     if ('m_pGameRules.m_bGamePaused' in delta) {
       game.isPaused = delta['m_pGameRules.m_bGamePaused'];
       game.pauseStartTick = game.isPaused ? delta['m_pGameRules.m_nPauseStartTick'] : null;
-      if (!game.isPaused) {
-        game.totalPausedTicks = delta['m_pGameRules.m_nTotalPausedTicks'];
-      }
+    }
+    // Valve leaves this total alone during a pause, so take it whenever it is sent: a snapshot taken mid-pause
+    // (after a jump) then still carries the earlier pauses
+    if ('m_pGameRules.m_nTotalPausedTicks' in delta) {
+      game.totalPausedTicks = delta['m_pGameRules.m_nTotalPausedTicks'];
     }
     if ('m_pGameRules.m_nGameState' in delta) {
       game.phase = delta['m_pGameRules.m_nGameState'];

@@ -26,6 +26,10 @@ const StyledMatch = styled(HStack)`
   &:hover {
     background: rgba(255, 255, 255, .06);
   }
+
+  @media screen and (max-width: 600px) {
+    flex-wrap: wrap;
+  }
 `;
 
 const StyledTeam = styled(HStack)`
@@ -112,6 +116,14 @@ const StyledPatch = styled.div`
 const StyledTeams = styled(VStack)`
   min-width: 340px;
   min-height: 54px;
+
+  /* phones: the lineup takes its own line under the match details instead of widening the page */
+  @media screen and (max-width: 600px) {
+    min-width: 0;
+    width: 100%;
+    order: 3;
+    margin-top: 8px;
+  }
 `;
 
 const Match = (props) => {

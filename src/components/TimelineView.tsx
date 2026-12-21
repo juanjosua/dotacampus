@@ -24,7 +24,7 @@ export function TimelineView({ phases, heat, t }: { phases: PhaseData[]; heat: R
     <div>
       <div className="mb-8 flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-white/[0.02] px-4 py-3">
         <span className="text-xs font-semibold uppercase tracking-[.14em] text-muted">{t.tlState}</span>
-        <div className="flex gap-1 rounded-full border border-line p-1" role="radiogroup" aria-label={t.tlState}>
+        <div className="flex max-w-full flex-wrap gap-1 rounded-2xl border border-line p-1 sm:rounded-full" role="radiogroup" aria-label={t.tlState}>
           {states.map(([k, label, dot]) => (
             <button
               key={k}
@@ -32,7 +32,7 @@ export function TimelineView({ phases, heat, t }: { phases: PhaseData[]; heat: R
               role="radio"
               aria-checked={state === k}
               onClick={() => setState(k)}
-              className={`flex items-center gap-2 rounded-full px-3 py-1 text-sm transition ${state === k ? "bg-white/10 text-white" : "text-muted hover:text-white"}`}
+              className={`flex items-center gap-1.5 rounded-full px-2 py-1 text-sm transition sm:gap-2 sm:px-3 ${state === k ? "bg-white/10 text-white" : "text-muted hover:text-white"}`}
             >
               <span className={`h-2 w-2 rounded-full ${dot}`} />
               {label}

@@ -119,9 +119,12 @@ Hero pages have a "Game timeline" section (`src/components/TimelinePanel.tsx` on
 
 - `replay/` is a copy of timkurvers/redota (MIT): a React 17 + webpack app with a JavaScript `.dem` parser that runs in the browser. It is a separate app, not part of the Next build. The header links to it with a plain `<a>`.
 - Build it with `cd replay && npm install --ignore-scripts && npm run build:protos && npm run build`. That writes `public/replay/` (committed; the viewer images live only in `public/replay/images`), which `build:site` copies into `site/`. Rebuild after any change under `replay/src`.
-- Match ID search asks OpenDota for `replay_url`, then downloads through `/api/replay?replay=<url>` in `deploy/serve.py`. Only `replayNNN.valve.net/570/<id>_<salt>.dem[.bz2|.zst]` URLs are allowed. Valve keeps replays for about two weeks, and new ones appear some hours after the match.
+- Match ID search asks OpenDota for `replay_url`, then downloads through `/api/replay?replay=<url>` in `deploy/serve.py`. Only `replayNNN.valve.net` and `replayNNN.dota2.com.cn` (Valve's China clusters) `/570/<id>_<salt>.dem[.bz2|.zst]` URLs are allowed. Valve keeps replays for about two weeks, and new ones appear some hours after the match.
 - Patch 7.42 replays need the "fixed8" decoder (`fixed8Decoder` in `replay/src/lib/parser/FieldDecoder.js`, ported from dotabuff/manta#182). Without it the parser fails with "cannot read 1 bytes". Self-check: `node replay/spec/fixed8.test.mjs`. When a new patch breaks parsing, check manta and clarity commits for the same fix.
 - Rewind and jump: `Parser.jump(tick)` restarts from the last full packet (a complete snapshot Valve writes about once a minute) at or before the target, then reads forward; `Replay.jump` rebuilds the views from the parser's entities. A full packet lists only the string tables that changed since the one before, so each table comes from the latest full packet that has it. Self-check: `node replay/spec/seek.test.mjs <replay.dem>` (jumping forward, back and forward again must equal playing there).
+- `Replay.jump` also calls `game.reset()` (`Game.js`): without it the clock and pause totals from a later point survive a jump back. `m_nTotalPausedTicks` is read whenever it is sent, because Valve leaves it alone during a pause.
+- Playback runs on a `requestAnimationFrame` loop with its own float tick target (`useReplayController.jsx`): packets come every other tick, so stepping from `replay.tick` ran 1x at about 1.8x. Speeds up to 16x. Keys: space plays or pauses, left and right jump 10 s.
+- Phones: the viewer page is `position: fixed`, the hero bar scales with `zoom`, the minimap and timeline shrink at 600 px and below. From 601 to 1440 px the Coach report and Close links sit above the timeline, because the hero bar reaches the top-right corner there.
 - dotaconstants only knows patches up to 7.41, so 7.42 replays use the 7.40 map backdrop.
 - The coach ("Gaben") plan is in `D:/ai projects/dota-ai/PLAN.md`.
 
@@ -145,7 +148,7 @@ Hero pages have a "Game timeline" section (`src/components/TimelinePanel.tsx` on
 - Self-checks: `python deploy/test_gaben.py` (no API calls) and `python deploy/test_coach_api.py`.
 - Training data for our own coach model: every Claude answer (accepted, and rejected by the number check) is saved in the `gaben_examples` table with its fact sheet, origin `user` or `pro`, and `PROMPT_VERSION` (bump it when the prompt or fact sheet changes). No user ids are stored. `python deploy/export_examples.py <coach.db> <out dir>` writes `sft.jsonl` (system, fact sheet, answer) and `dpo.jsonl` (rejected answer and accepted rewrite of one fact sheet).
 - Pro examples, built offline: `node replay/bin/pro-reports.mjs "D:/ai projects/dota-ai/pro-dossiers" reports.jsonl`, then `python deploy/build_examples.py reports.jsonl examples.db --dry-run` for the count and a cost estimate, and without `--dry-run` (needs `ANTHROPIC_API_KEY`, paid) to ask Claude. It resumes where it stopped.
-- Without Claude: add `--ollama qwen2.5:14b` to `build_examples.py` to have a local open model write the answers (`gaben.ask_ollama`, free). On the RTX 3060 it takes about 16 s per answer at `num_ctx` 5120, which keeps the 14B fully on the GPU; a reply that fills the context is refused, because Ollama silently cuts the start of a long prompt. The dataset lives in `D:/ai projects/dota-ai/gaben-data/` (`pro-reports.jsonl`, `examples.db`); the `model` column says who wrote each answer.
+- Without Claude: add `--ollama qwen2.5:14b` to `build_examples.py` to have a local open model write the answers (`gaben.ask_ollama`, free). On the RTX 3060 it takes about 16 s per answer at `num_ctx` 5120, which keeps the 14B fully on the GPU; a reply that fills the context is refused, because Ollama silently cuts the start of a long prompt. The builder stops by itself after 3 reports in a row with no answer at all (Ollama not running), so run it again once Ollama is up. The dataset lives in `D:/ai projects/dota-ai/gaben-data/` (`pro-reports.jsonl`, `examples.db`); the `model` column says who wrote each answer.
 
 ## Trained models (our own, from pro games)
 
@@ -174,5 +177,7 @@ All three live in `public/replay/benchmarks.json` (`benchmarks.py` keeps them wh
 Commit messages end with the Claude co-author line. Pipe `git add` output to /dev/null to skip the flood of CRLF warnings.
 
 ## Browser checks
+
+Phones: `.grid > * { min-width: 0 }` in `globals.css` stops one wide row (a matchup table) from widening a whole grid column, and the header nav scrolls sideways on its own instead of the page. To check every page for sideways scroll, load each page in a 320 px and a 375 px iframe and compare `documentElement.scrollWidth` with the width.
 
 The Claude browser pane often blocks animations when it is hidden. Boards draw their tokens without animation on first paint on purpose, so a still board there is not a bug.

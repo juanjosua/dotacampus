@@ -18,6 +18,12 @@ const StyledTopbar = styled(HStack)`
   transform: translateX(-50%);
   z-index: 5;
   background: rgba(0, 0, 0, .5);
+
+  /* ten portraits and the clock are about 860 px wide: scale the bar down on narrow screens */
+  @media screen and (max-width: 900px) { zoom: .8; }
+  @media screen and (max-width: 720px) { zoom: .6; }
+  @media screen and (max-width: 540px) { zoom: .43; }
+  @media screen and (max-width: 380px) { zoom: .36; }
 `;
 
 const Topbar = observer((props) => {

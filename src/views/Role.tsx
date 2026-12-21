@@ -22,7 +22,7 @@ export function RoleView({ lang, id }: { lang: Lang; id: string }) {
   const role = loc(lang, found);
   const heroes = heroesForRole(role.id);
   return (
-    <div className="relative">
+    <div className="relative overflow-x-clip">
       <div className="glow -top-20 left-1/3 h-72 w-96 bg-ember/15" />
       <div className="relative mx-auto max-w-6xl px-5 pt-10">
         <nav className="flex flex-wrap gap-2">

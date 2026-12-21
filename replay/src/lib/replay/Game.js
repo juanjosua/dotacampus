@@ -1,4 +1,6 @@
-import { computed, makeObservable, observable } from 'mobx';
+import {
+  action, computed, makeObservable, observable,
+} from 'mobx';
 
 // Day between 1/4th and 3/4th of full time cycle
 const cycle = (1 << 16) - 1;
@@ -7,20 +9,7 @@ const NIGHT_START = cycle * 0.75;
 
 class Game {
   constructor() {
-    this.phase = null;
-    this.preStartTime = null;
-    this.startTime = null;
-    this.stateTransitionTime = null;
-    this.time = null;
-
-    this.timeOfDay = null;
-    this.isNightStalkerNight = false;
-    this.isTemporaryDay = false;
-    this.isTemporaryNight = false;
-
-    this.isPaused = false;
-    this.pauseStartTick = null;
-    this.totalPausedTicks = 0;
+    this.reset();
 
     makeObservable(this, {
       phase: observable,
@@ -41,7 +30,26 @@ class Game {
       clockTime: computed,
       isDay: computed,
       isNight: computed,
+      reset: action,
     });
+  }
+
+  // Back to the start state, so a jump rebuilds the clock from the snapshot alone
+  reset() {
+    this.phase = null;
+    this.preStartTime = null;
+    this.startTime = null;
+    this.stateTransitionTime = null;
+    this.time = null;
+
+    this.timeOfDay = null;
+    this.isNightStalkerNight = false;
+    this.isTemporaryDay = false;
+    this.isTemporaryNight = false;
+
+    this.isPaused = false;
+    this.pauseStartTick = null;
+    this.totalPausedTicks = 0;
   }
 
   get clockTime() {

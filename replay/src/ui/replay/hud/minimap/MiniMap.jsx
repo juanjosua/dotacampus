@@ -15,6 +15,12 @@ const StyledMiniMap = styled.div`
   z-index: 5;
   background: rgba(0, 0, 0, .5);
   border: 1px solid rgba(0, 0, 0, .5);
+
+  @media screen and (max-width: 600px) {
+    width: 150px;
+    height: 150px;
+    bottom: 60px;
+  }
   border-left-color: black;
   border-bottom-color: black;
   border-top-right-radius: 15px;

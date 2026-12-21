@@ -97,7 +97,7 @@
     width: 100%;
     height: 100%;
   }
-`,b=(0,i.P)(e=>{const{className:t,ability:a}=e;return n.createElement(y,{className:t,isPassive:a.isPassive,isTrained:a.isTrained},n.createElement(h,{remaining:a.cooldown.remaining},a.healthCost>0&&n.createElement(p,{type:"health",value:a.healthCost}),a.manaCost>0&&n.createElement(p,{type:"mana",value:a.manaCost}),n.createElement(g.Lf,{name:a.name,refname:a.refname})))});var E=a(3087);const x=r.Ay.div`
+`,x=(0,i.P)(e=>{const{className:t,ability:a}=e;return n.createElement(y,{className:t,isPassive:a.isPassive,isTrained:a.isTrained},n.createElement(h,{remaining:a.cooldown.remaining},a.healthCost>0&&n.createElement(p,{type:"health",value:a.healthCost}),a.manaCost>0&&n.createElement(p,{type:"mana",value:a.manaCost}),n.createElement(g.Lf,{name:a.name,refname:a.refname})))});var b=a(3087);const E=r.Ay.div`
   position: absolute;
   z-index: 1;
 `,f=r.Ay.div`
@@ -121,7 +121,7 @@
   ${e=>"default"===e.size&&r.AH`
     height: 25px;
 
-    ${x} {
+    ${E} {
       border-radius: 4px;
       top: 1px;
       bottom: 1px;
@@ -134,11 +134,11 @@
     height: 4px;
     margin: 1px auto;
 
-    ${x} {
+    ${E} {
       height: 100%;
     }
   `}
-`,A=e=>{let{color:t}=e;const{max:a,value:r,size:l="default",teamID:o,type:i}=e,s=r/a*100|0;return"health"===i?t=E.T3[o]:"mana"===i&&(t="#466DDC"),n.createElement(v,{size:l},"default"===l&&a>0&&n.createElement(f,null,0|r,n.createElement("span",null,"/"),0|a),n.createElement(x,{style:{background:t,width:`${s}%`}}))};var k=a(3539);const w=e=>n.createElement("select",e);a(1805);var C=a(3763),$=a(8653),D=a(2048),z=a(7643);const S=r.Ay.div`
+`,A=e=>{let{color:t}=e;const{max:a,value:r,size:l="default",teamID:o,type:i}=e,s=r/a*100|0;return"health"===i?t=b.T3[o]:"mana"===i&&(t="#466DDC"),n.createElement(v,{size:l},"default"===l&&a>0&&n.createElement(f,null,0|r,n.createElement("span",null,"/"),0|a),n.createElement(E,{style:{background:t,width:`${s}%`}}))};var k=a(3539);const w=e=>n.createElement("select",e);a(1805);var C=a(3763),$=a(8653),D=a(2048),z=a(7643);const S=r.Ay.div`
   position: relative;
   width: 50px;
   height: 38px;
@@ -235,6 +235,12 @@
   z-index: 5;
   background: rgba(0, 0, 0, .5);
   border: 1px solid rgba(0, 0, 0, .5);
+
+  @media screen and (max-width: 600px) {
+    width: 150px;
+    height: 150px;
+    bottom: 60px;
+  }
   border-left-color: black;
   border-bottom-color: black;
   border-top-right-radius: 15px;
@@ -273,7 +279,7 @@
   z-index: 6;
   background: rgba(0, 0, 0, .5);
   text-align: center;
-`,ae=(0,i.P)(e=>{const{label:t,players:a}=e;return a.length?n.createElement("optgroup",{label:t},a.map(e=>n.createElement("option",{key:e.id,value:e.id},e.hero?.name||e.name))):null}),ne=(0,i.P)(e=>{const{cameraID:t,players:a,setCameraID:r}=e,l=a.filter(e=>e.teamID===E.y),o=a.filter(e=>e.teamID===E.dl),i=a.filter(e=>e.isBroadcaster),s=(0,n.useCallback)(e=>{r(+e.target.value)},[r]);return n.createElement(te,null,n.createElement(w,{onChange:s,value:t},n.createElement("option",{value:-1},"Free camera"),n.createElement(ae,{label:"Radiant",players:l}),n.createElement(ae,{label:"Dire",players:o}),n.createElement(ae,{label:"Broadcasters",players:i})))}),re=(0,r.Ay)(z.T)`
+`,ae=(0,i.P)(e=>{const{label:t,players:a}=e;return a.length?n.createElement("optgroup",{label:t},a.map(e=>n.createElement("option",{key:e.id,value:e.id},e.hero?.name||e.name))):null}),ne=(0,i.P)(e=>{const{cameraID:t,players:a,setCameraID:r}=e,l=a.filter(e=>e.teamID===b.y),o=a.filter(e=>e.teamID===b.dl),i=a.filter(e=>e.isBroadcaster),s=(0,n.useCallback)(e=>{r(+e.target.value)},[r]);return n.createElement(te,null,n.createElement(w,{onChange:s,value:t},n.createElement("option",{value:-1},"Free camera"),n.createElement(ae,{label:"Radiant",players:l}),n.createElement(ae,{label:"Dire",players:o}),n.createElement(ae,{label:"Broadcasters",players:i})))}),re=(0,r.Ay)(z.T)`
   margin: 11px 6px 14px;
   justify-content: space-between;
 `,le=r.Ay.div`
@@ -291,7 +297,7 @@
   ${e=>e.acquired&&r.AH`
     background: #FFCC00;
   `}
-`,oe=(0,i.P)(e=>{const{ability:t}=e,{level:a,maxLevel:r}=t,l=new Array(r).fill();return n.createElement(re,null,n.createElement(d,{active:a>=1},n.createElement(b,{ability:t})),n.createElement(z.z,{justify:"center"},l.map((e,t)=>n.createElement(le,{key:t,acquired:t<a}))))}),ie=(0,r.Ay)(z.z)`
+`,oe=(0,i.P)(e=>{const{ability:t}=e,{level:a,maxLevel:r}=t,l=new Array(r).fill();return n.createElement(re,null,n.createElement(d,{active:a>=1},n.createElement(x,{ability:t})),n.createElement(z.z,{justify:"center"},l.map((e,t)=>n.createElement(le,{key:t,acquired:t<a}))))}),ie=(0,r.Ay)(z.z)`
   flex: 1;
 `,se=(0,i.P)(e=>{const{abilities:t=[]}=e;return n.createElement(ie,null,t.map(e=>e.isVisible&&n.createElement(oe,{key:e.handle,ability:e})))}),ce=(0,r.Ay)(z.T)`
   position: relative;
@@ -310,7 +316,7 @@
   color: #FFCC00;
   text-align: center;
   text-transform: uppercase;
-`,ge=e=>{const{children:t}=e;return n.createElement(he,null,t)},ye=n.memo(ge),be=r.Ay.div`
+`,ge=e=>{const{children:t}=e;return n.createElement(he,null,t)},ye=n.memo(ge),xe=r.Ay.div`
   position: relative;
   width: 138px;
   cursor: pointer;
@@ -322,7 +328,7 @@
   ${u} {
     font-size: 2em;
   }
-`,Ee=(0,i.P)(e=>{const{onClick:t,unit:a}=e,{isDead:r,respawnCooldown:l}=a,o=n.createElement(g.QS,{unit:a,variant:"portrait"}),i=l?n.createElement(h,{remaining:l.remaining},o):n.createElement(d,{active:!r},o);return n.createElement(be,{onClick:t},i)}),xe=(0,r.Ay)(z.z)`
+`,be=(0,i.P)(e=>{const{onClick:t,unit:a}=e,{isDead:r,respawnCooldown:l}=a,o=n.createElement(g.QS,{unit:a,variant:"portrait"}),i=l?n.createElement(h,{remaining:l.remaining},o):n.createElement(d,{active:!r},o);return n.createElement(xe,{onClick:t},i)}),Ee=(0,r.Ay)(z.z)`
   height: 160px;
   padding-bottom: 65px;
   position: absolute;
@@ -349,13 +355,13 @@
     transform: translateX(-50%);
   }
 
-  ${be} {
+  ${xe} {
     margin-right: 8px;
   }
 `,fe=(0,r.Ay)(z.T)`
   min-width: 260px;
   margin: 0 10px;
-`,ve=(0,i.P)(e=>{const{selectedUnit:t,setSelection:a}=e;if(!t)return null;const{handle:r,name:l,hp:o,hpMax:i,mana:m,manaMax:p,level:d,teamID:u,xp:h,abilities:g,backpack:y,inventory:b,neutralItem:E,teleportScroll:x}=t;(0,s.EE)("esc",()=>{a(null)},[a]);const f=(0,n.useCallback)(()=>{a(r)},[r,a]),v=t instanceof c.lq;return n.createElement(xe,null,n.createElement(ye,null,l),v&&n.createElement(N,{xp:h},d),n.createElement(Ee,{unit:t,onClick:f}),n.createElement(fe,null,n.createElement(se,{abilities:g}),n.createElement(A,{type:"health",value:o,max:i,teamID:u}),n.createElement(A,{type:"mana",value:m,max:p})),b&&n.createElement(ue,{backpack:y,inventory:b,neutralItem:E,teleportScroll:x}))});var Ae=a(3951);const ke=(0,r.Ay)(z.z)`
+`,ve=(0,i.P)(e=>{const{selectedUnit:t,setSelection:a}=e;if(!t)return null;const{handle:r,name:l,hp:o,hpMax:i,mana:m,manaMax:p,level:d,teamID:u,xp:h,abilities:g,backpack:y,inventory:x,neutralItem:b,teleportScroll:E}=t;(0,s.EE)("esc",()=>{a(null)},[a]);const f=(0,n.useCallback)(()=>{a(r)},[r,a]),v=t instanceof c.lq;return n.createElement(Ee,null,n.createElement(ye,null,l),v&&n.createElement(N,{xp:h},d),n.createElement(be,{unit:t,onClick:f}),n.createElement(fe,null,n.createElement(se,{abilities:g}),n.createElement(A,{type:"health",value:o,max:i,teamID:u}),n.createElement(A,{type:"mana",value:m,max:p})),x&&n.createElement(ue,{backpack:y,inventory:x,neutralItem:b,teleportScroll:E}))});var Ae=a(3951);const ke=(0,r.Ay)(z.z)`
   align-items: stretch;
   height: 28px;
   margin-top: 2px;
@@ -372,7 +378,7 @@
   height: 100%;
   position: relative;
   padding-left: 10px;
-`,Ce=(0,i.P)(e=>{const{children:t,player:a}=e,{color:r,hero:l,teamID:o}=a,i=E.T3[o],s=`linear-gradient(to right, ${i}AA, ${i}00)`;return n.createElement(ke,{style:{backgroundImage:s}},n.createElement(_,{color:r,direction:"vertical"}),n.createElement(g.PB,{refname:l.refname,variant:"landscape"}),n.createElement(we,null,t))}),$e=(0,i.P)(e=>{const{definition:t,players:a}=e;return a.map(e=>n.createElement(Ce,{key:e.id,player:e},t.renderer(e)))}),De=r.Ay.div`
+`,Ce=(0,i.P)(e=>{const{children:t,player:a}=e,{color:r,hero:l,teamID:o}=a,i=b.T3[o],s=`linear-gradient(to right, ${i}AA, ${i}00)`;return n.createElement(ke,{style:{backgroundImage:s}},n.createElement(_,{color:r,direction:"vertical"}),n.createElement(g.PB,{refname:l.refname,variant:"landscape"}),n.createElement(we,null,t))}),$e=(0,i.P)(e=>{const{definition:t,players:a}=e;return a.map(e=>n.createElement(Ce,{key:e.id,player:e},t.renderer(e)))}),De=r.Ay.div`
   display: flex;
   align-items: center;
   position: absolute;
@@ -405,7 +411,7 @@
 `,Se=r.Ay.div`
   position: relative;
   z-index: 2;
-`,Fe=(0,i.P)(e=>{const{definition:t,players:a}=e,r=a.map(e=>t.value(e)),l=Math.max(...r)||1;return a.map((e,t)=>{const a=E.T3[e.teamID],o=r[t]/l*100|0;return n.createElement(Ce,{key:e.id,player:e},n.createElement(De,null,n.createElement(ze,{style:{background:a,width:`${o}%`}})),n.createElement(Se,null,r[t]))})}),Pe={kda:{label:"Kills / Deaths / Assists",hotkey:"Q",sort:(0,Ae.p$)((0,Ae.DN)("kda"),(0,Ae.DN)("kills"),(0,Ae.DN)("deaths"),(0,Ae.DN)("assists")),renderer:e=>`${e.kills} / ${e.deaths} / ${e.assists}`},lhd:{label:"Last Hits / Denies",hotkey:"W",sort:(0,Ae.p$)((0,Ae.DN)("lastHits"),(0,Ae.DN)("denies")),renderer:e=>`${e.lastHits} / ${e.denies}`},level:{label:"Hero Level",hotkey:"E",sort:(0,Ae.DN)("level"),value:e=>e.level},xpm:{label:"XP Per Minute",hotkey:"R",sort:(0,Ae.DN)("xpm"),value:e=>e.xpm},gold:{label:"Current Gold",hotkey:"T",sort:(0,Ae.DN)("gold"),value:e=>e.gold},networth:{label:"Net Worth",hotkey:"Y",sort:(0,Ae.DN)("networth"),value:e=>e.networth},gpm:{label:"Gold Per Minute",hotkey:"U",sort:(0,Ae.DN)("gpm"),value:e=>e.gpm}},Ie=r.Ay.div`
+`,Fe=(0,i.P)(e=>{const{definition:t,players:a}=e,r=a.map(e=>t.value(e)),l=Math.max(...r)||1;return a.map((e,t)=>{const a=b.T3[e.teamID],o=r[t]/l*100|0;return n.createElement(Ce,{key:e.id,player:e},n.createElement(De,null,n.createElement(ze,{style:{background:a,width:`${o}%`}})),n.createElement(Se,null,r[t]))})}),Pe={kda:{label:"Kills / Deaths / Assists",hotkey:"Q",sort:(0,Ae.p$)((0,Ae.DN)("kda"),(0,Ae.DN)("kills"),(0,Ae.DN)("deaths"),(0,Ae.DN)("assists")),renderer:e=>`${e.kills} / ${e.deaths} / ${e.assists}`},lhd:{label:"Last Hits / Denies",hotkey:"W",sort:(0,Ae.p$)((0,Ae.DN)("lastHits"),(0,Ae.DN)("denies")),renderer:e=>`${e.lastHits} / ${e.denies}`},level:{label:"Hero Level",hotkey:"E",sort:(0,Ae.DN)("level"),value:e=>e.level},xpm:{label:"XP Per Minute",hotkey:"R",sort:(0,Ae.DN)("xpm"),value:e=>e.xpm},gold:{label:"Current Gold",hotkey:"T",sort:(0,Ae.DN)("gold"),value:e=>e.gold},networth:{label:"Net Worth",hotkey:"Y",sort:(0,Ae.DN)("networth"),value:e=>e.networth},gpm:{label:"Gold Per Minute",hotkey:"U",sort:(0,Ae.DN)("gpm"),value:e=>e.gpm}},Ie=r.Ay.div`
   position: absolute;
   top: 54px;
   left: 10px;
@@ -434,6 +440,21 @@
   border-radius: 100px;
   text-align: center;
 
+  @media screen and (max-width: 520px) {
+    width: calc(100vw - 16px);
+    box-sizing: border-box;
+    font-size: .8rem;
+
+    > * {
+      margin: auto 2px;
+    }
+
+    input[type=range] {
+      min-width: 0;
+      flex: 1;
+    }
+  }
+
   > * {
     margin: auto 5px;
   }
@@ -444,8 +465,12 @@
 
   ${k.OV} {
     width: 50px;
+
+    @media screen and (max-width: 520px) {
+      width: 32px;
+    }
   }
-`,He=(0,i.P)(e=>{const{playbackSpeed:t,playing:a,replay:{lastTick:r,tick:l,ticksPerSecond:o},requestTick:i,setPlaying:s,setPlaybackSpeed:c}=e,m=(0,n.useCallback)(e=>{c(+e.target.value)},[c]),p=(0,n.useCallback)(()=>{s(!a)},[a,s]),d=(0,n.useCallback)(e=>{i(+e.target.value)},[i]),u=(0,n.useCallback)(()=>{i(Math.max(0,l-10*o))},[i,l,o]),h=(0,n.useCallback)(()=>{i(l+10*o)},[i,l,o]);return n.createElement(Re,null,n.createElement(k.Ay,{onClick:u,label:"Jump backwards 10s"},n.createElement(D.A,{name:"step-backward"})),n.createElement(k.Ay,{onClick:p},n.createElement(D.A,{name:a?"pause":"play"})),n.createElement(k.Ay,{onClick:h,label:"Jump forwards 10s"},n.createElement(D.A,{name:"step-forward"})),n.createElement("input",{type:"range",min:0,max:r,step:1,value:l,onChange:d}),n.createElement("div",{style:{whiteSpace:"nowrap"}},n.createElement(Z.A,{time:l/30})," / ",n.createElement(Z.A,{time:r/30})),n.createElement(w,{onChange:m,value:t},n.createElement("option",{value:"0.25"},"0.25x"),n.createElement("option",{value:"0.5"},"0.5x"),n.createElement("option",{value:"1"},"1x"),n.createElement("option",{value:"1.5"},"1.5x"),n.createElement("option",{value:"2"},"2x"),n.createElement("option",{value:"4"},"4x")))}),Ne=(0,r.Ay)(D.A).attrs(()=>({name:"sun",title:"Day"}))`
+`,He=(0,i.P)(e=>{const{playbackSpeed:t,playing:a,replay:{lastTick:r,tick:l,ticksPerSecond:o},requestTick:i,setPlaying:c,setPlaybackSpeed:m}=e,p=(0,n.useCallback)(e=>{m(+e.target.value)},[m]),d=(0,n.useCallback)(()=>{c(!a)},[a,c]),u=(0,n.useCallback)(e=>{i(+e.target.value)},[i]);(0,s.EE)("space",e=>{e.preventDefault(),c(!a)},[a,c]),(0,s.EE)("left",()=>i(Math.max(0,e.replay.tick-10*o)),[i,o]),(0,s.EE)("right",()=>i(Math.min(r,e.replay.tick+10*o)),[i,o,r]);const h=(0,n.useCallback)(()=>{i(Math.max(0,l-10*o))},[i,l,o]),g=(0,n.useCallback)(()=>{i(Math.min(r,l+10*o))},[i,l,o,r]);return n.createElement(Re,null,n.createElement(k.Ay,{onClick:h,label:"Jump backwards 10s"},n.createElement(D.A,{name:"step-backward"})),n.createElement(k.Ay,{onClick:d},n.createElement(D.A,{name:a?"pause":"play"})),n.createElement(k.Ay,{onClick:g,label:"Jump forwards 10s"},n.createElement(D.A,{name:"step-forward"})),n.createElement("input",{type:"range",min:0,max:r,step:1,value:l,onChange:u}),n.createElement("div",{style:{whiteSpace:"nowrap"}},n.createElement(Z.A,{time:l/30})," / ",n.createElement(Z.A,{time:r/30})),n.createElement(w,{onChange:p,value:t},n.createElement("option",{value:"0.25"},"0.25x"),n.createElement("option",{value:"0.5"},"0.5x"),n.createElement("option",{value:"1"},"1x"),n.createElement("option",{value:"1.5"},"1.5x"),n.createElement("option",{value:"2"},"2x"),n.createElement("option",{value:"4"},"4x"),n.createElement("option",{value:"8"},"8x"),n.createElement("option",{value:"16"},"16x")))}),Ne=(0,r.Ay)(D.A).attrs(()=>({name:"sun",title:"Day"}))`
   color: #FFCC00;
   font-size: 1.25em;
 `,qe=(0,r.Ay)(D.A).attrs(()=>({name:"moon",title:"Night"}))`
@@ -513,7 +538,7 @@
     background-color: #222;
     border-color: #444 #555 #444 #333;
   `}
-`,Ye=(0,i.P)(e=>{const{hero:t,setSelection:a}=e,{color:r,handle:l,hp:o,hpMax:i,mana:c,manaMax:m,player:p,refname:u,respawnCooldown:y,teamID:b,ultimateAbility:E}=t,x=(p.slot+1)%10;(0,s.EE)(`${x}`,()=>{a(l)},[l,a]);const f=(0,n.useCallback)(()=>{a(l)},[l,a]);return n.createElement(Ue,{onClick:f},n.createElement(_,{color:r}),n.createElement(d,{active:p.isConnected},n.createElement(h,{remaining:y.remaining},n.createElement(g.PB,{refname:u,variant:"landscape"}),n.createElement(A,{type:"health",size:"mini",value:o,max:i,teamID:b}),n.createElement(A,{type:"mana",size:"mini",value:c,max:m}),E&&n.createElement(We,{ability:E}))),!p.isConnected&&n.createElement(Xe,null))}),Oe=(0,r.Ay)(z.z)`
+`,Ye=(0,i.P)(e=>{const{hero:t,setSelection:a}=e,{color:r,handle:l,hp:o,hpMax:i,mana:c,manaMax:m,player:p,refname:u,respawnCooldown:y,teamID:x,ultimateAbility:b}=t,E=(p.slot+1)%10;(0,s.EE)(`${E}`,()=>{a(l)},[l,a]);const f=(0,n.useCallback)(()=>{a(l)},[l,a]);return n.createElement(Ue,{onClick:f},n.createElement(_,{color:r}),n.createElement(d,{active:p.isConnected},n.createElement(h,{remaining:y.remaining},n.createElement(g.PB,{refname:u,variant:"landscape"}),n.createElement(A,{type:"health",size:"mini",value:o,max:i,teamID:x}),n.createElement(A,{type:"mana",size:"mini",value:c,max:m}),b&&n.createElement(We,{ability:b}))),!p.isConnected&&n.createElement(Xe,null))}),Oe=(0,r.Ay)(z.z)`
   img {
     display: block;
   }
@@ -531,7 +556,13 @@
   transform: translateX(-50%);
   z-index: 5;
   background: rgba(0, 0, 0, .5);
-`,Je=(0,i.P)(e=>{const{game:t,setSelection:a,teams:r}=e,l=r.byID.get(E.y),o=r.byID.get(E.dl);return l&&o?n.createElement(Qe,null,l.isProTeam&&n.createElement(j.A,{alt:l.name,teamID:l.proID}),n.createElement(je,{heroes:l.heroes,setSelection:a}),n.createElement(Ve,{value:l.kills}),n.createElement(_e,{game:t}),n.createElement(Ve,{value:o.kills}),n.createElement(je,{heroes:o.heroes,setSelection:a}),o.isProTeam&&n.createElement(j.A,{alt:o.name,teamID:o.proID})):null}),Ke=e=>{const{children:t}=e;return n.createElement(n.Fragment,null,t)},et=r.Ay.div`
+
+  /* ten portraits and the clock are about 860 px wide: scale the bar down on narrow screens */
+  @media screen and (max-width: 900px) { zoom: .8; }
+  @media screen and (max-width: 720px) { zoom: .6; }
+  @media screen and (max-width: 540px) { zoom: .43; }
+  @media screen and (max-width: 380px) { zoom: .36; }
+`,Je=(0,i.P)(e=>{const{game:t,setSelection:a,teams:r}=e,l=r.byID.get(b.y),o=r.byID.get(b.dl);return l&&o?n.createElement(Qe,null,l.isProTeam&&n.createElement(j.A,{alt:l.name,teamID:l.proID}),n.createElement(je,{heroes:l.heroes,setSelection:a}),n.createElement(Ve,{value:l.kills}),n.createElement(_e,{game:t}),n.createElement(Ve,{value:o.kills}),n.createElement(je,{heroes:o.heroes,setSelection:a}),o.isProTeam&&n.createElement(j.A,{alt:o.name,teamID:o.proID})):null}),Ke=e=>{const{children:t}=e;return n.createElement(n.Fragment,null,t)},et=r.Ay.div`
   position: absolute;
   // Adding an additional 8% to place the camera a bit higher up for comfort
   bottom: 58%;
@@ -628,7 +659,7 @@
     border-left: 12px solid currentColor;
     transform: translate(0, -50%);
   }
-`,ot=(0,i.P)(e=>{const{selected:t,unit:a}=e;let{color:r,rotation:l}=a;return null===l?null:(t&&(r="white"),l*=-1,n.createElement(lt,{style:{color:r,transform:`rotate(${l}deg`}}))}),it=(0,i.P)(e=>{const{selected:t,setSelection:a,unit:r}=e,{color:l,handle:o,isDead:i,isIllusion:s,isPhantom:m,isWaitingToSpawn:p,position:{relX:d,relY:u}}=r,h=(0,n.useCallback)(()=>{a(o)},[o,a]);if(p)return null;const y=r instanceof c.lq,b=y||r instanceof c.tI&&!r.isTower||"npc_dota_miniboss"===r.refname||"npc_dota_roshan"===r.refname;return n.createElement(rt,{active:!i,translucentWhenInactive:!0,color:l,onClick:m?void 0:h,isIllusion:s,isLarge:b,isPhantom:m,selected:t,style:{left:100*d+"%",bottom:100*u+"%"},type:r.type},!m&&n.createElement(ot,{selected:t,unit:r}),n.createElement(g.QS,{unit:r,variant:"icon"}),y&&n.createElement(n.Fragment,null,n.createElement(N,{xp:r.xp,size:"small"},r.level),r.player&&n.createElement(O,{player:r.player})))}),st=r.Ay.div`
+`,ot=(0,i.P)(e=>{const{selected:t,unit:a}=e;let{color:r,rotation:l}=a;return null===l?null:(t&&(r="white"),l*=-1,n.createElement(lt,{style:{color:r,transform:`rotate(${l}deg`}}))}),it=(0,i.P)(e=>{const{selected:t,setSelection:a,unit:r}=e,{color:l,handle:o,isDead:i,isIllusion:s,isPhantom:m,isWaitingToSpawn:p,position:{relX:d,relY:u}}=r,h=(0,n.useCallback)(()=>{a(o)},[o,a]);if(p)return null;const y=r instanceof c.lq,x=y||r instanceof c.tI&&!r.isTower||"npc_dota_miniboss"===r.refname||"npc_dota_roshan"===r.refname;return n.createElement(rt,{active:!i,translucentWhenInactive:!0,color:l,onClick:m?void 0:h,isIllusion:s,isLarge:x,isPhantom:m,selected:t,style:{left:100*d+"%",bottom:100*u+"%"},type:r.type},!m&&n.createElement(ot,{selected:t,unit:r}),n.createElement(g.QS,{unit:r,variant:"icon"}),y&&n.createElement(n.Fragment,null,n.createElement(N,{xp:r.xp,size:"small"},r.level),r.player&&n.createElement(O,{player:r.player})))}),st=r.Ay.div`
   width: 100%;
   height: 100%;
   position: absolute;
@@ -644,7 +675,7 @@
   background-size: 20px 20px;
   background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
   cursor: ${e=>e.dragging?"grabbing":"grab"};
-`,ct=(0,i.P)(e=>{const{camera:t,isFreeCamera:a,patch:r,selectedUnit:l,setFreeCamera:o,setSelection:i,units:c}=e,[m,p]=(0,n.useState)(!1),d=(0,n.useRef)(null),[u]=(0,s.vh)();(0,n.useEffect)(()=>{const e=d.current?.width,t=d.current?.height;o(a=>({...a,width:e?u.width/e:0,height:t?u.height/t:0}))},[o,u]);const h=(0,n.useCallback)(e=>e.preventDefault(),[]),g=(0,n.useCallback)(e=>{e.preventDefault(),a&&p(!0)},[a,p]),y=(0,n.useCallback)(e=>{e.preventDefault(),a&&p(!1)},[a,p]),b=(0,n.useCallback)(e=>{if(!a||!m)return;const{movementX:t,movementY:n}=e,{width:r,height:l}=d.current;o(e=>({...e,relX:e.relX+-t/r,relY:e.relY+n/l}))},[m,a,o]),{relX:E,relY:x}=t;return n.createElement(st,{dragging:m,onDoubleClick:h,onMouseDown:g,onMouseUp:y,onMouseMove:b},n.createElement(nt,{patch:r,ref:d,style:{transform:`translate(${100*-E}%, ${100*x}%)`}},c.map(e=>n.createElement(it,{key:e.handle,unit:e,selected:l===e,setSelection:i}))))}),mt=r.Ay.div`
+`,ct=(0,i.P)(e=>{const{camera:t,isFreeCamera:a,patch:r,selectedUnit:l,setFreeCamera:o,setSelection:i,units:c}=e,[m,p]=(0,n.useState)(!1),d=(0,n.useRef)(null),[u]=(0,s.vh)();(0,n.useEffect)(()=>{const e=d.current?.width,t=d.current?.height;o(a=>({...a,width:e?u.width/e:0,height:t?u.height/t:0}))},[o,u]);const h=(0,n.useCallback)(e=>e.preventDefault(),[]),g=(0,n.useCallback)(e=>{e.preventDefault(),a&&p(!0)},[a,p]),y=(0,n.useCallback)(e=>{e.preventDefault(),a&&p(!1)},[a,p]),x=(0,n.useCallback)(e=>{if(!a||!m)return;const{movementX:t,movementY:n}=e,{width:r,height:l}=d.current;o(e=>({...e,relX:e.relX+-t/r,relY:e.relY+n/l}))},[m,a,o]),{relX:b,relY:E}=t;return n.createElement(st,{dragging:m,onDoubleClick:h,onMouseDown:g,onMouseUp:y,onMouseMove:x},n.createElement(nt,{patch:r,ref:d,style:{transform:`translate(${100*-b}%, ${100*E}%)`}},c.map(e=>n.createElement(it,{key:e.handle,unit:e,selected:l===e,setSelection:i}))))}),mt=r.Ay.div`
   width: 100%;
   height: 100%;
 `,pt=(0,i.P)(({replay:e,startAt:t=null,focusSlot:a=null})=>{const{camera:r,cameraID:l,isFreeCamera:o,playbackSpeed:i,playing:c,requestTick:m,selectedUnit:p,setCameraID:d,setFreeCamera:u,setPlaybackSpeed:h,setPlaying:g,setSelection:y}=(0,s.V1)(e,{startAt:t,focusSlot:a});return n.createElement(mt,null,n.createElement(Ke,null,n.createElement(ee,{camera:r,isFreeCamera:o,patch:e.patch,setFreeCamera:u,units:e.units}),n.createElement(ne,{cameraID:l,players:e.players,setCameraID:d}),p&&n.createElement(ve,{key:p.handle,selectedUnit:p,setSelection:y}),n.createElement(Te,{players:e.players}),n.createElement(He,{playbackSpeed:i,playing:c,replay:e,setPlaybackSpeed:h,setPlaying:g,requestTick:m}),n.createElement(Je,{game:e.game,teams:e.teams,setSelection:y})),n.createElement(ct,{camera:r,isFreeCamera:o,patch:e.patch,selectedUnit:p,setFreeCamera:u,setSelection:y,units:e.units}))});var dt=a(725);const ut=(0,r.Ay)(q.A)`
@@ -653,16 +684,31 @@
   right: 15px;
   z-index: 5;
 
+  /* the hero bar is centred at the top: on medium screens it reaches the corner, so the links sit above the timeline */
+  @media screen and (min-width: 601px) and (max-width: 1440px) {
+    top: auto;
+    bottom: 64px;
+  }
+
+  @media screen and (max-width: 600px) {
+    top: 26px;
+    font-size: .85rem;
+  }
+
   i {
     position: relative;
     top: 1px;
   }
 `,ht=r.Ay.div`
+  /* a full-screen app: the map pans inside, the page itself never scrolls */
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
   text-shadow: 1px 1px 1px #111,
                -1px 1px 1px #111,
                1px -1px 1px #111,
                -1px -1px 1px #111;
-`,gt=()=>{const e=(0,l.W6)(),{id:t}=(0,l.g)(),a=new URLSearchParams((0,l.zy)().search),r=a.has("t")?+a.get("t"):null,i=a.has("p")?+a.get("p"):null,c=/^\d+$/.test(t),[m,p]=(0,n.useState)(null);return(0,s.K7)(`Match ${t}`),(0,s.Zu)(async()=>{let a;if(a=c?await dt.A.models.Match.query.get({matchID:+t}):await dt.A.models.Match.query.get({uuid:t}),!a)return void(c?e.push(`/matches/find/${t}`):e.push("/"));const n=await a.replay.blob.arrayBuffer();p(new o.A(n,{patch:a.patch}))},()=>{},[t,c]),m?n.createElement(ht,null,n.createElement(ut,{to:"/"},n.createElement(D.A,{name:"times"})," Close Replay"),n.createElement(ut,{to:`/matches/${t}/report`,style:{right:"140px"}},"Coach report"),n.createElement(C.A,{context:"replay"},n.createElement(pt,{replay:m,startAt:r,focusSlot:i}))):null},yt=()=>n.createElement(C.A,{context:"database"},n.createElement(gt,null))},9073(e,t,a){a.r(t),a.d(t,{default:()=>c});var n=a(9471),r=a(4080),l=a(3756),o=a(7574),i=a(4576),s=a(4829);const c=()=>{(0,i.A)("Find match");const e=(0,r.W6)(),{prefill:t}=(0,r.g)(),a=(0,n.useCallback)(()=>{e.push("/")},[e]);return n.createElement(l.A,{onClose:a},n.createElement("h2",null,"Find replay by match ID"),n.createElement(o.A,{onDone:a},n.createElement(s.Nw,{prefill:t}),n.createElement(s.sA,null),n.createElement(s.Fd,null),n.createElement(s.$b,null),n.createElement(s.jw,null),n.createElement(s.uF,null)))}},8464(e,t,a){a.r(t),a.d(t,{default:()=>c});var n=a(9471),r=a(4080),l=a(3756),o=a(7574),i=a(4576),s=a(4829);const c=()=>{(0,i.A)("Select replay");const e=(0,r.W6)(),t=(0,n.useCallback)(()=>{e.push("/")},[e]);return n.createElement(l.A,{onClose:t},n.createElement("h2",null,"Select local replay file"),n.createElement(o.A,{onDone:t},n.createElement(s.w1,null),n.createElement(s.$b,null),n.createElement(s.jw,null),n.createElement(s.uF,null)))}},4829(e,t,a){a.d(t,{sA:()=>u,Nw:()=>E,uF:()=>v,jw:()=>k,$b:()=>$,Fd:()=>D,w1:()=>F});var n=a(9471),r=a(3539),l=a(300),o=a(7515),i=a(725),s=a(8266),c=a(3087),m=a(9024);const p=(e,t={})=>{const a=s.CancelToken.source(),n=()=>s.request({timeout:1e4,method:"get",...t,cancelToken:a.token,url:e});return n.cancel=()=>{a.cancel()},n};var d=a(2210);const u=e=>{const{input:t,next:a,prev:s}=e,[u,h]=(0,n.useState)(null),[g,y]=(0,n.useState)(null),b=g?.replayURL,E=(0,n.useRef)(null);(0,d.Zu)(async()=>{if(await i.A.models.Match.query.get({matchID:t}))return void h("That match is already on your dashboard.");const e=await(a=t,p(`https://api.opendota.com/api/matches/${a}`,void 0));var a;let n;E.current=e;try{n=await e()}catch(e){return void(404===e.response?.status?h("That match does not exist (yet)."):429===e.response?.status?h("OpenDota query quota reached. Try again later."):h("Search failed. Try again later."))}const r={replayURL:(l=n.data).replay_url,matchID:l.match_id,leagueID:l.leagueid,duration:l.duration,endedAt:new Date(1e3*(l.start_time+l.duration)),winningTeamID:l.radiant_win?c.y:c.dl,radiant:{name:l.radiant_team?.tag,proID:l.radiant_team?.team_id,players:l.players.filter(e=>e.isRadiant).map(e=>({hero:m.RG[e.hero_id]?.name}))},dire:{name:l.dire_team?.tag,proID:l.dire_team?.team_id,players:l.players.filter(e=>!e.isRadiant).map(e=>({hero:m.RG[e.hero_id]?.name}))}};var l;y(r)},()=>{E.current?.cancel()},[t]);const x=(0,n.useCallback)(()=>{b&&a(b)},[a,b]);return n.createElement(n.Fragment,null,!g&&!u&&n.createElement(o.A,null,"Searching for match..."),g&&n.createElement(n.Fragment,null,n.createElement("p",null,"Is this the match you are looking for?"),n.createElement(l.A,{match:g,isPreview:!0}),!b&&n.createElement(n.Fragment,null,n.createElement(o.A,{kind:"error"},"No replay is available for this match."),n.createElement(r.Ay,{fancy:!0,onClick:s},"Back")),b&&n.createElement(n.Fragment,null,n.createElement(r.pG,null,n.createElement(r.Ay,{fancy:!0,onClick:x},"Yes, load this replay"),n.createElement(r.Ay,{fancy:!0,onClick:s},"Back")),n.createElement(o.A,null,n.createElement("strong",null,"Note:")," The replay for this match will be downloaded automatically.",n.createElement("br",null),"Replays are typically between 40 MB and 120 MB in size."))),u&&n.createElement(n.Fragment,null,n.createElement(o.A,{kind:"error"},u),n.createElement(r.Ay,{fancy:!0,onClick:s},"Back")))};var h=a(842),g=a(8653),y=a(979);const b=(0,h.Ay)(g.A)`
+`,gt=()=>{const e=(0,l.W6)(),{id:t}=(0,l.g)(),a=new URLSearchParams((0,l.zy)().search),r=a.has("t")?+a.get("t"):null,i=a.has("p")?+a.get("p"):null,c=/^\d+$/.test(t),[m,p]=(0,n.useState)(null);return(0,s.K7)(`Match ${t}`),(0,s.Zu)(async()=>{let a;if(a=c?await dt.A.models.Match.query.get({matchID:+t}):await dt.A.models.Match.query.get({uuid:t}),!a)return void(c?e.push(`/matches/find/${t}`):e.push("/"));const n=await a.replay.blob.arrayBuffer();p(new o.A(n,{patch:a.patch}))},()=>{},[t,c]),m?n.createElement(ht,null,n.createElement(ut,{to:"/"},n.createElement(D.A,{name:"times"})," Close Replay"),n.createElement(ut,{to:`/matches/${t}/report`,style:{right:"140px"}},"Coach report"),n.createElement(C.A,{context:"replay"},n.createElement(pt,{replay:m,startAt:r,focusSlot:i}))):null},yt=()=>n.createElement(C.A,{context:"database"},n.createElement(gt,null))},9073(e,t,a){a.r(t),a.d(t,{default:()=>c});var n=a(9471),r=a(4080),l=a(3756),o=a(7574),i=a(4576),s=a(4829);const c=()=>{(0,i.A)("Find match");const e=(0,r.W6)(),{prefill:t}=(0,r.g)(),a=(0,n.useCallback)(()=>{e.push("/")},[e]);return n.createElement(l.A,{onClose:a},n.createElement("h2",null,"Find replay by match ID"),n.createElement(o.A,{onDone:a},n.createElement(s.Nw,{prefill:t}),n.createElement(s.sA,null),n.createElement(s.Fd,null),n.createElement(s.$b,null),n.createElement(s.jw,null),n.createElement(s.uF,null)))}},8464(e,t,a){a.r(t),a.d(t,{default:()=>c});var n=a(9471),r=a(4080),l=a(3756),o=a(7574),i=a(4576),s=a(4829);const c=()=>{(0,i.A)("Select replay");const e=(0,r.W6)(),t=(0,n.useCallback)(()=>{e.push("/")},[e]);return n.createElement(l.A,{onClose:t},n.createElement("h2",null,"Select local replay file"),n.createElement(o.A,{onDone:t},n.createElement(s.w1,null),n.createElement(s.$b,null),n.createElement(s.jw,null),n.createElement(s.uF,null)))}},4829(e,t,a){a.d(t,{sA:()=>u,Nw:()=>b,uF:()=>v,jw:()=>k,$b:()=>$,Fd:()=>D,w1:()=>F});var n=a(9471),r=a(3539),l=a(300),o=a(7515),i=a(725),s=a(8266),c=a(3087),m=a(9024);const p=(e,t={})=>{const a=s.CancelToken.source(),n=()=>s.request({timeout:1e4,method:"get",...t,cancelToken:a.token,url:e});return n.cancel=()=>{a.cancel()},n};var d=a(2210);const u=e=>{const{input:t,next:a,prev:s}=e,[u,h]=(0,n.useState)(null),[g,y]=(0,n.useState)(null),x=g?.replayURL,b=(0,n.useRef)(null);(0,d.Zu)(async()=>{if(await i.A.models.Match.query.get({matchID:t}))return void h("That match is already on your dashboard.");const e=await(a=t,p(`https://api.opendota.com/api/matches/${a}`,void 0));var a;let n;b.current=e;try{n=await e()}catch(e){return void(404===e.response?.status?h("That match does not exist (yet)."):429===e.response?.status?h("OpenDota query quota reached. Try again later."):h("Search failed. Try again later."))}const r={replayURL:(l=n.data).replay_url,matchID:l.match_id,leagueID:l.leagueid,duration:l.duration,endedAt:new Date(1e3*(l.start_time+l.duration)),winningTeamID:l.radiant_win?c.y:c.dl,radiant:{name:l.radiant_team?.tag,proID:l.radiant_team?.team_id,players:l.players.filter(e=>e.isRadiant).map(e=>({hero:m.RG[e.hero_id]?.name}))},dire:{name:l.dire_team?.tag,proID:l.dire_team?.team_id,players:l.players.filter(e=>!e.isRadiant).map(e=>({hero:m.RG[e.hero_id]?.name}))}};var l;y(r)},()=>{b.current?.cancel()},[t]);const E=(0,n.useCallback)(()=>{x&&a(x)},[a,x]);return n.createElement(n.Fragment,null,!g&&!u&&n.createElement(o.A,null,"Searching for match..."),g&&n.createElement(n.Fragment,null,n.createElement("p",null,"Is this the match you are looking for?"),n.createElement(l.A,{match:g,isPreview:!0}),!x&&n.createElement(n.Fragment,null,n.createElement(o.A,{kind:"error"},"No replay is available for this match."),n.createElement(r.Ay,{fancy:!0,onClick:s},"Back")),x&&n.createElement(n.Fragment,null,n.createElement(r.pG,null,n.createElement(r.Ay,{fancy:!0,onClick:E},"Yes, load this replay"),n.createElement(r.Ay,{fancy:!0,onClick:s},"Back")),n.createElement(o.A,null,n.createElement("strong",null,"Note:")," The replay for this match will be downloaded automatically.",n.createElement("br",null),"Replays are typically between 40 MB and 120 MB in size."))),u&&n.createElement(n.Fragment,null,n.createElement(o.A,{kind:"error"},u),n.createElement(r.Ay,{fancy:!0,onClick:s},"Back")))};var h=a(842),g=a(8653),y=a(979);const x=(0,h.Ay)(g.A)`
   // TODO: Refactor this into some generic text input component
   input {
     display: block;
@@ -671,7 +717,7 @@
     padding: 0.4em 0.8em;
     margin: .5em auto;
   }
-`,E=e=>{const{invalidate:t,next:a,prefill:l=""}=e,[i,s]=(0,n.useState)(l),c=/^\d+$/.test(i),m=(0,n.useCallback)(e=>{s(e.target.value),t()},[t]),p=(0,n.useCallback)(async e=>{e.preventDefault(),t(),a(+i)},[t,i,a]),d=(0,n.useRef)();(0,n.useEffect)(()=>{d.current.focus()},[d]);const u=n.createElement(y.A,{to:"https://www.opendota.com"},"OpenDota");return n.createElement(b,{onSubmit:p},n.createElement("input",{type:"input",maxLength:"15",onChange:m,pattern:"\\d+",placeholder:"Match ID",ref:d,required:!0,value:i}),n.createElement(r.Ay,{fancy:!0,type:"submit",disabled:!c},"Search"),n.createElement(o.A,null,n.createElement("strong",null,"Note:")," This will request match data from ",u,"."))};var x=a(1805);const f="PBDEMS2\0",v=e=>{const{input:t,next:a}=e,[[r,l],s]=(0,n.useState)([]),[c,m]=(0,n.useState)(null);return(0,d.Zu)(async()=>{if(s([]),m(null),!await(async e=>{const{length:t}=f;return!(e.size<t)&&await e.slice(0,8).text()===f})(t))return void m("Not a valid Dota 2 replay file.");const e=new i.A.models.Match;try{await e.update(t)}catch(e){return void s([e,"parser"])}const{matchID:n}=e;if(n&&await i.A.models.Match.query.get({matchID:n}))m("That match is already on your dashboard.");else{try{await e.save()}catch(e){return void s([e,"database"])}a(e)}},[t]),n.createElement(n.Fragment,null,!c&&n.createElement(o.A,null,"Please wait..."),c&&n.createElement(o.A,{kind:"error"},c),r&&n.createElement(x.A,{error:r,context:l}))};function A(){return new Worker(a.p+"redota-bzip2-decompressor-075eff81.worker.js")}const k=e=>{const{input:t,next:a,reset:l}=e,[i,s]=(0,n.useState)(null),[c,m]=(0,n.useState)(0),p=(0,n.useRef)(null);return(0,d.Zu)(async()=>{if(!await(async e=>{const{length:t}="BZh";return!(e.size<t)&&"BZh"===await e.slice(0,t).text()})(t))return void a(t);const e=new A;p.current=e,e.addEventListener("error",t=>{s(t),e.terminate()}),e.addEventListener("message",n=>{const{data:r}=n;if("progress"===r.type)m(r.processed/r.total*100|0);else if("complete"===r.type){const{result:n}=r,l=t.name.replace(/\.bz2$/,""),o=new File([n],l,{lastModified:t.lastModified});e.terminate(),a(o)}});const n=await t.arrayBuffer();e.postMessage(n,[n])},()=>{p.current?.terminate()},[t]),n.createElement(n.Fragment,null,!i&&n.createElement(n.Fragment,null,n.createElement(o.A,null,"Decompressing replay file...",n.createElement("br",null),c,"%"),n.createElement(r.Ay,{fancy:!0,onClick:l},"Cancel")),i&&n.createElement(x.A,{error:i}))};function w(){return new Worker(a.p+"redota-zstd-decompressor-01837066.worker.js")}const C=[40,181,47,253],$=e=>{const{input:t,next:a,reset:l}=e,[i,s]=(0,n.useState)(null),[c,m]=(0,n.useState)(0),p=(0,n.useRef)(null);return(0,d.Zu)(async()=>{if(!await(async e=>{const{length:t}=C;if(e.size<t)return!1;const a=new Uint8Array(await e.slice(0,t).arrayBuffer());return C.every((e,t)=>a[t]===e)})(t))return void a(t);const e=new w;p.current=e,e.addEventListener("error",t=>{s(t),e.terminate()}),e.addEventListener("message",n=>{const{data:r}=n;if("progress"===r.type)m(r.processed/r.total*100|0);else if("complete"===r.type){const{result:n}=r,l=t.name.replace(/\.zstd?$/,""),o=new File([n],l,{lastModified:t.lastModified});e.terminate(),a(o)}else"error"===r.type&&(s(r.error),e.terminate())}),e.postMessage(t)},()=>{p.current?.terminate()},[t]),n.createElement(n.Fragment,null,!i&&n.createElement(n.Fragment,null,n.createElement(o.A,null,"Decompressing replay file...",n.createElement("br",null),c,"%"),n.createElement(r.Ay,{fancy:!0,onClick:l},"Cancel")),i&&n.createElement(x.A,{error:i}))},D=e=>{const{input:t,next:a,reset:l}=e,[i,s]=(0,n.useState)(null),[c,m]=(0,n.useState)(0),u=(0,n.useRef)(null);return(0,d.Zu)(async()=>{const e=((e,t)=>p(`/api/replay?replay=${encodeURIComponent(e)}`,{...t,responseType:"blob",timeout:0}))(t,{onDownloadProgress:e=>{e.lengthComputable&&m(e.loaded/e.total*100|0)}});let n;u.current=e;try{n=await e()}catch(e){return void(404===e.response?.status?s("Replay data for this match is not yet or no longer available."):s("Replay data could not be retrieved. Try again later."))}const r=t.split("/").pop(),l=new File([n.data],r,{lastModified:new Date(Date.parse(n.headers["last-modified"]))});a(l)},()=>{u.current?.cancel()},[t]),n.createElement(n.Fragment,null,!i&&n.createElement(n.Fragment,null,n.createElement(o.A,null,"Downloading replay file...",n.createElement("br",null),c,"%"),n.createElement(r.pG,null,n.createElement(r.Ay,{fancy:!0,onClick:l},"Cancel"))),i&&n.createElement(n.Fragment,null,n.createElement(o.A,{kind:"error"},i),n.createElement(r.Ay,{fancy:!0,onClick:l},"Back")))};var z=a(2048);const S=h.Ay.div`
+`,b=e=>{const{invalidate:t,next:a,prefill:l=""}=e,[i,s]=(0,n.useState)(l),c=/^\d+$/.test(i),m=(0,n.useCallback)(e=>{s(e.target.value),t()},[t]),p=(0,n.useCallback)(async e=>{e.preventDefault(),t(),a(+i)},[t,i,a]),d=(0,n.useRef)();(0,n.useEffect)(()=>{d.current.focus()},[d]);const u=n.createElement(y.A,{to:"https://www.opendota.com"},"OpenDota");return n.createElement(x,{onSubmit:p},n.createElement("input",{type:"input",maxLength:"15",onChange:m,pattern:"\\d+",placeholder:"Match ID",ref:d,required:!0,value:i}),n.createElement(r.Ay,{fancy:!0,type:"submit",disabled:!c},"Search"),n.createElement(o.A,null,n.createElement("strong",null,"Note:")," This will request match data from ",u,"."))};var E=a(1805);const f="PBDEMS2\0",v=e=>{const{input:t,next:a}=e,[[r,l],s]=(0,n.useState)([]),[c,m]=(0,n.useState)(null);return(0,d.Zu)(async()=>{if(s([]),m(null),!await(async e=>{const{length:t}=f;return!(e.size<t)&&await e.slice(0,8).text()===f})(t))return void m("Not a valid Dota 2 replay file.");const e=new i.A.models.Match;try{await e.update(t)}catch(e){return void s([e,"parser"])}const{matchID:n}=e;if(n&&await i.A.models.Match.query.get({matchID:n}))m("That match is already on your dashboard.");else{try{await e.save()}catch(e){return void s([e,"database"])}a(e)}},[t]),n.createElement(n.Fragment,null,!c&&n.createElement(o.A,null,"Please wait..."),c&&n.createElement(o.A,{kind:"error"},c),r&&n.createElement(E.A,{error:r,context:l}))};function A(){return new Worker(a.p+"redota-bzip2-decompressor-075eff81.worker.js")}const k=e=>{const{input:t,next:a,reset:l}=e,[i,s]=(0,n.useState)(null),[c,m]=(0,n.useState)(0),p=(0,n.useRef)(null);return(0,d.Zu)(async()=>{if(!await(async e=>{const{length:t}="BZh";return!(e.size<t)&&"BZh"===await e.slice(0,t).text()})(t))return void a(t);const e=new A;p.current=e,e.addEventListener("error",t=>{s(t),e.terminate()}),e.addEventListener("message",n=>{const{data:r}=n;if("progress"===r.type)m(r.processed/r.total*100|0);else if("complete"===r.type){const{result:n}=r,l=t.name.replace(/\.bz2$/,""),o=new File([n],l,{lastModified:t.lastModified});e.terminate(),a(o)}});const n=await t.arrayBuffer();e.postMessage(n,[n])},()=>{p.current?.terminate()},[t]),n.createElement(n.Fragment,null,!i&&n.createElement(n.Fragment,null,n.createElement(o.A,null,"Decompressing replay file...",n.createElement("br",null),c,"%"),n.createElement(r.Ay,{fancy:!0,onClick:l},"Cancel")),i&&n.createElement(E.A,{error:i}))};function w(){return new Worker(a.p+"redota-zstd-decompressor-01837066.worker.js")}const C=[40,181,47,253],$=e=>{const{input:t,next:a,reset:l}=e,[i,s]=(0,n.useState)(null),[c,m]=(0,n.useState)(0),p=(0,n.useRef)(null);return(0,d.Zu)(async()=>{if(!await(async e=>{const{length:t}=C;if(e.size<t)return!1;const a=new Uint8Array(await e.slice(0,t).arrayBuffer());return C.every((e,t)=>a[t]===e)})(t))return void a(t);const e=new w;p.current=e,e.addEventListener("error",t=>{s(t),e.terminate()}),e.addEventListener("message",n=>{const{data:r}=n;if("progress"===r.type)m(r.processed/r.total*100|0);else if("complete"===r.type){const{result:n}=r,l=t.name.replace(/\.zstd?$/,""),o=new File([n],l,{lastModified:t.lastModified});e.terminate(),a(o)}else"error"===r.type&&(s(r.error),e.terminate())}),e.postMessage(t)},()=>{p.current?.terminate()},[t]),n.createElement(n.Fragment,null,!i&&n.createElement(n.Fragment,null,n.createElement(o.A,null,"Decompressing replay file...",n.createElement("br",null),c,"%"),n.createElement(r.Ay,{fancy:!0,onClick:l},"Cancel")),i&&n.createElement(E.A,{error:i}))},D=e=>{const{input:t,next:a,reset:l}=e,[i,s]=(0,n.useState)(null),[c,m]=(0,n.useState)(0),u=(0,n.useRef)(null);return(0,d.Zu)(async()=>{const e=((e,t)=>p(`/api/replay?replay=${encodeURIComponent(e)}`,{...t,responseType:"blob",timeout:0}))(t,{onDownloadProgress:e=>{e.lengthComputable&&m(e.loaded/e.total*100|0)}});let n;u.current=e;try{n=await e()}catch(e){return void(404===e.response?.status?s("Replay data for this match is not yet or no longer available."):s("Replay data could not be retrieved. Try again later."))}const r=t.split("/").pop(),l=new File([n.data],r,{lastModified:new Date(Date.parse(n.headers["last-modified"]))});a(l)},()=>{u.current?.cancel()},[t]),n.createElement(n.Fragment,null,!i&&n.createElement(n.Fragment,null,n.createElement(o.A,null,"Downloading replay file...",n.createElement("br",null),c,"%"),n.createElement(r.pG,null,n.createElement(r.Ay,{fancy:!0,onClick:l},"Cancel"))),i&&n.createElement(n.Fragment,null,n.createElement(o.A,{kind:"error"},i),n.createElement(r.Ay,{fancy:!0,onClick:l},"Back")))};var z=a(2048);const S=h.Ay.div`
   text-align: left;
   border-top: 1px solid rgba(125, 125, 125, .25);
   color: gray;

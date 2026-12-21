@@ -14,7 +14,8 @@ const state = (r) => ({
   phase: r.game.phase,
   heroes: r.units.filter((u) => u.type === 'hero' && !u.isIllusion)
     .map((u) => [u.handle, Math.round(u.position.x), Math.round(u.position.y), u.hp, u.level, u.itemHandles?.join()].join(':')).sort(),
-  players: r.players.map((p) => [p.id, p.kills, p.deaths, p.heroID].join(':')).sort(),
+  // the 10 players only: spectators and casters who join mid-game are kept differently and are not shown
+  players: r.players.filter((p) => p.id < 10 * r.stepPlayerID).map((p) => [p.id, p.kills, p.deaths, p.heroID].join(':')).sort(),
   abilities: r.abilities.filter((a) => a.ownerHandle).map((a) => [a.handle, a.level].join(':')).sort(),
 });
 

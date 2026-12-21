@@ -5,6 +5,7 @@ import { observer } from 'mobx-react-lite';
 import {
   Button, Dropdown, HStack, Icon, StyledButton, Time,
 } from '../../../components/index.js';
+import { useHotkey } from '../../../hooks/index.js';
 
 const StyledTimeline = styled(HStack)`
   display: flex;
@@ -20,6 +21,21 @@ const StyledTimeline = styled(HStack)`
   border-radius: 100px;
   text-align: center;
 
+  @media screen and (max-width: 520px) {
+    width: calc(100vw - 16px);
+    box-sizing: border-box;
+    font-size: .8rem;
+
+    > * {
+      margin: auto 2px;
+    }
+
+    input[type=range] {
+      min-width: 0;
+      flex: 1;
+    }
+  }
+
   > * {
     margin: auto 5px;
   }
@@ -30,6 +46,10 @@ const StyledTimeline = styled(HStack)`
 
   ${StyledButton} {
     width: 50px;
+
+    @media screen and (max-width: 520px) {
+      width: 32px;
+    }
   }
 `;
 
@@ -52,13 +72,19 @@ const Timeline = observer((props) => {
     requestTick(+e.target.value);
   }, [requestTick]);
 
+  // Space plays and pauses, arrows jump 10 s
+  useHotkey('space', (e) => { e.preventDefault(); setPlaying(!playing); }, [playing, setPlaying]);
+  // props.replay.tick is read when the key is pressed, so the binding does not change every frame
+  useHotkey('left', () => requestTick(Math.max(0, props.replay.tick - 10 * ticksPerSecond)), [requestTick, ticksPerSecond]);
+  useHotkey('right', () => requestTick(Math.min(lastTick, props.replay.tick + 10 * ticksPerSecond)), [requestTick, ticksPerSecond, lastTick]);
+
   const onStepBackward = useCallback(() => {
     requestTick(Math.max(0, tick - 10 * ticksPerSecond));
   }, [requestTick, tick, ticksPerSecond]);
 
   const onStepForward = useCallback(() => {
-    requestTick(tick + 10 * ticksPerSecond);
-  }, [requestTick, tick, ticksPerSecond]);
+    requestTick(Math.min(lastTick, tick + 10 * ticksPerSecond));
+  }, [requestTick, tick, ticksPerSecond, lastTick]);
 
   return (
     <StyledTimeline>
@@ -89,6 +115,8 @@ const Timeline = observer((props) => {
         <option value="1.5">1.5x</option>
         <option value="2">2x</option>
         <option value="4">4x</option>
+        <option value="8">8x</option>
+        <option value="16">16x</option>
       </Dropdown>
     </StyledTimeline>
   );
