@@ -6,6 +6,23 @@ import { unitsByName } from '../../definitions/index.js';
 
 import Entity from './Entity.js';
 
+// Every unit matcher checks the model ID first, so only definitions listing this model can match:
+// index them once instead of trying all of them for every unit read
+let byModelID = null;
+const matchersByModelID = () => {
+  if (!byModelID) {
+    byModelID = new Map();
+    for (const [key, entry] of Object.entries(unitsByName)) {
+      if (!entry.match) continue;
+      for (const id of Object.keys(entry.modelIDs)) {
+        if (!byModelID.has(id)) byModelID.set(id, []);
+        byModelID.get(id).push([key, entry]);
+      }
+    }
+  }
+  return byModelID;
+};
+
 class Unit extends Entity {
   constructor(replay, ...args) {
     super(replay, ...args);
@@ -85,9 +102,8 @@ class Unit extends Entity {
       return internalName;
     }
 
-    // TODO: Investigate caching refname to avoid looping over unit definitions
-    for (const [key, entry] of Object.entries(unitsByName)) {
-      if (entry.match && entry.match(this)) {
+    for (const [key, entry] of matchersByModelID().get(String(this.modelID)) || []) {
+      if (entry.match(this)) {
         return key;
       }
     }

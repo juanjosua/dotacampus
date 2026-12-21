@@ -2,6 +2,8 @@
 
 import FieldPath from './FieldPath.js';
 
+const FLOAT_VIEW = new DataView(new ArrayBuffer(4));
+
 const guard = (pos, length) => (
   new RangeError(`cannot read ${length} bytes at position ${pos}`)
 );
@@ -61,14 +63,17 @@ class Reader {
 
   // Reads given number of bits from buffer as IEEE-754 float
   readBitFloat(count) {
-    const value = this.readBitInt(count);
-    const buffer = Buffer.alloc(4);
-    buffer.writeUInt32LE(value);
-    return buffer.readFloatLE();
+    FLOAT_VIEW.setUint32(0, this.readBitInt(count), true);
+    return FLOAT_VIEW.getFloat32(0, true);
   }
 
   // Reads given number of bits from buffer as integer
   readBitInt(count) {
+    // Wide reads in two halves keep the accumulator below 31 bits, so the slow BigInt path is rarely needed
+    if (count > 24 && count <= 48) {
+      const low = this.readBitInt(16);
+      return this.readBitInt(count - 16) * 65536 + low;
+    }
     // count < 32 case
     // This case amounts for ~98% of all bit reads in the parser,
     // thus has to be first in the method.
@@ -219,13 +224,21 @@ class Reader {
   readFieldsInto(state, serializer) {
     const fps = FieldPath.from(this);
     const delta = {};
+    // Decoder and name depend only on the serializer and the path: look each path up once, in a tree of path indices
+    const root = serializer.fpCache || (serializer.fpCache = {});
     for (const fp of fps) {
-      const decoder = serializer.getDecoderForFieldPath(fp, 0);
-      const value = decoder(this);
-      // TODO: This slows down raw parsing pretty significantly
-      const name = serializer.getNameForFieldPath(fp, 0).join('.');
+      let node = root;
+      for (let i = 0; i <= fp.last; ++i) {
+        const k = fp.path[i];
+        node = node[k] || (node[k] = {});
+      }
+      const hit = node.v || (node.v = {
+        decoder: serializer.getDecoderForFieldPath(fp, 0),
+        name: serializer.getNameForFieldPath(fp, 0).join('.'),
+      });
+      const value = hit.decoder(this);
       state.set(fp, value);
-      delta[name] = value;
+      delta[hit.name] = value;
     }
     return delta;
   }

@@ -8,7 +8,7 @@ import {
 import Parser from '../parser/Parser.js';
 import { EntityEvent } from '../parser/model/index.js';
 import { ObservableIndexedCollection } from '../utils/index.js';
-import { TEAM_DIRE, TEAM_RADIANT } from '../constants.js';
+import { GAME_PHASE, TEAM_DIRE, TEAM_RADIANT } from '../constants.js';
 
 import Game from './Game.js';
 import {
@@ -185,7 +185,10 @@ class Replay {
 
   // TODO: As with jump(), this should preferably be supported in the parser
   jumpTo(targetPhase) {
-    while (this.game.phase !== targetPhase && this.parser.parsing) {
+    // Some modes skip a phase (event games have no pre-game), so stop at it or any later one. Only 0-7 are in
+    // game order: draft and setup states (8 and up) come before the game.
+    const reached = () => this.game.phase >= targetPhase && this.game.phase <= GAME_PHASE.DISCONNECT;
+    while (!reached() && this.parser.parsing) {
       this.step();
     }
   }
