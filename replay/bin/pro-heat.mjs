@@ -14,6 +14,7 @@ fs.mkdirSync(outDir, { recursive: true });
 const heroes = {}; // npc -> { games, cells: [phase][cell] }
 for (const f of fs.readdirSync(inDir).filter((x) => x.endsWith('.json'))) {
   const d = JSON.parse(fs.readFileSync(path.join(inDir, f)));
+  if (!d.deaths.length) continue; // a lobby that was never played
   d.players.forEach((p, i) => {
     const npc = (p.hero || '').replace('npc_dota_hero_', '');
     if (!npc) return;

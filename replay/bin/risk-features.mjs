@@ -12,7 +12,7 @@ const lines = [['game', 'dies', 'death', ...RISK_FEATURES].join(',')];
 let games = 0;
 for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json'))) {
   const d = JSON.parse(fs.readFileSync(path.join(dir, f)));
-  if (!d.track || !d.seen || d.players.length !== 10) continue;
+  if (!d.track || !d.seen || !d.deaths.length || d.players.length !== 10) continue; // no deaths: never played
   const ctx = riskContext(d);
   games += 1;
   for (let i = 0; i < 10; i++) {
