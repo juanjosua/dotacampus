@@ -151,10 +151,25 @@ NUMBER = re.compile(r"\d+(?::\d\d)?(?:\.\d+)?")
 
 def bad_numbers(answer, fact_sheet):
     """Numbers in the answer that the fact sheet does not contain (single digits are allowed: 'two', ordinals)."""
-    known = set(NUMBER.findall(json.dumps(fact_sheet)))
-    text = " ".join([answer["verdict"], answer["focus"], *answer["strengths"],
+    return numbers_not_in(answer_text(answer), json.dumps(fact_sheet))
+
+
+def answer_text(answer):
+    return " ".join([answer["verdict"], answer["focus"], *answer["strengths"],
                      *[f'{d["name"]} {d["how"]} {d["measure"]}' for d in answer["drills"]]])
+
+
+def numbers_not_in(text, facts_text):
+    known = set(NUMBER.findall(facts_text))
     return sorted({n for n in NUMBER.findall(text) if len(n.replace(":", "").replace(".", "")) > 1 and n not in known})
+
+
+def names_not_in(text, facts_text):
+    """Heroes and items in the text that the facts do not have. One-word item names are ordinary words
+    too often ("Crown", "Tough"), so only longer ones are checked."""
+    known = facts_text.lower()
+    names = {*NAMES["heroes"].values(), *(i for i in NAMES["items"].values() if " " in i)}
+    return sorted(n for n in names if n in text and n.lower() not in known and re.search(rf"\b{re.escape(n)}\b", text))
 
 
 KDA = re.compile(r"\d+(?:\s*/\s*\d+)+")
@@ -212,19 +227,14 @@ def contradictions(answer, sheet):
 def problems(answer, sheet):
     """Everything wrong with an answer, as sentences the model can act on; empty when it is fine."""
     facts_text = json.dumps(sheet, ensure_ascii=False)
-    text = " ".join([answer["verdict"], answer["focus"], *answer["strengths"],
-                     *[f'{d["name"]} {d["how"]} {d["measure"]}' for d in answer["drills"]]])
+    text = answer_text(answer)
     out = [f"the number {n} is not in the fact sheet" for n in bad_numbers(answer, sheet)]
     scores = {re.sub(r"\s", "", k) for k in KDA.findall(facts_text)}
     for k in KDA.findall(text):
         k = re.sub(r"\s", "", k)
         if k not in scores and (k.count("/") == 2 or "KDA" in text):
             out.append(f"the score {k} is not in the fact sheet")
-    # one-word item names are ordinary words too often ("Crown", "Tough"), so only longer ones are checked
-    known = facts_text.lower()
-    for n in sorted({*NAMES["heroes"].values(), *(i for i in NAMES["items"].values() if " " in i)}):
-        if n.lower() not in known and re.search(rf"\b{re.escape(n)}\b", text):
-            out.append(f"{n} is not in the fact sheet")
+    out += [f"{n} is not in the fact sheet" for n in names_not_in(text, facts_text)]
     return out + contradictions(answer, sheet)
 
 
@@ -276,15 +286,15 @@ def ask_claude(fact_sheet, extra=None):
     return json.loads(text)
 
 
-def ask_ollama(model, num_ctx=5120, url="http://localhost:11434/api/chat"):
+def ask_ollama(model, num_ctx=5120, url="http://localhost:11434/api/chat", system=SYSTEM, schema=SCHEMA, message=user_message):
     """An `ask` for opinion() that runs an open model through a local Ollama server (no Claude).
     num_ctx 5120 keeps Qwen 2.5 14B fully on a 12 GB GPU and fits the largest fact sheets seen (about 3,800 tokens)."""
     import urllib.request
 
     def ask(fact_sheet, extra=None):
-        content = user_message(fact_sheet) + ("\n\n" + extra if extra else "")
-        body = {"model": model, "stream": False, "format": SCHEMA, "options": {"num_ctx": num_ctx},
-                "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": content}]}
+        content = message(fact_sheet) + ("\n\n" + extra if extra else "")
+        body = {"model": model, "stream": False, "format": schema, "options": {"num_ctx": num_ctx},
+                "messages": [{"role": "system", "content": system}, {"role": "user", "content": content}]}
         req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
         r = json.load(urllib.request.urlopen(req, timeout=900))
         # Ollama silently drops the start of a prompt that does not fit; a full context means the facts were cut

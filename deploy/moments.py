@@ -1,0 +1,126 @@
+"""Single-decision training examples for Gaben: what you could know 10 seconds before a death, and a rule for next time.
+
+Input: the JSON Lines file of `node replay/bin/pro-moments.mjs`. A local model on Ollama writes the answers; problems()
+refuses one that uses a number, hero or item the sheet does not have, blames the player for enemies nobody could see,
+turns the verdict round, or gives no "If ..., ..." rule. Same table as gaben.py's examples, in its own database.
+
+Usage:
+  python deploy/moments.py <moments.jsonl> <moments.db> --ollama qwen2.5:14b [--limit N]   resumes where it stopped
+  python deploy/moments.py --export <moments.db> <out.jsonl>                               training file (adds to sft.jsonl)
+"""
+import json
+import os
+import re
+import sqlite3
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import gaben
+from build_examples import origin
+from export_examples import WEIGHTS
+
+SCHEMA = {
+    "type": "object",
+    "properties": {"situation": {"type": "string"}, "decision": {"type": "string"}, "rule": {"type": "string"}},
+    "required": ["situation", "decision", "rule"], "additionalProperties": False,
+}
+SYSTEM = """You are Gaben, the AI coach of Dotacampus, a Dota 2 learning site.
+You get one moment of one player's game: "before" is what the player's team could know 10 seconds before the player died, "after" is what happened, and "judged" is the verdict, already worked out from pro games.
+Write like a calm, direct coach: plain English, short sentences, "you" form.
+Rules:
+- Use only facts from the sheet. Every number must appear in it. Do not invent heroes, items, spells, places or events, and do not guess what a spell does.
+- situation: 1 or 2 sentences on what you could know at that time: your health, who was near you, and which enemies were missing. Do not mention the death or anything from "after".
+- decision: 2 or 3 sentences. If avoidable is true, say what the better choice was at that moment and base it on the first of danger_signals. If it is false, say this one was hard to avoid and what still helps; do not call it a mistake. Enemies in enemies_missing were hidden: never say you saw them or should have known where they were, only that they were missing.
+- rule: one sentence for the next game that starts with "If", takes one or two of danger_signals as the condition, and then names one concrete action, such as walking back to your tower or waiting for an ally. No hero names in it unless the rule only works against that hero."""
+
+
+def user_message(moment):
+    return "Moment (JSON):\n" + json.dumps({k: moment[k] for k in ("before", "after", "judged")}, ensure_ascii=False)
+
+
+SAW = re.compile(r"\b(you (?:could |can )?(?:see|saw|seen|spotted|noticed)|(?:is|are|was|were) (?:close|near|nearby|visible|in sight|next to|around)|approaching|coming)\b", re.I)
+BLAME = re.compile(r"\b(mistake|avoidable|should(?: not|n't)? have|better choice|wrong)\b", re.I)
+DEATH = re.compile(r"\b(died|death|killed|dead|dying)\b", re.I)
+
+
+def problems(answer, moment):
+    """Everything wrong with an answer, as sentences the model can act on; empty when it is fine."""
+    sheet = {k: moment[k] for k in ("before", "after", "judged")}
+    text = " ".join(answer[k] for k in ("situation", "decision", "rule"))
+    known = json.dumps(sheet, ensure_ascii=False)
+    out = [f"the number {n} is not in the sheet" for n in gaben.numbers_not_in(text, known)]
+    for n in gaben.names_not_in(text, known):
+        out.append(f"{n} is not in the sheet")
+    before, judged = moment["before"], moment["judged"]
+    for e in before["enemies_missing"]:
+        for clause in re.split(r"[.,;]|\bbut\b|\bwhile\b|\band\b", answer["situation"] + ". " + answer["decision"]):
+            if e["hero"] in clause and SAW.search(clause) and not re.search(r"\b(missing|not|unseen|out of sight|hidden|unknown|never|n't)\b", clause, re.I):
+                out.append(f'"{clause.strip()}": {e["hero"]} was missing, nobody could see them')
+    if DEATH.search(answer["situation"].replace("Death Prophet", "")):
+        out.append("situation mentions the death, which had not happened yet")
+    if not judged["avoidable"] and any(BLAME.search(s) and not gaben.NOT.search(s) and not re.search(r"\bunavoidable\b", s, re.I)
+                                       for s in re.split(r"(?<=[.!?])\s+", answer["decision"])):
+        out.append("this death was not avoidable, so do not call it a mistake")
+    if judged["avoidable"] and re.search(r"\b(?:unavoidable|(?:not|n't) (?:really )?(?:avoidable|a mistake)|(?:could|can)(?: not|n't) (?:have )?(?:be|been)? ?avoid)", answer["decision"], re.I):
+        out.append("this death was avoidable, so do not excuse it")
+    if not re.match(r"If\b[^.]{10,}[,:][^.]{8,}\.?$", answer["rule"].strip()):
+        out.append('the rule must be one sentence of the form "If ..., ..."')
+    if before["ward_nearby"] and re.search(r"\b(no|without)\b[^.]{0,20}\bwards?\b", answer["situation"], re.I):
+        out.append("there was a ward of the team nearby")
+    if not before["ward_nearby"] and re.search(r"\b(?:you|your team) (?:had|have) (?:a |an )?(?:observer )?wards? ", answer["situation"], re.I):
+        out.append("there was no ward of the team nearby")
+    return list(dict.fromkeys(out))
+
+
+def build(path, db, model, limit, ask=None):
+    ask = ask or gaben.ask_ollama(model, system=SYSTEM, schema=SCHEMA, message=user_message)  # same context size as gaben.py, or Ollama reloads the model at every switch
+    conn = sqlite3.connect(db)
+    conn.execute(gaben.EXAMPLES_SQL)
+    done = {r[0] for r in conn.execute("SELECT ref FROM gaben_examples WHERE ok = 1 AND prompt = ?", (gaben.PROMPT_VERSION,))}
+    with open(path, encoding="utf8") as f:
+        todo = [r for r in map(json.loads, f) if r["ref"] not in done][:limit]
+    print(f"{len(done)} done, {len(todo)} to do", flush=True)
+    accepted = silent = 0
+    for i, row in enumerate(todo, 1):
+        extra, ok, answered = None, False, False
+        for attempt in (1, 2):
+            try:
+                answer = ask(row["moment"], extra)
+            except Exception as e:  # noqa: BLE001 - counted below; three in a row stop the run
+                print("model failed:", e)
+                break
+            answered = True
+            wrong = problems(answer, row["moment"])
+            gaben.save_example(conn, origin(row), row["ref"], row["moment"], answer, wrong, attempt, f"ollama:{model}")
+            if not wrong:
+                ok = True
+                break
+            extra = f"Your last answer had these mistakes: {'; '.join(wrong)}. Rewrite the whole answer without them, using only the sheet."
+        conn.commit()
+        accepted += ok
+        silent = 0 if answered else silent + 1
+        print(f"{i}/{len(todo)} {row['ref']} {'ok' if ok else 'refused'}", flush=True)
+        if silent >= 3:
+            sys.exit("the model gave no answer 3 times in a row (is it running?): stopped, run again to resume")
+    print(f"accepted {accepted} of {len(todo)}")
+
+
+def export(db, out):
+    rows = sqlite3.connect(db).execute(
+        "SELECT ref, origin, facts, answer FROM gaben_examples WHERE ok = 1 AND prompt = ? ORDER BY ref", (gaben.PROMPT_VERSION,)).fetchall()
+    with open(out, "w", encoding="utf8") as f:
+        for ref, kind, facts, answer in rows:
+            f.write(json.dumps({"ref": ref, "weight": WEIGHTS[kind], "messages": [
+                {"role": "system", "content": SYSTEM}, {"role": "user", "content": user_message(json.loads(facts))},
+                {"role": "assistant", "content": answer}]}, ensure_ascii=False) + "\n")
+    return len(rows)
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    if len(a) == 3 and a[0] == "--export":
+        print("examples", export(a[1], a[2]))
+    elif len(a) >= 4 and "--ollama" in a:
+        build(a[0], a[1], a[a.index("--ollama") + 1], int(a[a.index("--limit") + 1]) if "--limit" in a else None)
+    else:
+        sys.exit(__doc__)
