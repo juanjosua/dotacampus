@@ -6,6 +6,7 @@ import {
 } from 'mobx';
 
 import Parser from '../parser/Parser.js';
+import FieldPath from '../parser/FieldPath.js';
 import { EntityEvent } from '../parser/model/index.js';
 import { ObservableIndexedCollection } from '../utils/index.js';
 import { GAME_PHASE, TEAM_DIRE, TEAM_RADIANT } from '../constants.js';
@@ -179,6 +180,8 @@ class Replay {
       delta: entity.snapshot,
       event: EntityEvent.CREATED,
     }));
+    // The player table first: it lists all ten players, also those who are disconnected right now
+    changesets.sort((a, b) => (b.entity.class.name === 'CDOTA_PlayerResource') - (a.entity.class.name === 'CDOTA_PlayerResource'));
 
     this.onTick(this.parser.tick);
     this.onEntities(changesets);
@@ -477,8 +480,29 @@ class Replay {
     }
   }
 
-  processPlayerResource(_entity, delta) {
-    // TODO: Race conditions may occur when reloading the entire entity state
+  // A player who is disconnected has no entity of their own, but the match's player table still lists them.
+  // They get their own entity in processPlayer() as soon as they (re)connect. Returns whether any were added.
+  addPlayersWithoutEntity(entity) {
+    const controller = this.parser.classes.byName.get('CDOTAPlayerController');
+    if (!controller?.getFieldPathForName(new FieldPath(), 'm_nPlayerID')) return false; // before patch 7.31
+    this.stepPlayerID = 2;
+    let added = false;
+    for (let slot = 0; slot < 10; slot++) {
+      const id = slot * this.stepPlayerID;
+      if (this.players.get(id)) continue;
+      const teamID = entity.get(`m_vecPlayerData.000${slot}.m_iPlayerTeam`);
+      if (teamID !== TEAM_RADIANT && teamID !== TEAM_DIRE) continue;
+      const player = new Player(this, entity);
+      player.id = id;
+      player.teamID = teamID;
+      this.players.add(player);
+      added = true;
+    }
+    return added;
+  }
+
+  processPlayerResource(entity, changed) {
+    const delta = this.addPlayersWithoutEntity(entity) ? entity.snapshot : changed; // new players need every field
     for (const player of this.players) {
       if (player.id === -1) continue;
 
