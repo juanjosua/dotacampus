@@ -1,7 +1,8 @@
 """Gaben, the coach: writes the judge's opinion and personal drills for a saved coach report.
 
-Claude writes from a compact fact sheet of the report. Every number in the answer must appear in the
-fact sheet, or the answer is rejected (one retry with the offending numbers named, then a template).
+Claude writes from a compact fact sheet of the report. Comparisons with pros are worked out here in words, and
+problems() rejects an answer with a number, item or hero the fact sheet does not have, or a comparison it
+contradicts (one retry with the problems named, then a template).
 Without ANTHROPIC_API_KEY the template is used, so the feature never breaks.
 """
 import json
@@ -9,10 +10,21 @@ import os
 import re
 
 MODEL = "claude-opus-5-5"
-PROMPT_VERSION = 1  # bump when SYSTEM or the fact sheet changes, so training data can be split by version
+PROMPT_VERSION = 2  # bump when SYSTEM or the fact sheet changes, so training data can be split by version
+
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "names.json"), encoding="utf8") as _f:
+    NAMES = json.load(_f)  # display names, from scripts/coach-names.mjs
+
+# Rules of the current patch the model may have learned differently. Update together with src/config/patch.ts.
+PATCH = {"version": "7.42", "facts": [
+    "The first Tormentor spawns at 15:00.",
+    "From 30:00, siege creeps join the waves every 2:30 instead of every 5:00.",
+    "Invisibility runes give a Disguise buff.",
+    "Pulled creeps walk more slowly away from their lane.",
+]}
 
 # Every Claude answer is kept as a training example for our own coach model (fact sheet in, answer out).
-# Answers that failed the number check are kept too: they are the "rejected" side of preference pairs.
+# Answers that failed the check are kept too: they are the "rejected" side of preference pairs.
 EXAMPLES_SQL = """CREATE TABLE IF NOT EXISTS gaben_examples (
   id INTEGER PRIMARY KEY, created INTEGER NOT NULL, origin TEXT NOT NULL, ref TEXT NOT NULL, model TEXT NOT NULL,
   prompt INTEGER NOT NULL, attempt INTEGER NOT NULL, facts TEXT NOT NULL, answer TEXT NOT NULL, wrong TEXT NOT NULL, ok INTEGER NOT NULL)"""
@@ -69,23 +81,57 @@ You get the fact sheet of one player's game, worked out from the replay and comp
 Write like a calm, direct coach who has watched the game: plain English, short sentences, "you" form, no hype, no insults.
 Rules:
 - Use only facts from the fact sheet. Every number you write (counts, minutes, times like 12:30, percentages) must appear in the fact sheet exactly. Do not estimate or round to new numbers. Do not invent heroes, items, spells or events that are not in it.
+- vs_pro and timing already say how the player compares with pros. Keep their meaning: an item marked late was not early, on time or a good timing, and a row marked worse is not a strength.
+- patch.facts are rules of the current patch. They beat what you remember. Mention one only if it matters for this game.
 - verdict: 3 to 5 sentences: how the game went for this player, the one thing that cost the most, and what to keep doing.
-- strengths: 1 or 2 short points, each tied to a fact (an area with grade A or S, a good item timing, fights joined).
+- strengths: 1 or 2 short points, each tied to a fact (an area with grade A or S, an item that was early or on time, fights joined).
 - focus: one sentence naming the single area to fix next game.
 - drills: 2 or 3 personal drills. Start from the drill library in the fact sheet for the player's mistakes; adapt the wording to this hero and this game. minutes is the practice time outside a real game (0 if it is done during games). If a mistake is in recurring_mistakes, say so in that drill.
 - Do not repeat the report's tables; the player can see them."""
+
+
+LOWER_IS_BETTER = ("Deaths", "Avoidable deaths", "Time in danger")
+
+
+def vs_pro(row):
+    """'better', 'worse' or 'about the same' as pros; None when the row has nothing to compare."""
+    you, pro = row.get("you"), row.get("pro")
+    if not isinstance(you, (int, float)) or not isinstance(pro, (int, float)):
+        return None
+    if abs(you - pro) <= 0.05 * pro:
+        return "about the same"
+    return "worse" if (you > pro) == row["label"].startswith(LOWER_IS_BETTER) else "better"
+
+
+def timing(item):
+    """'2.5 min late', '1.2 min early' or 'on time' (within a minute of pros)."""
+    if item.get("t") is None:
+        return "not bought"
+    late = item["t"] / 60 - item["proMin"]
+    return "on time" if abs(late) <= 1 else f"{abs(late):.1f} min {'late' if late > 0 else 'early'}"
+
+
+def name(kind, key):
+    return NAMES[kind].get(key) or key.replace("_", " ").title()
+
+
+def area_rows(area):
+    if area["label"] == "Items":
+        return []  # the items list has them
+    return [{k: v for k, v in {**{k: r.get(k) for k in ("label", "you", "pro", "unit")}, "vs_pro": vs_pro(r)}.items() if v not in (None, "")}
+            for r in area["rows"]]
 
 
 def facts(report, recurring):
     """The compact fact sheet Claude sees: the report minus tracks, clips and charts."""
     p = report["player"]
     keep = {
-        "hero": p["hero"].replace("_", " "), "role": p["role"], "won": p["won"], "duration": report.get("duration"),
+        "patch": PATCH, "hero": name("heroes", p["hero"]), "role": p["role"], "won": p["won"], "duration": report.get("duration"),
         "grade": report["grade"], "story": report.get("story", []),
         "areas": [{"area": a["label"], "grade": a["letter"], "score": a["score"],
-                   "rows": [{k: r.get(k) for k in ("label", "you", "pro", "unit")} for r in a["rows"]]} for a in report.get("areas", [])],
+                   "rows": area_rows(a)} for a in report.get("areas", [])],
         "mistakes": [{"tag": m["tag"], "time": clock(m["t"]), "title": m["title"], "detail": m["detail"]} for m in report.get("mistakes", [])],
-        "items": [{"item": i["key"].replace("_", " "), "you": clock(i["t"]) if i.get("t") is not None else "not bought", "pro": f'{i["proMin"]}:00'} for i in report.get("items", [])],
+        "items": [{"item": name("items", i["key"]), "you": clock(i["t"]) if i.get("t") is not None else "not bought", "pro": f'{i["proMin"]}:00', "timing": timing(i)} for i in report.get("items", [])],
         "teamplay": report.get("teamplay"),
         "movement_pct_on_pro_spots": [ph.get("pct") for ph in (report.get("movement") or {}).get("phases", [])] or None,
         "recurring_mistakes": recurring,
@@ -109,6 +155,77 @@ def bad_numbers(answer, fact_sheet):
     text = " ".join([answer["verdict"], answer["focus"], *answer["strengths"],
                      *[f'{d["name"]} {d["how"]} {d["measure"]}' for d in answer["drills"]]])
     return sorted({n for n in NUMBER.findall(text) if len(n.replace(":", "").replace(".", "")) > 1 and n not in known})
+
+
+KDA = re.compile(r"\d+(?:\s*/\s*\d+)+")
+ADVICE = re.compile(r"\b(should|need|try|aim|next|could|would|must|focus|work on|improv\w+)\b", re.I)
+EARLY = re.compile(r"\b(earlier|early(?![- ](?:game|on\b))|ahead of|faster than|quicker than|before (?:the )?pros?)\b", re.I)
+ON_TIME = re.compile(r"\b(on time|in time|timely|(?:good|great|solid|strong|excellent|impressive) (?:item )?timings?)\b", re.I)
+LATE = re.compile(r"\b(late(?![- ]game)|later|delayed|slower|behind)\b", re.I)
+ABOVE = re.compile(r"\b(ahead of|better than|more than|above|higher than|exceed\w*|surpass\w*|outperform\w*)\b[^,]*\bpros?\b", re.I)
+BELOW = re.compile(r"\b(behind|below|lower than|less than|fewer than|worse than|short of)\b[^,]*\bpros?\b", re.I)
+METRICS = {"last hit": "Last hits", "gold": "Gold earned", "xp": "XP", "experience": "XP", "kill participation": "Kill participation"}
+NOT = re.compile(r"\b(not|n't|never|without|no)\b|n't\b", re.I)
+
+
+def mentions(item, text):
+    """Whether the text names the item, in full or by its everyday short name."""
+    short = {"Boots of Speed": r"boots(?! of (?!speed))", "Blink Dagger": "blink", "Black King Bar": "bkb", "Eul's Scepter of Divinity": "eul'?s?",
+             "Aghanim's Shard": "shard", "Aghanim's Scepter": "scepter"}.get(item)
+    if item == "Boots of Speed" and re.search(r"\b(arcane|phase|tranquil|power|guardian|travel)\b", text, re.I):
+        short = None
+    return bool(re.search(rf"\b(?:{re.escape(item)}{'|' + short if short else ''})\b", text, re.I))
+
+
+def contradictions(answer, sheet):
+    """Claims about pros in the verdict and strengths that the fact sheet says are the other way round.
+    shortcut: a word search per clause, so a claim worded in another way passes; use a second model as judge if that shows up."""
+    out = []
+    rows = [r for a in sheet["areas"] for r in a["rows"]]
+    for sentence in re.split(r"(?<=[.!?;])\s+", " ".join([answer["verdict"], *answer["strengths"]])):
+        if ADVICE.search(sentence):
+            continue
+        for clause in re.split(r",? (?:but|while|although|though|however|whereas|despite|except|other than)\b", sentence):
+            if NOT.search(clause):
+                continue
+            named = [i for i in sheet["items"] if mentions(i["item"], clause)]
+            for i in named:
+                t = i["timing"]
+                if (EARLY.search(clause) or ON_TIME.search(clause)) and ("late" in t or t == "not bought"):
+                    out.append(f'"{clause.strip()}": {i["item"]} was {t}')
+            if named and LATE.search(clause) and not EARLY.search(clause) and not any("late" in i["timing"] or i["timing"] == "not bought" for i in named):
+                out.append(f'"{clause.strip()}": {named[0]["item"]} was {named[0]["timing"]}')
+            if not named and re.search(r"\bitems?\b", clause, re.I) and (EARLY.search(clause) or ON_TIME.search(clause)):
+                bought = [i["timing"] for i in sheet["items"] if i["timing"] != "not bought"]
+                if bought and sum("late" in t for t in bought) * 2 > len(bought):
+                    out.append(f'"{clause.strip()}": most of the items were late')
+            for word, label in METRICS.items():
+                marks = [r.get("vs_pro") for r in rows if r["label"].startswith(label)]
+                if word in clause.lower() and marks:
+                    if ABOVE.search(clause) and "better" not in marks:
+                        out.append(f'"{clause.strip()}": {label} was not better than pros')
+                    if BELOW.search(clause) and "worse" not in marks:
+                        out.append(f'"{clause.strip()}": {label} was not worse than pros')
+    return list(dict.fromkeys(out))
+
+
+def problems(answer, sheet):
+    """Everything wrong with an answer, as sentences the model can act on; empty when it is fine."""
+    facts_text = json.dumps(sheet, ensure_ascii=False)
+    text = " ".join([answer["verdict"], answer["focus"], *answer["strengths"],
+                     *[f'{d["name"]} {d["how"]} {d["measure"]}' for d in answer["drills"]]])
+    out = [f"the number {n} is not in the fact sheet" for n in bad_numbers(answer, sheet)]
+    scores = {re.sub(r"\s", "", k) for k in KDA.findall(facts_text)}
+    for k in KDA.findall(text):
+        k = re.sub(r"\s", "", k)
+        if k not in scores and (k.count("/") == 2 or "KDA" in text):
+            out.append(f"the score {k} is not in the fact sheet")
+    # one-word item names are ordinary words too often ("Crown", "Tough"), so only longer ones are checked
+    known = facts_text.lower()
+    for n in sorted({*NAMES["heroes"].values(), *(i for i in NAMES["items"].values() if " " in i)}):
+        if n.lower() not in known and re.search(rf"\b{re.escape(n)}\b", text):
+            out.append(f"{n} is not in the fact sheet")
+    return out + contradictions(answer, sheet)
 
 
 def template(report, recurring):
@@ -191,11 +308,11 @@ def opinion(report, recurring, ask=ask_claude, log=None):
         except Exception as e:  # noqa: BLE001 - any API failure falls back to the template
             print("gaben: model failed:", e)
             break
-        wrong = bad_numbers(answer, sheet)
+        wrong = problems(answer, sheet)
         if log:
             log(sheet, answer, wrong, _ + 1)
         if not wrong:
             answer["drills"] = answer["drills"][:3]
             return answer | {"source": "gaben"}
-        extra = f"Your last answer used numbers that are not in the fact sheet: {', '.join(wrong)}. Rewrite it using only numbers from the fact sheet."
+        extra = f"Your last answer had these mistakes: {'; '.join(wrong)}. Rewrite the whole answer without them, using only the fact sheet."
     return template(report, recurring) | {"source": "template"}

@@ -2,12 +2,14 @@
 
 Input: the JSON Lines file of `node replay/bin/pro-reports.mjs <dossier dir> <reports.jsonl>`.
 Each report goes through gaben.opinion with recurring mistakes left empty; every Claude answer
-(accepted or not) is saved in <examples.db> with origin "pro", and export_examples.py turns that
+(accepted or not) is saved in <examples.db> with origin "pro" (tournament match) or "ranked", and export_examples.py turns that
 database into training files. Reports already answered are skipped, so a stopped run can resume.
 
 Usage:
   python deploy/build_examples.py <reports.jsonl> <examples.db> --dry-run     count and estimate cost, no API calls
   python deploy/build_examples.py <reports.jsonl> <examples.db> [--limit N]   needs ANTHROPIC_API_KEY
+  python deploy/build_examples.py <reports.jsonl> <examples.db> --recheck     after a new PROMPT_VERSION: carry over old answers that
+                                                     pass today's check, and mark the others as rejected so a normal run rewrites them
   python deploy/build_examples.py <reports.jsonl> <examples.db> --ollama qwen2.5:14b [--limit N]
                                                      a local open model through Ollama: free, about 16 s each on an RTX 3060
 """
@@ -23,6 +25,29 @@ import gaben
 PRICE_IN, PRICE_OUT, OUT_TOKENS = 4.0, 20.0, 1500
 
 
+def origin(row):
+    return "pro" if row.get("tournament", True) else "ranked"
+
+
+def recheck(conn, rows):
+    """Old accepted answers against the new fact sheet: good ones become examples of this version, bad ones 'rejected'."""
+    old = {r[0]: (r[1], r[2]) for r in conn.execute(
+        "SELECT ref, answer, model FROM gaben_examples WHERE origin != 'user' AND ok = 1 AND prompt < ? ORDER BY prompt, id", (gaben.PROMPT_VERSION,))}
+    have = {r[0] for r in conn.execute("SELECT ref FROM gaben_examples WHERE prompt = ?", (gaben.PROMPT_VERSION,))}
+    kept = failed = 0
+    for row in rows:
+        if row["ref"] not in old or row["ref"] in have:
+            continue
+        answer, model = json.loads(old[row["ref"]][0]), old[row["ref"]][1]
+        sheet = gaben.facts(row["report"], [])
+        wrong = gaben.problems(answer, sheet)
+        gaben.save_example(conn, origin(row), row["ref"], sheet, answer, wrong, 0, model)
+        kept += not wrong
+        failed += bool(wrong)
+    conn.commit()
+    print(f"carried over {kept}, to rewrite {failed}")
+
+
 def main(args):
     path, db = args[0], args[1]
     dry = "--dry-run" in args
@@ -31,7 +56,10 @@ def main(args):
     limit = int(args[args.index("--limit") + 1]) if "--limit" in args else None
     conn = sqlite3.connect(db)
     conn.execute(gaben.EXAMPLES_SQL)
-    done = {r[0] for r in conn.execute("SELECT ref FROM gaben_examples WHERE origin = 'pro' AND ok = 1 AND prompt = ?", (gaben.PROMPT_VERSION,))}
+    done = {r[0] for r in conn.execute("SELECT ref FROM gaben_examples WHERE origin != 'user' AND ok = 1 AND prompt = ?", (gaben.PROMPT_VERSION,))}
+    if "--recheck" in args:
+        with open(path, encoding="utf8") as f:
+            return recheck(conn, map(json.loads, f))
     todo = []
     with open(path, encoding="utf8") as f:
         for line in f:
@@ -57,9 +85,9 @@ def main(args):
     for i, row in enumerate(todo, 1):
         answers = []
 
-        def log(sheet, answer, wrong, attempt, ref=row["ref"]):
+        def log(sheet, answer, wrong, attempt, ref=row["ref"], kind=origin(row)):
             answers.append(answer)
-            gaben.save_example(conn, "pro", ref, sheet, answer, wrong, attempt, model)
+            gaben.save_example(conn, kind, ref, sheet, answer, wrong, attempt, model)
 
         result = gaben.opinion(row["report"], [], ask=ask, log=log)
         conn.commit()  # after every report, so a stopped run keeps its work

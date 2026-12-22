@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import analyze, { letter, clock } from '../src/lib/coach/analyze.js';
+import { RISK_FEATURES, riskContext, riskFeatures, seenLately } from '../src/lib/coach/risk.js';
 
 assert.equal(letter(95), 'S'); assert.equal(letter(66), 'B'); assert.equal(letter(10), 'F');
 assert.equal(clock(125), '2:05');
@@ -24,6 +25,24 @@ assert.ok(r.grade.score >= 0 && r.grade.score <= 100);
 assert.equal(r.clips.length, 1); assert.equal(r.clips[0].frames.length, 23);
 assert.equal(r.ganks.ganked.length, 0, 'nobody around in the synthetic game');
 assert.equal(r.teamplay.withAllyPct, 100, 'all heroes stand on one spot');
+
+// Fog of war: an enemy counts as known for 10 seconds after leaving sight, and hidden enemies raise no risk
+{
+  const sight = { seen: [[], [10, 20, 50]] };
+  assert.deepEqual([5, 10, 29, 30, 49, 50, 900].map((t) => seenLately(sight, 1, t)), [false, true, true, false, false, true, true]);
+  assert.equal(seenLately({}, 1, 5), null, 'old dossiers have no sight data');
+  const hidden = { ...dossier, seen: players.map(() => []) };
+  const ctx = riskContext(dossier);
+  const [all, known] = [riskFeatures(hidden, ctx, 0, 290), riskFeatures(hidden, ctx, 0, 290, true)];
+  const at = (x, name) => x[RISK_FEATURES.indexOf(name)];
+  assert.equal(at(all, 'enemies_1200'), 5); assert.equal(at(known, 'enemies_1200'), 0);
+  assert.equal(at(known, 'alive_enemies'), 5, 'how many are alive is on the scoreboard');
+  assert.deepEqual(riskFeatures(dossier, ctx, 0, 290, true), riskFeatures(dossier, ctx, 0, 290), 'no sight data: nothing changes');
+  const d = analyze(hidden, bench, 0);
+  assert.equal(d.deaths[0].missing, 5);
+  assert.ok(d.mistakes.some((m) => m.detail.includes('5 living enemies had been out of sight')));
+  assert.equal(r.deaths[0].missing, null);
+}
 
 if (process.argv[2]) {
   const real = JSON.parse(fs.readFileSync(process.argv[2]));

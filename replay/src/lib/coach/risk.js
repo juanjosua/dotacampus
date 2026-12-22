@@ -23,15 +23,32 @@ export function riskContext(dossier) {
   };
 }
 
-export function riskFeatures(dossier, ctx, i, t) {
+const SEEN_FOR = 10; // seconds an enemy stays "known" after leaving sight
+
+// Did the enemy team of hero j see it at some point in the last seconds before t? Null when the dossier has no sight data.
+export function seenLately(dossier, j, t) {
+  const turns = dossier.seen?.[j];
+  if (!turns) return null;
+  // turns: [in, out, in, out, ...]; the last "out" may be missing
+  for (let k = 0; k < turns.length; k += 2) {
+    if (turns[k] <= t && (turns[k + 1] ?? Infinity) > t - SEEN_FOR) return true;
+  }
+  return false;
+}
+
+// knownOnly: count only enemies (and no enemy wards) the player's team could know about, so nobody is blamed for hidden heroes
+export function riskFeatures(dossier, ctx, i, t, knownOnly = false) {
   const at = dossier.track[i][t];
   if (!at) return null;
   const me = ctx.team[i];
   const mates = []; const foes = [];
+  let aliveFoes = 0;
   ctx.team.forEach((team, j) => {
     if (j === i) return;
     const p = dossier.track[j][t];
     if (!p) return;
+    if (team !== me) aliveFoes += 1;
+    if (knownOnly && team !== me && seenLately(dossier, j, t) === false) return;
     (team === me ? mates : foes).push(dist(p, at));
   });
   const within = (list, r) => list.filter((d) => d <= r).length;
@@ -60,8 +77,8 @@ export function riskFeatures(dossier, ctx, i, t) {
     Math.min(FAR, ...mates, FAR), Math.min(FAR, ...foes, FAR),
     nearestTower(me), nearestTower(me === 'radiant' ? 'dire' : 'radiant'),
     me === 'radiant' ? along : -along,
-    wards(me), wards(me === 'radiant' ? 'dire' : 'radiant'),
-    mates.length, foes.length, level,
+    wards(me), knownOnly && dossier.seen ? 0 : wards(me === 'radiant' ? 'dire' : 'radiant'),
+    mates.length, aliveFoes, level,
   ];
 }
 

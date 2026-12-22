@@ -3,7 +3,7 @@
 Usage: python deploy/export_examples.py <coach.db> <out dir>
 Writes two JSON Lines files:
   sft.jsonl  one chat per accepted answer: system prompt, fact sheet, answer ("ref" names the match and slot,
-             so a test split can hold out whole matches)
+             so a test split can hold out whole matches; "weight" is how much it counts in training)
   dpo.jsonl  preference pairs: the same fact sheet with an answer that failed the number check (rejected)
              and the accepted rewrite (chosen)
 Only examples from the current prompt version are written, and only the four answer fields.
@@ -16,6 +16,8 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gaben
 
+# Tournament games count double: players may not play every ranked game seriously
+WEIGHTS = {"pro": 1.0, "ranked": 0.5, "user": 0.5}
 FIELDS = ("verdict", "strengths", "focus", "drills")
 
 
@@ -27,19 +29,19 @@ def clean(answer_json):
 def export(db, out):
     conn = sqlite3.connect(db)
     rows = conn.execute(
-        "SELECT ref, attempt, facts, answer, ok, created FROM gaben_examples WHERE prompt = ? ORDER BY ref, created, attempt",
+        "SELECT ref, attempt, facts, answer, ok, origin FROM gaben_examples WHERE prompt = ? ORDER BY ref, created, attempt",
         (gaben.PROMPT_VERSION,),
     ).fetchall()
     os.makedirs(out, exist_ok=True)
     sft = dpo = 0
     with open(os.path.join(out, "sft.jsonl"), "w", encoding="utf8") as f_sft, open(os.path.join(out, "dpo.jsonl"), "w", encoding="utf8") as f_dpo:
         rejected = {}  # facts text -> last failed answer for it
-        for ref, attempt, facts, answer, ok, _ in rows:
+        for ref, attempt, facts, answer, ok, origin in rows:
             prompt = [{"role": "system", "content": gaben.SYSTEM}, {"role": "user", "content": gaben.user_message(json.loads(facts))}]
             if not ok:
                 rejected[facts] = clean(answer)
                 continue
-            f_sft.write(json.dumps({"ref": ref, "messages": prompt + [{"role": "assistant", "content": clean(answer)}]}, ensure_ascii=False) + "\n")
+            f_sft.write(json.dumps({"ref": ref, "weight": WEIGHTS[origin], "messages": prompt + [{"role": "assistant", "content": clean(answer)}]}, ensure_ascii=False) + "\n")
             sft += 1
             if facts in rejected:
                 f_dpo.write(json.dumps({"ref": ref, "prompt": prompt, "chosen": clean(answer), "rejected": rejected.pop(facts)}, ensure_ascii=False) + "\n")

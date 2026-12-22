@@ -8,6 +8,10 @@ const WARD_KIND = { npc_dota_ward_base: 'obs', npc_dota_ward_base_truesight: 'se
 const round = (v) => Math.round(v);
 const BUILDING_KIND = (name) => (name.includes('tower') && !name.includes('watch') ? 'tower'
   : name.includes('rax') ? 'rax' : name.endsWith('_fort') ? 'fort' : null);
+// Bit n of this array on a team's data entity is set while that team sees the unit with entity index n
+const seesUnit = (data, index) => Number(
+  (BigInt(data.get(`m_bNPCVisibleState.${String(index >> 6).padStart(4, '0')}`) || 0) >> BigInt(index & 63)) & 1n,
+) === 1;
 const pct = (u) => (u.hpMax > 0 ? Math.round((100 * u.hp) / u.hpMax) : 0);
 
 // Per minute, per player: [networth, totalGold, totalXP, lastHits, denies, kills, deaths, assists, level]
@@ -22,7 +26,7 @@ export default function extract(buffer, { onProgress } = {}) {
   const players = replay.players.filter((p) => p.isPlayer).sort((a, b) => a.slot - b.slot);
   const slotByHero = new Map();
   const out = {
-    v: 2,
+    v: 3,
     players: players.map((p) => ({
       slot: p.slot,
       name: p.name,
@@ -31,6 +35,7 @@ export default function extract(buffer, { onProgress } = {}) {
       hero: p.hero?.refname || null,
     })),
     track: players.map(() => []), // per second from the horn: [x, y, hp %] or null while dead
+    seen: players.map(() => []), // seconds the hero came into and went out of the enemy team's sight, in turn
     minutes: [],
     deaths: [],
     wards: [],
@@ -40,6 +45,13 @@ export default function extract(buffer, { onProgress } = {}) {
   };
   const buildingByHandle = new Map();
   let roshanAlive = false;
+
+  // the data entity of each hero's enemy team
+  const teamData = (name) => [...replay.parser.entities].find((e) => e.class.name === name);
+  const radiantData = teamData('CDOTA_DataRadiant');
+  const direData = teamData('CDOTA_DataDire');
+  const enemyData = players.map((p) => (p.teamID === TEAM_RADIANT ? direData : radiantData));
+  if (!radiantData || !direData) delete out.seen; // unknown, which is not the same as never seen
 
   const seenItems = new Set();
   const liveWards = new Map();
@@ -58,10 +70,15 @@ export default function extract(buffer, { onProgress } = {}) {
     players.forEach((p, i) => {
       const hero = p.hero;
       if (!hero) return;
+      out.players[i].hero ??= hero.refname; // some games assign heroes a few seconds later
       slotByHero.set(hero.handle, i);
       slotByHero.set(p.handle, i); // wards are owned by either the hero or the player controller
       const dead = hero.isDead || hero.isWaitingToSpawn;
       out.track[i][second] = dead ? null : [round(hero.position.x), round(hero.position.y), pct(hero)];
+      if (out.seen) {
+        const visible = !dead && seesUnit(enemyData[i], hero.entity.index);
+        if (visible !== (out.seen[i].length % 2 === 1)) out.seen[i].push(second);
+      }
       if (dead && !wasDead[i]) {
         // items still in the bag and how long until each was ready (seconds): was a save item left unused?
         const inv = hero.inventoryHandles.map((h) => replay.items.get(h)).filter(Boolean)

@@ -23,6 +23,18 @@ bad = dict(good, verdict="You had 63 last hits and a blink at 17:20.")
 assert gaben.bad_numbers(good, sheet) == []
 assert gaben.bad_numbers(bad, sheet) == ["17:20", "63"]
 
+# comparisons are worked out in words, and answers that turn them round are refused
+assert sheet["hero"] == "Sand King" and sheet["items"][0] == {"item": "Blink Dagger", "you": "15:00", "pro": "13:00", "timing": "2.0 min late"}
+assert sheet["areas"][0]["rows"][0]["vs_pro"] == "worse"
+assert gaben.vs_pro({"label": "Deaths per 10 min", "you": 2.4, "pro": 0.8}) == "worse" and gaben.vs_pro({"label": "XP at 10:00", "you": 99, "pro": 100}) == "about the same"
+say = lambda v: gaben.problems(dict(good, verdict=v), sheet)
+assert gaben.problems(good, sheet) == []
+assert "2.0 min late" in say("You bought Blink earlier than pros do.")[0]
+assert say("Your Blink Dagger was a great timing.") and say("Your items came earlier than pros.")
+assert say("You had more last hits than pros.") == [] and say("Your last hits were ahead of pros.")
+assert say("Your Blink came late.") == [] and say("Blink was not early.") == [] and say("Next game, get Blink earlier.") == []
+assert say("You lost to Riki.") == ["Riki is not in the fact sheet"] and say("You ended 9/9/9.") == ["the score 9/9/9 is not in the fact sheet"]
+
 os.environ.pop("ANTHROPIC_API_KEY", None)
 assert gaben.opinion(report, recurring)["source"] == "template", "no key: template"
 os.environ["ANTHROPIC_API_KEY"] = "test"
@@ -48,7 +60,7 @@ conn.execute(gaben.EXAMPLES_SQL)
 log = lambda sheet, answer, wrong, attempt: gaben.save_example(conn, "user", "r1", sheet, answer, wrong, attempt)
 gaben.opinion(report, recurring, fake([bad, good]), log=log)
 rows = conn.execute("SELECT attempt, ok, wrong FROM gaben_examples ORDER BY id").fetchall()
-assert rows == [(1, 0, '["17:20", "63"]'), (2, 1, "[]")], rows
+assert rows == [(1, 0, '["the number 17:20 is not in the fact sheet", "the number 63 is not in the fact sheet"]'), (2, 1, "[]")], rows
 # export: one accepted chat, one preference pair
 import tempfile, export_examples
 db = os.path.join(tempfile.mkdtemp(), "ex.db")
@@ -56,10 +68,21 @@ c2 = sqlite3.connect(db); c2.execute(gaben.EXAMPLES_SQL)
 gaben.opinion(report, recurring, fake([bad, good]), log=lambda *a: gaben.save_example(c2, "user", "r1", *a)); c2.commit()
 out = tempfile.mkdtemp()
 assert export_examples.export(db, out) == (1, 1)
-chat = json.loads(open(os.path.join(out, "sft.jsonl")).readline())["messages"]
+row = json.loads(open(os.path.join(out, "sft.jsonl")).readline())
+chat = row["messages"]
+assert row["weight"] == 0.5
 assert [m["role"] for m in chat] == ["system", "user", "assistant"] and "source" not in json.loads(chat[2]["content"])
 pair = json.loads(open(os.path.join(out, "dpo.jsonl")).readline())
 assert "63" in pair["rejected"] and "63" not in pair["chosen"]
+# recheck after a new prompt version: a good old answer is carried over, a bad one is left to rewrite
+import build_examples
+c3 = sqlite3.connect(":memory:"); c3.execute(gaben.EXAMPLES_SQL)
+for ref, a in (("1:0", good), ("2:0", dict(good, verdict="You bought Blink early."))):
+    gaben.save_example(c3, "pro", ref, {}, a, [], 1)
+c3.execute("UPDATE gaben_examples SET prompt = 1")
+both = [{"ref": "1:0", "report": report}, {"ref": "2:0", "report": report}]
+build_examples.recheck(c3, both); build_examples.recheck(c3, both)
+assert c3.execute("SELECT ref, ok FROM gaben_examples WHERE prompt = ? ORDER BY ref", (gaben.PROMPT_VERSION,)).fetchall() == [("1:0", 1), ("2:0", 0)]
 # Ollama: works without an Anthropic key, and a full context (cut facts) is refused
 import io, urllib.request
 def fake_urlopen(reply):

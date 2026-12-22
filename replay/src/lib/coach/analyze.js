@@ -5,7 +5,7 @@ import { heroesByName, itemsByName } from '../definitions/index.js';
 import teamplay from './teamplay.js';
 import winCurve from './winchance.js';
 import suggestItems from './itemsuggest.js';
-import { riskContext, riskFeatures, riskOf } from './risk.js';
+import { riskContext, riskFeatures, riskOf, seenLately } from './risk.js';
 import { movementMatch } from './heat.js';
 
 const F = Object.fromEntries(MINUTE_FIELDS.map((k, i) => [k, i]));
@@ -128,9 +128,9 @@ export default function analyze(dossier, bench, slot, heat = null) {
   const myWards = dossier.wards.filter((w) => w.team === me.team);
   // Death risk from the pro-trained model: chance of dying within 10 s at each second
   const rctx = bench.risk ? riskContext(dossier) : null;
-  const riskAt = (t) => {
+  const riskAt = (t, knownOnly = false) => {
     if (!rctx || t < 0) return null;
-    const x = riskFeatures(dossier, rctx, slot, t);
+    const x = riskFeatures(dossier, rctx, slot, t, knownOnly);
     return x ? riskOf(bench.risk, x) : null;
   };
   const deaths = dossier.deaths.filter((d) => d.p === slot).map((d) => {
@@ -151,18 +151,22 @@ export default function analyze(dossier, bench, slot, heat = null) {
     // Save items that were ready (no cooldown) when the hero died
     const unused = (d.inv || []).filter(([item, cd]) => SAVE_ITEMS.has(item) && cd === 0).map(([item]) => item);
     if (unused.length) reasons.push('UNUSED_ITEM');
+    // Living enemies nobody on the team had seen for 10 seconds, 5 seconds before the death
+    const checkAt = Math.max(0, d.t - 5);
+    const missing = dossier.seen
+      ? enemies.filter((i) => dossier.track[i][checkAt] && !seenLately(dossier, i, checkAt)).length : null;
     let risk = null;
     // Alone on the enemy half, and either blind or still in the laning/mid game: a gank you could have seen coming
     let avoidable = alone && forward && (!seen || d.t < 20 * 60);
     if (rctx) {
-      // How dangerous the spot already was 5 to 15 s before: above the pros' 80th percentile is exposure pros rarely take
+      // How dangerous the spot already was 5 to 15 s before, counting only enemies the team could know about: above the pros' 80th percentile is exposure pros rarely take
       const r = [];
-      for (let t = d.t - 15; t <= d.t - 5; t++) { const v = riskAt(t); if (v !== null) r.push(v); }
+      for (let t = d.t - 15; t <= d.t - 5; t++) { const v = riskAt(t, true); if (v !== null) r.push(v); }
       risk = r.length ? r.reduce((a, b) => a + b, 0) / r.length : null;
       // ...or a fight you stayed in although it already looked lost from the positions
       if (risk !== null && risk >= bench.risk.avoidable) { avoidable = true; reasons.push('HIGH_RISK'); }
     }
-    return { ...d, reasons, avoidable, risk: risk === null ? null : Math.round(risk * 100), unused };
+    return { ...d, reasons, avoidable, risk: risk === null ? null : Math.round(risk * 100), missing, unused };
   });
   for (const d of deaths.filter((x) => x.avoidable)) {
     const tag = d.reasons.includes('HIGH_RISK') && !d.reasons.includes('ALONE') ? 'DEATH_LOST_FIGHT'
@@ -174,6 +178,7 @@ export default function analyze(dossier, bench, slot, heat = null) {
         d.reasons.includes('NO_VISION') && 'no ward of your team covered the spot',
         d.reasons.includes('ALONE') && 'no teammate was within reach',
         d.reasons.includes('ENEMY_HALF') && 'you were on the enemy half of the map',
+        d.missing >= 2 && `${d.missing} living enemies had been out of sight for 10 seconds or more`,
         d.reasons.includes('HIGH_RISK') && `5 to 15 seconds before, the pro-trained model already gave you a ${d.risk}% chance to die, riskier than 4 of 5 pro deaths`,
         d.unused.length && `${d.unused.map(itemLabel).join(' and ')} was ready and unused`,
       ].filter(Boolean).join(', ').replace(/^./, (c) => c.toUpperCase()) + '.',
