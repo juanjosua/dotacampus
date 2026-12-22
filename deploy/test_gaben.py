@@ -69,6 +69,7 @@ c2 = sqlite3.connect(db); c2.execute(gaben.EXAMPLES_SQL)
 gaben.opinion(report, recurring, fake([bad, good]), log=lambda *a: gaben.save_example(c2, "user", "r1", *a)); c2.commit()
 out = tempfile.mkdtemp()
 assert export_examples.export(db, out) == (1, 1)
+assert export_examples.tidy(["a.\n\nb ", ""]) == ["a. b"]
 row = json.loads(open(os.path.join(out, "sft.jsonl")).readline())
 chat = row["messages"]
 assert row["weight"] == 0.5

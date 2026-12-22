@@ -21,9 +21,18 @@ WEIGHTS = {"pro": 1.0, "ranked": 0.5, "user": 0.5}
 FIELDS = ("verdict", "strengths", "focus", "drills")
 
 
+def tidy(value):
+    """Stray line breaks and double spaces inside the texts become one space; empty list entries go."""
+    if isinstance(value, str):
+        return " ".join(value.split())
+    if isinstance(value, list):
+        return [tidy(v) for v in value if v != ""]
+    return {k: tidy(v) for k, v in value.items()} if isinstance(value, dict) else value
+
+
 def clean(answer_json):
     a = json.loads(answer_json)
-    return json.dumps({k: a[k] for k in FIELDS}, ensure_ascii=False)
+    return json.dumps({k: tidy(a[k]) for k in FIELDS} | {"drills": tidy(a["drills"][:3])}, ensure_ascii=False)
 
 
 def export(db, out):
