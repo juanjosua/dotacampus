@@ -86,10 +86,16 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             return
         super().send_error(code, message, explain)
 
+    def send_response(self, code, message=None):
+        self.failed = code >= 400
+        super().send_response(code, message)
+
     def end_headers(self):
         # hashed build assets never change; pages revalidate
         path = self.path.split("?")[0]
-        if path.startswith("/_next/static/"):
+        if self.failed:
+            cache = "no-store"  # else Cloudflare keeps a "not found" from the middle of a deploy for hours
+        elif path.startswith("/_next/static/"):
             cache = "public, max-age=31536000, immutable"
         elif path.endswith("/") or path.endswith(".html"):
             # pages name hashed scripts; a stale page after a deploy would load scripts that are gone
