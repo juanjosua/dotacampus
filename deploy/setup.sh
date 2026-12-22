@@ -12,5 +12,4 @@ cp deploy/dotacampus.service /etc/systemd/system/
 systemctl daemon-reload
 systemctl enable -q dotacampus
 systemctl restart dotacampus
-sleep 1
-curl -fsS -o /dev/null http://127.0.0.1:8003/ && echo "dotacampus up on :8003"
+curl -fsS --retry 15 --retry-connrefused --retry-delay 1 -o /dev/null http://127.0.0.1:8003/ && echo "dotacampus up on :8003"

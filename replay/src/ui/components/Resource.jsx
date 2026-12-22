@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useState } from 'react';
 import styled from 'styled-components';
 
 import {
@@ -14,7 +14,7 @@ const StyledResource = styled.img`
 `;
 
 const Resource = (props) => {
-  const { alt, src, title } = props;
+  const { alt, src, title, onError } = props;
 
   const preventDragging = useCallback((e) => {
     e.preventDefault();
@@ -27,6 +27,7 @@ const Resource = (props) => {
       // TODO: Determine alt text for these resources
       alt={alt}
       title={title}
+      onError={onError}
       onDragStart={preventDragging}
     />
   );
@@ -49,7 +50,9 @@ const ItemResource = React.memo((props) => {
 
 const TeamLogoResource = React.memo((props) => {
   const { alt, teamID } = props;
-  return <Resource alt={alt} src={teamLogoResourceFor(teamID)} title={alt} />;
+  const [failed, setFailed] = useState(false);
+  if (failed) return <span>{alt}</span>; // Valve has no logo for many smaller teams
+  return <Resource alt={alt} src={teamLogoResourceFor(teamID)} title={alt} onError={() => setFailed(true)} />;
 });
 
 const UnitResource = React.memo((props) => {
