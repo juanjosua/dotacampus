@@ -16,6 +16,7 @@ class Player extends Entity {
     this.id = null;
     this.nickname = null;
     this.heroID = null;
+    this.selectedHeroID = null; // from the match's player table
     this.teamID = null;
     this.steamID = null;
     this.pawnID = null;
@@ -42,6 +43,7 @@ class Player extends Entity {
       id: observable,
       nickname: observable,
       heroID: observable,
+      selectedHeroID: observable,
       teamID: observable,
       steamID: observable,
       pawnID: observable,
@@ -98,7 +100,8 @@ class Player extends Entity {
   }
 
   get hero() {
-    return this.replay.units.get(this.heroID);
+    // The player's own record stays empty in some games (seen in about 1 in 100 tournament games)
+    return this.replay.units.get(this.heroID) || this.replay.units.get(this.selectedHeroID);
   }
 
   get index() {

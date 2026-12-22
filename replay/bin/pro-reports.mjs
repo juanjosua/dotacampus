@@ -25,7 +25,7 @@ const lines = [];
 let failed = 0;
 for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json')).sort()) {
   const d = JSON.parse(fs.readFileSync(path.join(dir, f)));
-  if (!d.players || d.players.length !== 10 || !d.minutes?.length) continue;
+  if (d.players?.length !== 10 || !d.players.every((p) => p.hero) || !d.minutes?.length || !d.deaths?.length) continue; // not a played game
   for (let slot = 0; slot < 10; slot++) {
     try {
       const r = analyze(d, bench, slot, heatFor(d.players[slot].hero));

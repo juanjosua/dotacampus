@@ -500,6 +500,9 @@ class Replay {
       }
 
       const tprefix = `m_vecPlayerTeamData.${player.index}`;
+      if (`${tprefix}.m_hSelectedHero` in delta) {
+        player.selectedHeroID = delta[`${tprefix}.m_hSelectedHero`];
+      }
       if (`${tprefix}.m_iKills` in delta) {
         player.kills = delta[`${tprefix}.m_iKills`];
       }

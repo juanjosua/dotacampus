@@ -46,6 +46,8 @@ def export(db, out):
     with open(os.path.join(out, "sft.jsonl"), "w", encoding="utf8") as f_sft, open(os.path.join(out, "dpo.jsonl"), "w", encoding="utf8") as f_dpo:
         rejected = {}  # facts text -> last failed answer for it
         for ref, attempt, facts, answer, ok, origin in rows:
+            if not json.loads(facts)["hero"]:
+                continue  # the replay reader lost the hero, so the facts are empty too
             prompt = [{"role": "system", "content": gaben.SYSTEM}, {"role": "user", "content": gaben.user_message(json.loads(facts))}]
             if not ok:
                 rejected[facts] = clean(answer)
