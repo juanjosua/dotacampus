@@ -33,6 +33,7 @@ assert "2.0 min late" in say("You bought Blink earlier than pros do.")[0]
 assert say("Your Blink Dagger was a great timing.") and say("Your items came earlier than pros.")
 assert say("You had more last hits than pros.") == [] and say("Your last hits were ahead of pros.")
 assert say("Your Blink came late.") == [] and say("Blink was not early.") == [] and say("Next game, get Blink earlier.") == []
+assert say("Buy an Observer Ward first.") == [] and say("Your Force Staff saved you.") == ["Force Staff is not in the fact sheet"]
 assert say("You lost to Riki.") == ["Riki is not in the fact sheet"] and say("You ended 9/9/9.") == ["the score 9/9/9 is not in the fact sheet"]
 
 os.environ.pop("ANTHROPIC_API_KEY", None)

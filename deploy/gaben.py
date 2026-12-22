@@ -164,11 +164,15 @@ def numbers_not_in(text, facts_text):
     return sorted({n for n in NUMBER.findall(text) if len(n.replace(":", "").replace(".", "")) > 1 and n not in known})
 
 
+# Cheap items any advice may name, whether or not this player bought them
+ADVICE_ITEMS = {"Observer Ward", "Sentry Ward", "Observer and Sentry Wards", "Dust of Appearance", "Smoke of Deceit", "Town Portal Scroll"}
+
+
 def names_not_in(text, facts_text):
     """Heroes and items in the text that the facts do not have. One-word item names are ordinary words
     too often ("Crown", "Tough"), so only longer ones are checked."""
     known = facts_text.lower()
-    names = {*NAMES["heroes"].values(), *(i for i in NAMES["items"].values() if " " in i)}
+    names = {*NAMES["heroes"].values(), *(i for i in NAMES["items"].values() if " " in i)} - ADVICE_ITEMS
     return sorted(n for n in names if n in text and n.lower() not in known and re.search(rf"\b{re.escape(n)}\b", text))
 
 
