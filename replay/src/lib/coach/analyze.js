@@ -126,11 +126,11 @@ export default function analyze(dossier, bench, slot, heat = null) {
 
   // ---- Deaths
   const myWards = dossier.wards.filter((w) => w.team === me.team);
-  // Death risk from the pro-trained model: chance of dying within 10 s at each second
+  // Death risk from the pro-trained model: chance of dying within 10 s at each second, from what the player's team could know
   const rctx = bench.risk ? riskContext(dossier) : null;
-  const riskAt = (t, knownOnly = false) => {
+  const riskAt = (t) => {
     if (!rctx || t < 0) return null;
-    const x = riskFeatures(dossier, rctx, slot, t, knownOnly);
+    const x = riskFeatures(dossier, rctx, slot, t, true);
     return x ? riskOf(bench.risk, x) : null;
   };
   const deaths = dossier.deaths.filter((d) => d.p === slot).map((d) => {
@@ -161,7 +161,7 @@ export default function analyze(dossier, bench, slot, heat = null) {
     if (rctx) {
       // How dangerous the spot already was 5 to 15 s before, counting only enemies the team could know about: above the pros' 80th percentile is exposure pros rarely take
       const r = [];
-      for (let t = d.t - 15; t <= d.t - 5; t++) { const v = riskAt(t, true); if (v !== null) r.push(v); }
+      for (let t = d.t - 15; t <= d.t - 5; t++) { const v = riskAt(t); if (v !== null) r.push(v); }
       risk = r.length ? r.reduce((a, b) => a + b, 0) / r.length : null;
       // ...or a fight you stayed in although it already looked lost from the positions
       if (risk !== null && risk >= bench.risk.avoidable) { avoidable = true; reasons.push('HIGH_RISK'); }

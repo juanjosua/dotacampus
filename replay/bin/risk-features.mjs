@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // Training rows for the death-risk model: every 3rd alive second of every hero in the pro dossiers.
+// Only what the hero's own team could know (enemies seen in the last 10 seconds), so only dossiers with sight data count.
 // Usage: node bin/risk-features.mjs <dossier dir> <out.csv>   (then python scripts/opendota/riskmodel.py)
 import fs from 'fs';
 import path from 'path';
@@ -11,12 +12,12 @@ const lines = [['game', 'dies', 'death', ...RISK_FEATURES].join(',')];
 let games = 0;
 for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json'))) {
   const d = JSON.parse(fs.readFileSync(path.join(dir, f)));
-  if (!d.track || d.players.length !== 10) continue;
+  if (!d.track || !d.seen || d.players.length !== 10) continue;
   const ctx = riskContext(d);
   games += 1;
   for (let i = 0; i < 10; i++) {
     for (let t = 0; t < d.track[i].length; t += 3) {
-      const x = riskFeatures(d, ctx, i, t);
+      const x = riskFeatures(d, ctx, i, t, true);
       if (!x) continue;
       const death = d.deaths.find((dd) => dd.p === i && dd.t - t >= 5 && dd.t - t <= 15);
       lines.push([games, diesSoon(d, i, t) ? 1 : 0, death ? `${games}_${i}_${death.t}` : '', ...x.map((v) => (Number.isNaN(v) ? '' : +v.toFixed(3)))].join(','));
