@@ -91,7 +91,7 @@ def problems(answer, moment):
     if re.search(rf"\b(?:with|near|and|by) {re.escape(before['hero'])}\b", answer["situation"] + " " + answer["decision"]):
         out.append(f'you are {before["hero"]}, so do not name them as someone else')
     for e in before["enemies_missing"] + before["enemies_seen_near"]:
-        if re.search(rf"\bwait(?:ing|ed)? for {re.escape(e['hero'])} to (?:arrive|join|help|come|reach|support|get)\b", text):
+        if re.search(rf"\bwait(?:ing|ed)? for {re.escape(e['hero'])} to (?:arrive|join|help|come|reach|support|get)\b", text, re.I):
             out.append(f'{e["hero"]} is an enemy, not someone to wait for')
     if re.search(r"\btowers?\b", answer["situation"], re.I):
         out.append("the sheet does not say there was a tower near")
