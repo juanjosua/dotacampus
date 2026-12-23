@@ -47,6 +47,7 @@ MIXED_UP = re.compile(r"\bmissing (?:\w+ )?(?:teammates?|allies|ally)\b|\b(?:tea
 ALONE = re.compile(r"\b(?:no|without(?: any| an?)?|not have(?: any| an?)?) (?:\w+ )?(?:allies|ally|allied hero(?:es)?|teammates?)\b[^.,;]{0,15}\b(?:near|nearby|close|around|by)\b"
                    r"|\bno (?:nearby|close) (?:allies|ally|teammates?)\b|(?<!not )\balone\b", re.I)
 LOW = re.compile(r"\b(?:below|under|less than) half\b|\blow (?:on )?(?:health|hp)\b|\b(?:health|hp) (?:is|was|being|gets|got) (?:\w+ )?low\b", re.I)
+OTHERS = re.compile(r"\b(?:ally|allies|allied|teammates?|enem(?:y|ies)|heroes|their|both)\b", re.I)
 DEATH = re.compile(r"\b(died|death|killed|dead|dying)\b", re.I)
 
 
@@ -79,8 +80,9 @@ def problems(answer, moment):
     if not re.match(r"If\b[^.]{10,}[,:][^.]{8,}\.?$", answer["rule"].strip()):
         out.append('the rule must be one sentence of the form "If ..., ..."')
     # the rule (and any "your low health") must describe this moment, or it teaches the wrong sign
+    others = before["allies_near"] + before["enemies_missing"] + before["enemies_seen_near"]
     rule, signals = answer["rule"], " ".join(before["danger_signals"])
-    if int(before["hp"].rstrip("%")) >= 50 and (LOW.search(rule) or any(LOW.search(c) and re.search(r"\byou(?:r|'re)?\b", c, re.I) for c in re.split(r"[.,;]", answer["situation"] + ". " + answer["decision"]))):
+    if int(before["hp"].rstrip("%")) >= 50 and (LOW.search(rule) or any(LOW.search(c) and (re.search(r"\byou(?:r|'re)?\b", c, re.I) or not OTHERS.search(c) and not any(h["hero"] in c for h in others)) for c in re.split(r"[.,;]|\band\b", answer["situation"] + ". " + answer["decision"]))):
         out.append(f'your health was {before["hp"]}, so do not call it low or below half; use another condition')
     if re.search(r"\boutnumbered\b", rule, re.I) and "outnumbered" not in signals:
         out.append("you were not outnumbered, so the rule needs another condition")
@@ -93,6 +95,8 @@ def problems(answer, moment):
     for e in before["enemies_missing"] + before["enemies_seen_near"]:
         if re.search(rf"\bwait(?:ing|ed)? for {re.escape(e['hero'])} to (?:arrive|join|help|come|reach|support|get)\b", text, re.I):
             out.append(f'{e["hero"]} is an enemy, not someone to wait for')
+        if re.search(rf"{re.escape(e['hero'])}[^.,;]*\b(?:to|can|could) (?:help|support|assist)\b", text):
+            out.append(f'{e["hero"]} is an enemy and would not help you')
     if re.search(r"\btowers?\b", answer["situation"], re.I):
         out.append("the sheet does not say there was a tower near")
     if re.search(r"\bover a minute\b", text, re.I) and not all(e["unseen_for"] == "not seen yet" or int(e["unseen_for"].split()[0]) >= 60 for e in before["enemies_missing"]):

@@ -42,6 +42,9 @@ assert "no enemy was missing" in rule("If two enemies are missing, stay on your 
 assert "ward" in rule("If there is no ward nearby, place one before you walk there.")[0]
 assert rule("If you stand on the enemy half, keep your way back open.") == []
 assert "you are Sven" in say(situation="You were at 44% health with Sven.")[0]
+assert "88%" in moments.problems(dict(good, situation="Largo was close.", decision="With one enemy and low health, walking back was better.", rule="If you stand there, walk back to your tower."), well)[0]
+assert moments.problems(dict(good, situation="Largo was close at low health.", decision="Walking back was better.", rule="If you stand there, walk back to your tower."), well) == []
+assert "would not help" in say(decision="With Largo close but too weak to help, walking back was better.")[0]
 fair = json.loads(json.dumps(moment)); fair["judged"]["avoidable"] = False
 assert moments.problems(good, fair) and moments.problems(dict(good, decision="This one was hard to avoid. Keep your save item ready."), fair) == []
 assert moments.problems(dict(good, decision="This was not a mistake. Keep your save item ready."), fair) == []
