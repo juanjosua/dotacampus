@@ -430,7 +430,7 @@ export default function analyze(dossier, bench, slot, heat = null) {
     items: itemRows,
     missed,
     win,
-    movement: movement && { games: heat.games, phases: movement },
+    movement: movement && { games: heat.games, phases: movement.map((m, i) => ({ ...m, pros: heat.pros?.[i] ?? null })) },
     ...teamplay(dossier, slot),
   };
 }

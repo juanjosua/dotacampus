@@ -10,7 +10,7 @@ import os
 import re
 
 MODEL = "claude-opus-5-5"
-PROMPT_VERSION = 2  # bump when SYSTEM or the fact sheet changes, so training data can be split by version
+PROMPT_VERSION = 3  # bump when SYSTEM or the fact sheet changes, so training data can be split by version
 
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "names.json"), encoding="utf8") as _f:
     NAMES = json.load(_f)  # display names, from scripts/coach-names.mjs
@@ -90,6 +90,7 @@ Rules:
 - Do not repeat the report's tables; the player can see them."""
 
 
+PHASES = ("0:00 to 10:00", "10:00 to 20:00", "20:00 to 30:00", "after 30:00")  # same cuts as replay/src/lib/coach/heat.js
 LOWER_IS_BETTER = ("Deaths", "Avoidable deaths", "Time in danger")
 
 
@@ -133,7 +134,11 @@ def facts(report, recurring):
         "mistakes": [{"tag": m["tag"], "time": clock(m["t"]), "title": m["title"], "detail": m["detail"]} for m in report.get("mistakes", [])],
         "items": [{"item": name("items", i["key"]), "you": clock(i["t"]) if i.get("t") is not None else "not bought", "pro": f'{i["proMin"]}:00', "timing": timing(i)} for i in report.get("items", [])],
         "teamplay": report.get("teamplay"),
-        "movement_pct_on_pro_spots": [ph.get("pct") for ph in (report.get("movement") or {}).get("phases", [])] or None,
+        # % of each part of the game spent where pros on this hero stand; pros themselves are far from 100
+        "time_on_pro_spots": [{**row, "vs_pro": vs_pro(row)} for row in (
+            {"label": label, "you": ph["pct"], "pro": ph["pros"], "unit": "%"}
+            for label, ph in zip(PHASES, (report.get("movement") or {}).get("phases", []))
+            if ph.get("pct") is not None and ph.get("pros") is not None)],
         "recurring_mistakes": recurring,
     }
     tags = {m["tag"] for m in report.get("mistakes", [])} | {r["tag"] for r in recurring}
@@ -183,8 +188,15 @@ ON_TIME = re.compile(r"\b(on time|in time|timely|(?:good|great|solid|strong|exce
 LATE = re.compile(r"\b(late(?![- ]game)|later|delayed|slower|behind)\b", re.I)
 ABOVE = re.compile(r"\b(ahead of|better than|more than|above|higher than|exceed\w*|surpass\w*|outperform\w*)\b[^,]*\bpros?\b", re.I)
 BELOW = re.compile(r"\b(behind|below|lower than|less than|fewer than|worse than|short of)\b[^,]*\bpros?\b", re.I)
+PRAISE = (r"(?:strong(?:ly)?|good|well|great|excellent(?:ly)?|exceptional(?:ly)?|impressive(?:ly)?|solid|high|top-notch|efficient(?:ly)?|outstanding"
+          r"|superb|perfect|above average)")
 METRICS = {"last hit": "Last hits", "gold": "Gold earned", "xp": "XP", "experience": "XP", "kill participation": "Kill participation"}
 NOT = re.compile(r"\b(not|n't|never|without|no)\b|n't\b", re.I)
+
+
+def praises(word, text):
+    """'strong farming', 'your farming was very strong': a good word right before the metric, or after 'is' or 'was'."""
+    return bool(re.search(rf"\b{PRAISE}\b(?:[\s-]+\w+){{0,2}}?[\s-]+{word}|\b{word}\w*(?:\s+\w+){{0,3}}?\s+(?:was|were|is|are|remained)(?:\s+\w+)?\s+{PRAISE}\b", text, re.I))
 
 
 def mentions(item, text):
@@ -225,6 +237,11 @@ def contradictions(answer, sheet):
                         out.append(f'"{clause.strip()}": {label} was not better than pros')
                     if BELOW.search(clause) and "worse" not in marks:
                         out.append(f'"{clause.strip()}": {label} was not worse than pros')
+            for word, labels in [("farm", ("Last hits", "Gold earned")), *METRICS.items()]:
+                # an area graded A or S may be praised even if one of its rows is behind pros
+                marks = [r.get("vs_pro") for a in sheet["areas"] if a["grade"] not in ("S", "A") for r in a["rows"] if r["label"].startswith(labels)]
+                if "worse" in marks and "better" not in marks and praises(word, clause):
+                    out.append(f'"{clause.strip()}": {" and ".join([labels] if isinstance(labels, str) else labels)} was worse than pros, so it is not a strength')
     return list(dict.fromkeys(out))
 
 

@@ -36,6 +36,17 @@ assert say("Your Blink came late.") == [] and say("Blink was not early.") == [] 
 assert say("Buy an Observer Ward first.") == [] and say("Your Force Staff saved you.") == ["Force Staff is not in the fact sheet"]
 assert say("You lost to Riki.") == ["Riki is not in the fact sheet"] and say("You ended 9/9/9.") == ["the score 9/9/9 is not in the fact sheet"]
 
+# praise for a number that was behind pros is refused, unless the area as a whole got an A or S
+weak = json.loads(json.dumps(sheet)); weak["areas"][0]["grade"] = "C"
+say_weak = lambda v: gaben.problems(dict(good, verdict=v), weak)
+assert "not a strength" in say_weak("Your farming was very strong.")[0] and say_weak("You kept a high last hit count.")
+assert say("Your farming was very strong.") == []
+assert say_weak("Your farming was slow, but you joined fights well.") == [] and say_weak("Work on good farming.") == [] and say_weak("You had good fights and your farming was behind pros.") == []
+# time on the pro map comes with the pros' own share, and phases without one are left out
+moved = gaben.facts(dict(report, movement={"games": 9, "phases": [{"pct": 70, "pros": 80}, {"pct": 60, "pros": None}, {"pct": 45, "pros": 40}]}), [])
+assert [(m["label"], m["vs_pro"]) for m in moved["time_on_pro_spots"]] == [("0:00 to 10:00", "worse"), ("20:00 to 30:00", "better")]
+assert sheet["time_on_pro_spots"] == []
+
 os.environ.pop("ANTHROPIC_API_KEY", None)
 assert gaben.opinion(report, recurring)["source"] == "template", "no key: template"
 os.environ["ANTHROPIC_API_KEY"] = "test"
