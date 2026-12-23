@@ -298,7 +298,7 @@ export default function analyze(dossier, bench, slot, heat = null) {
     mistakes.push({
       tag: 'OFF_PRO_MAP', t: 0, severity: movement[0].pct < 30 ? 2 : 1,
       title: `Only ${movement[0].pct}% of your first 10 minutes were where pros play this hero`,
-      detail: `Pros on this hero (${heat.games} recent games) spend their laning stage in other places; see the movement maps.`,
+      detail: `Pros and top-ranked players on this hero (${heat.games} recent games) spend their laning stage in other places; see the movement maps.`,
       fix: 'Copy the pro laning spots: the lane they pick and where they stand between waves.',
     });
   }

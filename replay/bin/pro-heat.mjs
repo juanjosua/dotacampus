@@ -1,19 +1,22 @@
 #!/usr/bin/env node
-// Builds pro movement heat maps from collected pro dossiers (bin/collect-pro.mjs):
+// Builds pro movement heat maps from collected dossiers (tournament games and top players' ranked games):
 // for every hero and phase (0-10, 10-20, 20-30, 30+ min), the share of alive seconds spent in each
 // cell of a 32x32 grid, seen from Radiant's side (Dire games are turned 180 degrees).
-// Usage: node bin/pro-heat.mjs <dossier dir> <out dir = ../public/replay/promoves>
+// Usage: node bin/pro-heat.mjs <dossier dir>...   (writes ../public/replay/promoves)
 import fs from 'fs';
 import path from 'path';
 
 import { GRID, PHASES, cellOf, radiantSide } from '../src/lib/coach/heat.js';
 
-const [,, inDir, outDir = path.join('..', 'public', 'replay', 'promoves')] = process.argv;
+const dirs = process.argv.slice(2);
+if (!dirs.length) throw new Error('usage: node bin/pro-heat.mjs <dossier dir>...');
+const outDir = path.join('..', 'public', 'replay', 'promoves');
 fs.mkdirSync(outDir, { recursive: true });
 
 const heroes = {}; // npc -> { games, cells: [phase][cell] }
-for (const f of fs.readdirSync(inDir).filter((x) => x.endsWith('.json'))) {
-  const d = JSON.parse(fs.readFileSync(path.join(inDir, f)));
+const files = dirs.flatMap((dir) => fs.readdirSync(dir).filter((x) => x.endsWith('.json')).map((f) => path.join(dir, f)));
+for (const f of files) {
+  const d = JSON.parse(fs.readFileSync(f));
   if (!d.deaths.length) continue; // a lobby that was never played
   d.players.forEach((p, i) => {
     const npc = (p.hero || '').replace('npc_dota_hero_', '');
@@ -38,4 +41,4 @@ for (const [npc, h] of Object.entries(heroes)) {
   fs.writeFileSync(path.join(outDir, `${npc}.json`), JSON.stringify({ games: h.games, phases }));
   written += 1;
 }
-console.log('heroes', written, 'from', fs.readdirSync(inDir).length, 'dossiers');
+console.log('heroes', written, 'from', files.length, 'dossiers');

@@ -183,7 +183,7 @@ export const MovementSection = ({ report, heat }) => {
     <section>
       <h2>Your movement against pros</h2>
       <p className="muted">
-        Orange: where pros on this hero spend their time ({report.movement.games} recent pro games). Dots: where you were, every 10 seconds.
+        Orange: where pros and top-ranked players on this hero spend their time ({report.movement.games} recent games). Dots: where you were, every 10 seconds.
         Both are shown from Radiant's side.
       </p>
       <div className="grid">
