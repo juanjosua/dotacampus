@@ -17,7 +17,7 @@ for (const dir of dirs.filter((x) => fs.existsSync(x))) {
     games += 1;
     for (let slot = 0; slot < 10; slot++) {
       for (const m of moments(d, bench, slot).slice(0, 2)) {
-        lines.push(JSON.stringify({ ref: `${d.matchId || f.split('.')[0]}:${slot}:${m.t}`, tournament: Boolean(d.league), moment: m }));
+        lines.push(JSON.stringify({ ref: `${Number(d.matchId) || f.split('.')[0]}:${slot}:${m.t}`, tournament: Boolean(d.league), moment: m }));
       }
     }
   }

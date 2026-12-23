@@ -30,7 +30,7 @@ for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.json')).sort()) {
     try {
       const r = analyze(d, bench, slot, heatFor(d.players[slot].hero));
       const report = Object.fromEntries(KEEP.map((k) => [k, r[k] ?? null]));
-      lines.push(JSON.stringify({ ref: `${d.matchId || f.split('.')[0]}:${slot}`, tournament: Boolean(d.league), report }));
+      lines.push(JSON.stringify({ ref: `${Number(d.matchId) || f.split('.')[0]}:${slot}`, tournament: Boolean(d.league), report }));
     } catch (e) {
       failed += 1;
       console.log(f, slot, String(e.message || e).slice(0, 120));

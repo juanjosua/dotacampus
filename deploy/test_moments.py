@@ -19,6 +19,10 @@ say = lambda **k: moments.problems(dict(good, **k), moment)
 assert say() == [], say()
 assert "Lion was missing" in say(situation="You were low and Lion was close to you.")[0]
 assert say(situation="Largo was close, Lion was missing.") == []
+assert "enemies, not teammates" in say(decision="With two missing teammates, walking back was better.")[0]
+assert "Techies was close" in say(situation="You were at 44% health with no allies nearby.")[0] and "not alone" in say(decision="You were alone, so walking back was better.")[0]
+assert say(decision="Walking back to an ally was the better choice.") == []
+assert "danger itself" in say(rule="If you notice danger signals, walk back to your tower.")[0]
 assert "not happened yet" in say(situation="You died at 44% health.")[0]
 prophet = json.loads(json.dumps(moment)); prophet["before"]["enemies_seen_near"][0]["hero"] = "Death Prophet"
 assert moments.problems(dict(good, situation="You were at 44% health with Death Prophet close."), prophet) == []

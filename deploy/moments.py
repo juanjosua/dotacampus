@@ -30,8 +30,9 @@ Write like a calm, direct coach: plain English, short sentences, "you" form.
 Rules:
 - Use only facts from the sheet. Every number must appear in it. Do not invent heroes, items, spells, places or events, and do not guess what a spell does.
 - situation: 1 or 2 sentences on what you could know at that time: your health, who was near you, and which enemies were missing. Do not mention the death or anything from "after".
-- decision: 2 or 3 sentences. If avoidable is true, say what the better choice was at that moment and base it on the first of danger_signals. If it is false, say this one was hard to avoid and what still helps; do not call it a mistake. Enemies in enemies_missing were hidden: never say you saw them or should have known where they were, only that they were missing.
-- rule: one sentence for the next game that starts with "If", takes one or two of danger_signals as the condition, and then names one concrete action, such as walking back to your tower or waiting for an ally. No hero names in it unless the rule only works against that hero."""
+- decision: 2 or 3 sentences. If avoidable is true, say what the better choice was at that moment and base it on the first of danger_signals. If it is false, say this one was hard to avoid and what still helps; do not call it a mistake. Enemies in enemies_missing were hidden: never say you saw them or should have known where they were, only that they were missing. Heroes in allies_near are teammates; all heroes in the enemies lists are enemies.
+- rule: one sentence for the next game that starts with "If", takes one or two of danger_signals as the condition, and then names one concrete action, such as walking back to your tower or waiting for an ally. Name the condition itself, such as "below half health"; never write "danger signals" or "avoidable". No hero names in it unless the rule only works against that hero.
+- Keep it short. Do not list every hero and health number; keep the ones that mattered."""
 
 
 def user_message(moment):
@@ -40,6 +41,9 @@ def user_message(moment):
 
 SAW = re.compile(r"\b(you (?:could |can )?(?:see|saw|seen|spotted|noticed)|(?:is|are|was|were) (?:close|near|nearby|visible|in sight|next to|around)|approaching|coming)\b", re.I)
 BLAME = re.compile(r"\b(mistake|avoidable|should(?: not|n't)? have|better choice|wrong)\b", re.I)
+MIXED_UP = re.compile(r"\bmissing (?:\w+ )?(?:teammates?|allies|ally)\b|\b(?:teammates?|allies) (?:are|were|was|is) missing\b|\bfrom your team(?:'s|\u2019s)? (?:missing|enem)", re.I)
+ALONE = re.compile(r"\b(?:no|without(?: any| an?)?|not have(?: any| an?)?) (?:\w+ )?(?:allies|ally|allied hero(?:es)?|teammates?)\b[^.,;]{0,15}\b(?:near|nearby|close|around|by)\b"
+                   r"|\bno (?:nearby|close) (?:allies|ally|teammates?)\b|\b(?:are|were|being) (?:all )?alone\b", re.I)
 DEATH = re.compile(r"\b(died|death|killed|dead|dying)\b", re.I)
 
 
@@ -56,6 +60,12 @@ def problems(answer, moment):
         for clause in re.split(r"[.,;]|\bbut\b|\bwhile\b|\band\b", answer["situation"] + ". " + answer["decision"]):
             if e["hero"] in clause and SAW.search(clause) and not re.search(r"\b(missing|not|unseen|out of sight|hidden|unknown|never|n't)\b", clause, re.I):
                 out.append(f'"{clause.strip()}": {e["hero"]} was missing, nobody could see them')
+    if MIXED_UP.search(text):
+        out.append("the missing heroes are enemies, not teammates")
+    if any(a["distance"] == "close" for a in before["allies_near"]) and ALONE.search(answer["situation"] + " " + answer["decision"]):
+        out.append(f'{next(a["hero"] for a in before["allies_near"] if a["distance"] == "close")} was close to you, so you were not alone')
+    if re.search(r"danger[ _]signals?\b", text, re.I):
+        out.append('name the danger itself instead of writing "danger signals"')
     if DEATH.search(answer["situation"].replace("Death Prophet", "")):
         out.append("situation mentions the death, which had not happened yet")
     if not judged["avoidable"] and any(BLAME.search(s) and not gaben.NOT.search(s) and not re.search(r"\bunavoidable\b", s, re.I)
