@@ -40,7 +40,9 @@ const MISSING_ABILITY_RESOURCES = [
 ];
 
 const MISSING_HERO_RESOURCES = {
+  bex: ['portrait', 'icon'],
   dawnbreaker: ['portrait', 'landscape', 'icon'],
+  kez: ['icon'],
   largo: ['icon'],
   marci: ['portrait', 'icon'],
   muerta: ['portrait', 'icon'],
