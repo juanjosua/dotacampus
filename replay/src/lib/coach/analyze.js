@@ -21,9 +21,13 @@ const SAVE_ITEMS = new Set(['black_king_bar', 'force_staff', 'hurricane_pike', '
   'manta', 'satanic', 'lotus_orb', 'blink', 'overwhelming_blink', 'swift_blink', 'arcane_blink', 'blade_mail', 'pipe', 'crimson_guard']);
 const DETECTION = new Set(['dust', 'ward_sentry', 'ward_dispenser', 'gem', 'necronomicon']);
 
+// A player buys one of these, so the others are no missing or late items
+const FIRST_BOOTS = new Set(['phase_boots', 'power_treads', 'arcane_boots', 'tranquil_boots']);
+
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : word.endsWith('o') ? 'es' : 's'}`;
 const itemLabel = (key) => itemsByName[key]?.dname || key.replace(/_/g, ' ');
 const npcId = (hero) => (hero || '').replace('npc_dota_hero_', '');
+export const heroLabel = (id) => heroesByName[`npc_dota_hero_${id}`]?.localized_name || id.replace(/_/g, ' ');
 const clamp = (v, lo = 0, hi = 100) => Math.max(lo, Math.min(hi, v));
 const ratioScore = (r) => clamp(Math.round(80 * r + 5));
 export const letter = (s) => (s >= 90 ? 'S' : s >= 80 ? 'A' : s >= 65 ? 'B' : s >= 50 ? 'C' : s >= 35 ? 'D' : 'F');
@@ -111,7 +115,7 @@ export default function analyze(dossier, bench, slot, heat = null) {
     mistakes.push({
       tag: 'CS_BEHIND', t: m10 * 60, severity: lhRatio < 0.5 ? 3 : 2,
       title: `Only ${farmRows[0].you} last hits at ${m10}:00`,
-      detail: `Pros on ${hero.replace(/_/g, ' ')} have ${farmRows[0].pro} by then. Missing last hits in lane slows every item after.`,
+      detail: `Pros on ${heroLabel(hero)} have ${farmRows[0].pro} by then. Missing last hits in lane slows every item after.`,
       fix: 'Watch the creep health bars instead of the enemy hero, and walk to the wave before it reaches your tower.',
     });
   }
@@ -233,15 +237,19 @@ export default function analyze(dossier, bench, slot, heat = null) {
   const myItems = dossier.items.filter((i) => i.p === slot);
   const firstBuy = new Map();
   for (const it of myItems) if (!firstBuy.has(it.item)) firstBuy.set(it.item, it.t);
-  const itemRows = proItems(bench, me.hero, rank).map(([key, proMin]) => {
+  const allRows = proItems(bench, me.hero, rank).map(([key, proMin]) => {
     const t = firstBuy.get(key);
     return { key, proMin, t: t ?? null, late: t != null ? t / 60 - proMin : null };
   });
+  // Of the pros' boots only the pair the player bought first counts; without any, the pair pros get first
+  const bootsRow = allRows.filter((r) => FIRST_BOOTS.has(r.key))
+    .sort((a, b) => (a.t ?? Infinity) - (b.t ?? Infinity) || a.proMin - b.proMin)[0];
+  const itemRows = allRows.filter((r) => !FIRST_BOOTS.has(r.key) || r === bootsRow);
   const bought = itemRows.filter((r) => r.t !== null);
   for (const r of bought.filter((x) => x.late > 5).slice(0, 3)) {
     mistakes.push({
       tag: 'LATE_CORE_ITEM', t: r.t, severity: r.late > 10 ? 2 : 1,
-      title: `${r.key.replace(/_/g, ' ')} came ${Math.round(r.late)} minutes after the pro timing`,
+      title: `${itemLabel(r.key)} came ${Math.round(r.late)} minutes after the pro timing`,
       detail: `Pros finish it around ${r.proMin}:00; you had it at ${clock(r.t)}.`,
       fix: 'Cut fights you cannot win and farm the safe lane and jungle camps between waves.',
     });
@@ -253,7 +261,7 @@ export default function analyze(dossier, bench, slot, heat = null) {
   const enemyInvis = enemies.map((i) => npcId(dossier.players[i].hero)).filter((h) => INVIS_HEROES.has(h));
   const teamBought = dossier.items.filter((i) => dossier.players[i.p].team === me.team);
   if (enemyInvis.length && !teamBought.some((i) => DETECTION.has(i.item))) {
-    missed.push({ key: 'dust', reason: `Enemy ${enemyInvis.map((h) => h.replace(/_/g, ' ')).join(' and ')} can go invisible; your team never bought detection.` });
+    missed.push({ key: 'dust', reason: `Enemy ${enemyInvis.map(heroLabel).join(' and ')} can go invisible; your team never bought detection.` });
     mistakes.push({
       tag: 'MISSED_DETECTION', t: 10 * 60, severity: 2,
       title: 'No detection against invisible enemies',
@@ -267,12 +275,11 @@ export default function analyze(dossier, bench, slot, heat = null) {
     const mine = new Set(dossier.items.filter((i) => i.p === slot).map((i) => i.item));
     const detectionCovered = missed.length > 0 || teamBought.some((i) => DETECTION.has(i.item));
     const ids = (side) => dossier.players.filter((p, i) => i !== slot && (p.team === me.team) === side).map((p) => npcId(p.hero));
-    const name = (h) => h.replace(/_/g, ' ');
     for (const s of suggestItems(bench.items_model, npcId(me.hero), ids(false), ids(true), dossier.duration / 60)) {
       if (s.p < 0.6 || mine.has(s.key) || (DETECTION.has(s.key) && detectionCovered)) continue;
       const pct = Math.round(s.p * 100);
-      const why = s.because.length ? `; ${s.because.map(name).join(' and ')} make it more likely` : '';
-      missed.push({ key: s.key, pct, reason: `Pros on ${name(npcId(me.hero))} buy it in about ${pct}% of games against this lineup${why}.` });
+      const why = s.because.length ? `; ${s.because.map(heroLabel).join(' and ')} make it more likely` : '';
+      missed.push({ key: s.key, pct, reason: `Pros on ${heroLabel(npcId(me.hero))} buy it in about ${pct}% of games against this lineup${why}.` });
       if (missed.length >= 4) break;
     }
   }
@@ -322,7 +329,7 @@ export default function analyze(dossier, bench, slot, heat = null) {
   if (itemScore !== null) {
     areas.push({
       key: 'items', label: 'Items', score: itemScore, weight: role === 'core' ? 2 : 1,
-      rows: bought.map((r) => compareRow(r.key.replace(/_/g, ' '), clock(r.t), `${r.proMin}:00`)),
+      rows: bought.map((r) => compareRow(itemLabel(r.key), clock(r.t), `${r.proMin}:00`)),
     });
   }
   if (role === 'support') areas.push({
@@ -346,7 +353,7 @@ export default function analyze(dossier, bench, slot, heat = null) {
     return Math.abs(l) < 1000 ? 'the game was even' : `your team was ${l > 0 ? 'ahead' : 'behind'} by ${Math.abs(Math.round(l / 100) * 100)} net worth`;
   };
   const story = [];
-  story.push(`Laning (0–${m10}:00): ${at(m10, 'lh')} last hits and level ${at(m10, 'lvl')} on ${heroesByName[me.hero]?.localized_name || hero.replace(/_/g, ' ')}; ${leadText(m10)}.`);
+  story.push(`Laning (0–${m10}:00): ${at(m10, 'lh')} last hits and level ${at(m10, 'lvl')} on ${heroLabel(hero)}; ${leadText(m10)}.`);
   if (lastMin >= 20) story.push(`Mid game (10–20:00): you reached ${at(20, 'gold')} gold earned, with ${plural(at(20, 'k'), 'kill')} and ${plural(at(20, 'd'), 'death')}; ${leadText(20)}.`);
   if (lastMin > 20) story.push(`Late game (20:00–${clock(dossier.duration)}): you ended ${at(lastMin, 'k')}/${at(lastMin, 'd')}/${at(lastMin, 'a')} and ${won === null ? 'the result is unknown' : won ? 'your team won' : 'your team lost'}.`);
 
@@ -400,7 +407,7 @@ export default function analyze(dossier, bench, slot, heat = null) {
   // ---- Timeline
   const timeline = [
     ...deaths.map((d) => ({ t: d.t, kind: d.avoidable ? 'mistake' : 'death', text: d.avoidable ? 'Avoidable death' : 'Death' })),
-    ...bought.map((r) => ({ t: r.t, kind: 'item', text: r.key.replace(/_/g, ' ') })),
+    ...bought.map((r) => ({ t: r.t, kind: 'item', text: itemLabel(r.key) })),
     ...myObs.map((w) => ({ t: w.t, kind: 'ward', text: 'Observer ward' })),
     ...mistakes.filter((m) => !m.tag.startsWith('DEATH')).map((m) => ({ t: m.t, kind: 'mistake', text: m.title })),
   ].sort((a, b) => a.t - b.t);

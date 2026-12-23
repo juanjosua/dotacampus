@@ -1,14 +1,13 @@
 import React, { useEffect, useState } from 'react';
 
 import Link from '../../components/Link.jsx';
-import { clock } from '../../../lib/coach/analyze.js';
+import { clock, heroLabel } from '../../../lib/coach/analyze.js';
 
 const C = {
   gold: '#f2b33d', pale: '#ffd98a', flame: '#f58220', ember: '#e3402a', crimson: '#9e1f1f', stone: '#a3a5ae',
 };
 const MAP = { center: 16384, size: 19134, id: '7.40' };
 const ZOOM = 5000; // world units shown around a death
-const name = (npc) => npc.replace(/_/g, ' ');
 // World to SVG coordinates of the full minimap (y grows downwards in SVG)
 const sx = (x) => x - (MAP.center - MAP.size / 2);
 const sy = (y) => (MAP.center + MAP.size / 2) - y;
@@ -40,7 +39,7 @@ export const TeamplaySection = ({ report }) => {
               <thead><tr><th>Time</th><th>Enemies</th><th>Allies near</th></tr></thead>
               <tbody>
                 {ganks.ganked.map((g) => (
-                  <tr key={g.t}><td>{clock(g.t)}</td><td>{g.enemies.map(name).join(', ')}</td><td>{g.allies}</td></tr>
+                  <tr key={g.t}><td>{clock(g.t)}</td><td>{g.enemies.map(heroLabel).join(', ')}</td><td>{g.allies}</td></tr>
                 ))}
               </tbody>
             </table>
@@ -53,7 +52,7 @@ export const TeamplaySection = ({ report }) => {
               <thead><tr><th>Time</th><th>Enemy</th><th>Allies with you</th></tr></thead>
               <tbody>
                 {ganks.kills.map((k) => (
-                  <tr key={`${k.t}${k.victim}`}><td>{clock(k.t)}</td><td>{name(k.victim)}{k.alone ? ' (caught alone)' : ''}</td><td>{k.allies}</td></tr>
+                  <tr key={`${k.t}${k.victim}`}><td>{clock(k.t)}</td><td>{heroLabel(k.victim)}{k.alone ? ' (caught alone)' : ''}</td><td>{k.allies}</td></tr>
                 ))}
               </tbody>
             </table>

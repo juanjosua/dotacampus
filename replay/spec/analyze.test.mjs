@@ -44,6 +44,17 @@ assert.equal(r.teamplay.withAllyPct, 100, 'all heroes stand on one spot');
   assert.equal(r.deaths[0].missing, null);
 }
 
+// Power Treads on time: the Phase Boots other pros buy are neither late nor missing
+{
+  const boots = { ...bench, items: { ...bench.items, phantom_lancer: { 1: [['power_treads', 6], ['phase_boots', 6]] } } };
+  const buy = (...items) => analyze({ ...dossier, items: items.map(([item, t]) => ({ p: 0, item, t })) }, boots, 0);
+  const treads = buy(['power_treads', 360], ['phase_boots', 690]);
+  assert.deepEqual(treads.items.map((i) => i.key), ['power_treads']);
+  assert.ok(!treads.mistakes.some((m) => m.tag === 'LATE_CORE_ITEM'));
+  assert.deepEqual(buy().items.map((i) => i.key), ['power_treads'], 'no boots at all: one missing pair, not two');
+  assert.ok(buy(['phase_boots', 690]).mistakes.some((m) => m.title.startsWith('Phase Boots came')), 'really late boots still count');
+}
+
 if (process.argv[2]) {
   const real = JSON.parse(fs.readFileSync(process.argv[2]));
   for (let s = 0; s < 10; s++) {

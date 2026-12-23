@@ -10,7 +10,7 @@ import os
 import re
 
 MODEL = "claude-opus-5-5"
-PROMPT_VERSION = 3  # bump when SYSTEM or the fact sheet changes, so training data can be split by version
+PROMPT_VERSION = 4  # bump when SYSTEM or the fact sheet changes, so training data can be split by version
 
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "names.json"), encoding="utf8") as _f:
     NAMES = json.load(_f)  # display names, from scripts/coach-names.mjs
