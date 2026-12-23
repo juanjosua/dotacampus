@@ -30,6 +30,9 @@ assert "Axe" in say(decision="Axe jumped you, so walking back was better.")[0]
 assert "63" in say(situation="You had 63% health.")[0]
 assert "form" in say(rule="Always buy wards.")[0] and "form" in say(rule="If you are low. Go back.")[0]
 assert "do not excuse" in say(decision="This death was unavoidable.")[0]
+assert "is an enemy" in say(decision="Waiting for Lion to arrive was the better choice.")[0] and say(decision="Waiting for Techies to arrive was the better choice.") == []
+assert "tower" in say(situation="You were at 44% health near an enemy tower.")[0]
+assert "over a minute" in say(situation="Lion and Riki were missing for over a minute.")[0]
 # the rule's condition must be true for the moment
 well = json.loads(json.dumps(moment)); well["before"].update(hp="88%", ward_nearby=True, enemies_missing=[], danger_signals=[])
 rule = lambda r: moments.problems(dict(situation="You were at 88% health on the enemy half with Largo close.", decision="Walking back was the better choice.", rule=r), well)

@@ -90,6 +90,13 @@ def problems(answer, moment):
         out.append("there was a ward of the team nearby, so the rule needs another condition")
     if re.search(rf"\b(?:with|near|and|by) {re.escape(before['hero'])}\b", answer["situation"] + " " + answer["decision"]):
         out.append(f'you are {before["hero"]}, so do not name them as someone else')
+    for e in before["enemies_missing"] + before["enemies_seen_near"]:
+        if re.search(rf"\bwait(?:ing|ed)? for {re.escape(e['hero'])} to (?:arrive|join|help|come|reach|support|get)\b", text):
+            out.append(f'{e["hero"]} is an enemy, not someone to wait for')
+    if re.search(r"\btowers?\b", answer["situation"], re.I):
+        out.append("the sheet does not say there was a tower near")
+    if re.search(r"\bover a minute\b", text, re.I) and not all(e["unseen_for"] == "not seen yet" or int(e["unseen_for"].split()[0]) >= 60 for e in before["enemies_missing"]):
+        out.append("not every missing enemy was gone for over a minute")
     if before["ward_nearby"] and re.search(r"\b(no|without)\b[^.]{0,20}\bwards?\b", answer["situation"], re.I):
         out.append("there was a ward of the team nearby")
     if not before["ward_nearby"] and re.search(r"\b(?:you|your team) (?:had|have) (?:a |an )?(?:observer )?wards? ", answer["situation"], re.I):
