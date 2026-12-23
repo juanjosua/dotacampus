@@ -42,6 +42,10 @@ say_weak = lambda v: gaben.problems(dict(good, verdict=v), weak)
 assert "not a strength" in say_weak("Your farming was very strong.")[0] and say_weak("You kept a high last hit count.")
 assert say("Your farming was very strong.") == []
 assert say_weak("Your farming was slow, but you joined fights well.") == [] and say_weak("Work on good farming.") == [] and say_weak("You had good fights and your farming was behind pros.") == []
+# a player who died once has no "two worst deaths" to watch
+once = json.loads(json.dumps(sheet)); once["areas"][1]["rows"] = [{"label": "Deaths", "you": 1}]
+review = dict(good, drills=[dict(good["drills"][0], how="Watch your two worst deaths.")])
+assert "died 1 times" in gaben.problems(review, once)[0] and gaben.problems(review, sheet) == []
 # time on the pro map comes with the pros' own share, and phases without one are left out
 moved = gaben.facts(dict(report, movement={"games": 9, "phases": [{"pct": 70, "pros": 80}, {"pct": 60, "pros": None}, {"pct": 45, "pros": 40}]}), [])
 assert [(m["label"], m["vs_pro"]) for m in moved["time_on_pro_spots"]] == [("0:00 to 10:00", "worse"), ("20:00 to 30:00", "better")]

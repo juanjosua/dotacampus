@@ -51,7 +51,7 @@ DRILLS = {
     "UNUSED_SAVE_ITEM": {"name": "Save-item reflex", "how": "In Demo Hero mode, have a friend or bots jump you 20 times; press your save item within half a second each time.", "minutes": 10, "measure": "Deaths with a save item ready in your next reports."},
     "OFF_PRO_MAP": {"name": "Copy the pro lane", "how": "Open the movement maps for your hero and copy where pros stand in the first 10 minutes for three games.", "minutes": 5, "measure": "% of your first 10 minutes on pro spots."},
 }
-GENERIC_DRILL = {"name": "Replay review", "how": "Watch your two worst deaths in the full replay from 20 seconds before, and write what you would do differently.", "minutes": 15, "measure": "Avoidable deaths next game."}
+GENERIC_DRILL = {"name": "Replay review", "how": "Open the full replay 20 seconds before the fight that went worst for your team, watch it to the end, and write what you would do differently.", "minutes": 15, "measure": "One change written down before your next game."}
 
 SCHEMA = {
     "type": "object",
@@ -256,6 +256,9 @@ def problems(answer, sheet):
         if k not in scores and (k.count("/") == 2 or "KDA" in text):
             out.append(f"the score {k} is not in the fact sheet")
     out += [f"{n} is not in the fact sheet" for n in names_not_in(text, facts_text)]
+    deaths = next((r["you"] for a in sheet["areas"] for r in a["rows"] if r["label"] == "Deaths"), None)
+    if deaths is not None and deaths < 2 and "worst deaths" in text:
+        out.append(f"the drill asks for the worst deaths, but the player died {deaths} times")
     return out + contradictions(answer, sheet)
 
 
