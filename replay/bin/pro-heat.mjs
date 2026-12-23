@@ -21,15 +21,31 @@ for (const f of files) {
   d.players.forEach((p, i) => {
     const npc = (p.hero || '').replace('npc_dota_hero_', '');
     if (!npc) return;
-    const h = heroes[npc] || (heroes[npc] = { games: 0, cells: PHASES.map(() => new Array(GRID * GRID).fill(0)) });
+    const h = heroes[npc] || (heroes[npc] = { games: 0, cells: PHASES.map(() => new Array(GRID * GRID).fill(0)), own: PHASES.map(() => []) });
     h.games += 1;
+    const own = PHASES.map(() => new Map()); // this game's seconds per cell
     d.track[i].forEach((pos, t) => {
       if (!pos) return;
       const phase = PHASES.findIndex(([a, b]) => t >= a * 60 && t < b * 60);
-      h.cells[phase][cellOf(radiantSide(pos, p.team))] += 1;
+      const cell = cellOf(radiantSide(pos, p.team));
+      h.cells[phase][cell] += 1;
+      own[phase].set(cell, (own[phase].get(cell) || 0) + 1);
     });
+    own.forEach((m, phase) => m.size && h.own[phase].push(m));
   });
 }
+
+// What pros score themselves: each game against the map of all the others, middle value per phase (null under 3 games)
+const median = (a) => (a.length >= 3 ? a.sort((x, y) => x - y)[Math.floor(a.length / 2)] : null);
+const ownScore = (cells, games) => {
+  const total = cells.reduce((a, b) => a + b, 0);
+  return median(games.map((m) => {
+    const alive = [...m.values()].reduce((a, b) => a + b, 0);
+    let onPro = 0;
+    for (const [c, n] of m) if (Math.round(((cells[c] - n) / Math.max(1, total - alive)) * 1000) >= 3) onPro += n;
+    return Math.round((onPro / alive) * 100);
+  }));
+};
 
 let written = 0;
 for (const [npc, h] of Object.entries(heroes)) {
@@ -38,7 +54,7 @@ for (const [npc, h] of Object.entries(heroes)) {
     const total = cells.reduce((a, b) => a + b, 0) || 1;
     return cells.map((c) => Math.round((c / total) * 1000));
   });
-  fs.writeFileSync(path.join(outDir, `${npc}.json`), JSON.stringify({ games: h.games, phases }));
+  fs.writeFileSync(path.join(outDir, `${npc}.json`), JSON.stringify({ games: h.games, pros: h.cells.map((cells, i) => ownScore(cells, h.own[i])), phases }));
   written += 1;
 }
 console.log('heroes', written, 'from', files.length, 'dossiers');

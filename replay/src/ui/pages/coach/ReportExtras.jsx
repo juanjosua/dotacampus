@@ -153,12 +153,12 @@ export const DeathClips = ({ report }) => {
 };
 
 // Pro heat map of one phase with the player's positions (every 10 s) on top, both seen from Radiant
-const HeatMap = ({ cells, samples, label, pct }) => {
+const HeatMap = ({ cells, samples, label, pct, pros }) => {
   const G = 32; const cell = MAP.size / G;
   const max = Math.max(1, ...cells);
   return (
     <div className="card">
-      <strong>{label}</strong> {pct !== null && <span className="muted">· {pct}% of your time on pro spots</span>}
+      <strong>{label}</strong> {pct !== null && <span className="muted">· {pct}% of your time on pro spots{pros != null && ` (pros: ${pros}%)`}</span>}
       <svg viewBox={`0 0 ${MAP.size} ${MAP.size}`} width="100%" style={{ display: 'block', marginTop: 6 }} role="img" aria-label={`Pro positions and yours, ${label}`}>
         <image href={`./images/minimap/${MAP.id}.webp`} x="0" y="0" width={MAP.size} height={MAP.size} opacity="0.6" />
         {cells.map((v, i) => (v >= 3 ? (
@@ -184,11 +184,11 @@ export const MovementSection = ({ report, heat }) => {
       <h2>Your movement against pros</h2>
       <p className="muted">
         Orange: where pros and top-ranked players on this hero spend their time ({report.movement.games} recent games). Dots: where you were, every 10 seconds.
-        Both are shown from Radiant's side.
+        Both are shown from Radiant's side. Pros roam too, so their own share also falls as the game goes on.
       </p>
       <div className="grid">
         {report.movement.phases.map((ph, i) => (ph.samples.length ? (
-          <HeatMap key={labels[i]} label={labels[i]} cells={heat.phases[i]} samples={ph.samples} pct={ph.pct} />
+          <HeatMap key={labels[i]} label={labels[i]} cells={heat.phases[i]} samples={ph.samples} pct={ph.pct} pros={heat.pros?.[i]} />
         ) : null))}
       </div>
     </section>
