@@ -31,7 +31,9 @@ Rules:
 - Use only facts from the sheet. Every number must appear in it. Do not invent heroes, items, spells, places or events, and do not guess what a spell does.
 - situation: 1 or 2 sentences on what you could know at that time: your health, who was near you, and which enemies were missing. Do not mention the death or anything from "after".
 - decision: 2 or 3 sentences. If avoidable is true, say what the better choice was at that moment and base it on the first of danger_signals. If it is false, say this one was hard to avoid and what still helps; do not call it a mistake. Enemies in enemies_missing were hidden: never say you saw them or should have known where they were, only that they were missing. Heroes in allies_near are teammates; all heroes in the enemies lists are enemies.
-- rule: one sentence for the next game that starts with "If", takes one or two of danger_signals as the condition, and then names one concrete action, such as walking back to your tower or waiting for an ally. Name the condition itself, such as "below half health"; never write "danger signals" or "avoidable". No hero names in it unless the rule only works against that hero.
+- rule: one sentence for the next game that starts with "If", takes one or two of danger_signals as the condition, and then names one concrete action. The condition must be true for this moment: write "below half health" only when your health was below 50%, "outnumbered" only when a danger signal says so. If danger_signals is empty, use another true fact from "before".
+  Pick the action that answers that condition. Low health: go back and heal before you fight or farm again. Enemies missing: stay on your own side of the river until they show on the map. No ward: ask for or place a ward before you walk there. Outnumbered: leave towards your tower before the fight starts. An ally a few seconds away: wait until they are next to you. No ally close on the enemy half: go to the lane where a teammate is. An item in unused_save_items: press it as soon as an enemy jumps you.
+  Say it in your own words. Never write "danger signals" or "avoidable". No hero names in it unless the rule only works against that hero.
 - Keep it short. Do not list every hero and health number; keep the ones that mattered."""
 
 
@@ -43,7 +45,8 @@ SAW = re.compile(r"\b(you (?:could |can )?(?:see|saw|seen|spotted|noticed)|(?:is
 BLAME = re.compile(r"\b(mistake|avoidable|should(?: not|n't)? have|better choice|wrong)\b", re.I)
 MIXED_UP = re.compile(r"\bmissing (?:\w+ )?(?:teammates?|allies|ally)\b|\b(?:teammates?|allies) (?:are|were|was|is) missing\b|\bfrom your team(?:'s|\u2019s)? (?:missing|enem)", re.I)
 ALONE = re.compile(r"\b(?:no|without(?: any| an?)?|not have(?: any| an?)?) (?:\w+ )?(?:allies|ally|allied hero(?:es)?|teammates?)\b[^.,;]{0,15}\b(?:near|nearby|close|around|by)\b"
-                   r"|\bno (?:nearby|close) (?:allies|ally|teammates?)\b|\b(?:are|were|being) (?:all )?alone\b", re.I)
+                   r"|\bno (?:nearby|close) (?:allies|ally|teammates?)\b|(?<!not )\balone\b", re.I)
+LOW = re.compile(r"\b(?:below|under|less than) half\b|\blow (?:on )?(?:health|hp)\b|\b(?:health|hp) (?:is|was|being|gets|got) (?:\w+ )?low\b", re.I)
 DEATH = re.compile(r"\b(died|death|killed|dead|dying)\b", re.I)
 
 
@@ -62,7 +65,7 @@ def problems(answer, moment):
                 out.append(f'"{clause.strip()}": {e["hero"]} was missing, nobody could see them')
     if MIXED_UP.search(text):
         out.append("the missing heroes are enemies, not teammates")
-    if any(a["distance"] == "close" for a in before["allies_near"]) and ALONE.search(answer["situation"] + " " + answer["decision"]):
+    if any(a["distance"] == "close" for a in before["allies_near"]) and ALONE.search(text):
         out.append(f'{next(a["hero"] for a in before["allies_near"] if a["distance"] == "close")} was close to you, so you were not alone')
     if re.search(r"danger[ _]signals?\b", text, re.I):
         out.append('name the danger itself instead of writing "danger signals"')
@@ -75,6 +78,18 @@ def problems(answer, moment):
         out.append("this death was avoidable, so do not excuse it")
     if not re.match(r"If\b[^.]{10,}[,:][^.]{8,}\.?$", answer["rule"].strip()):
         out.append('the rule must be one sentence of the form "If ..., ..."')
+    # the rule (and any "your low health") must describe this moment, or it teaches the wrong sign
+    rule, signals = answer["rule"], " ".join(before["danger_signals"])
+    if int(before["hp"].rstrip("%")) >= 50 and (LOW.search(rule) or any(LOW.search(c) and re.search(r"\byou(?:r|'re)?\b", c, re.I) for c in re.split(r"[.,;]", answer["situation"] + ". " + answer["decision"]))):
+        out.append(f'your health was {before["hp"]}, so do not call it low or below half; use another condition')
+    if re.search(r"\boutnumbered\b", rule, re.I) and "outnumbered" not in signals:
+        out.append("you were not outnumbered, so the rule needs another condition")
+    if re.search(r"\bmissing\b", rule, re.I) and not before["enemies_missing"]:
+        out.append("no enemy was missing, so the rule needs another condition")
+    if before["ward_nearby"] and re.search(r"\b(?:no|without)\b[^.,]{0,20}\bwards?\b", rule, re.I):
+        out.append("there was a ward of the team nearby, so the rule needs another condition")
+    if re.search(rf"\b(?:with|near|and|by) {re.escape(before['hero'])}\b", answer["situation"] + " " + answer["decision"]):
+        out.append(f'you are {before["hero"]}, so do not name them as someone else')
     if before["ward_nearby"] and re.search(r"\b(no|without)\b[^.]{0,20}\bwards?\b", answer["situation"], re.I):
         out.append("there was a ward of the team nearby")
     if not before["ward_nearby"] and re.search(r"\b(?:you|your team) (?:had|have) (?:a |an )?(?:observer )?wards? ", answer["situation"], re.I):

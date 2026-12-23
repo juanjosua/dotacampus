@@ -30,6 +30,15 @@ assert "Axe" in say(decision="Axe jumped you, so walking back was better.")[0]
 assert "63" in say(situation="You had 63% health.")[0]
 assert "form" in say(rule="Always buy wards.")[0] and "form" in say(rule="If you are low. Go back.")[0]
 assert "do not excuse" in say(decision="This death was unavoidable.")[0]
+# the rule's condition must be true for the moment
+well = json.loads(json.dumps(moment)); well["before"].update(hp="88%", ward_nearby=True, enemies_missing=[], danger_signals=[])
+rule = lambda r: moments.problems(dict(situation="You were at 88% health on the enemy half with Largo close.", decision="Walking back was the better choice.", rule=r), well)
+assert "88%" in rule("If you are below half health, walk back and heal.")[0] and say(rule="If you are below half health, walk back and heal.") == []
+assert "outnumbered" in rule("If you are outnumbered, leave towards your tower.")[0]
+assert "no enemy was missing" in rule("If two enemies are missing, stay on your side of the river.")[0]
+assert "ward" in rule("If there is no ward nearby, place one before you walk there.")[0]
+assert rule("If you stand on the enemy half, keep your way back open.") == []
+assert "you are Sven" in say(situation="You were at 44% health with Sven.")[0]
 fair = json.loads(json.dumps(moment)); fair["judged"]["avoidable"] = False
 assert moments.problems(good, fair) and moments.problems(dict(good, decision="This one was hard to avoid. Keep your save item ready."), fair) == []
 assert moments.problems(dict(good, decision="This was not a mistake. Keep your save item ready."), fair) == []
