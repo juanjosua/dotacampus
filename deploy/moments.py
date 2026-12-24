@@ -97,6 +97,16 @@ def problems(answer, moment):
             out.append(f'{e["hero"]} is an enemy, not someone to wait for')
         if re.search(rf"{re.escape(e['hero'])}[^.,;]*\b(?:to|can|could) (?:help|support|assist)\b", text):
             out.append(f'{e["hero"]} is an enemy and would not help you')
+    seen = before["allies_near"] + before["enemies_seen_near"]
+    for clause in re.split(r"[.,;]|\band\b", answer["situation"] + ". " + answer["decision"]):
+        named = [h for h in seen if h["hero"] in clause]
+        if named and LOW.search(clause) and not re.search(r"\byou(?:r|'re)?\b[^.,;]*\b(?:health|hp)\b", clause, re.I) and all(int(h["hp"].rstrip("%")) >= 50 for h in named):
+            out.append(f'{named[0]["hero"]} had {named[0]["hp"]} health, which is not low')
+    if len(before["enemies_seen_near"]) <= len(before["allies_near"]) + 1 and re.search(r"(?<!not )\boutnumbered\b", answer["situation"] + " " + answer["decision"], re.I):
+        out.append(f'you were not outnumbered: {len(before["enemies_seen_near"])} enemies against {len(before["allies_near"]) + 1} of your team')
+    side = {"enemy half": r"(?<!not )\bon your (?:own |team(?:'s|\u2019s) )?(?:side|half)\b", "own half": r"(?<!not )\bon the enem(?:y|y's|ies') (?:side|half)\b"}.get(before["place"])
+    if side and re.search(side, answer["situation"], re.I):
+        out.append(f'you were on the {before["place"]} of the map, not on the other side of the river')
     if re.search(r"\btowers?\b", answer["situation"], re.I):
         out.append("the sheet does not say there was a tower near")
     if re.search(r"\bover a minute\b", text, re.I) and not all(e["unseen_for"] == "not seen yet" or int(e["unseen_for"].split()[0]) >= 60 for e in before["enemies_missing"]):

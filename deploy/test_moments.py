@@ -45,6 +45,12 @@ assert "you are Sven" in say(situation="You were at 44% health with Sven.")[0]
 assert "88%" in moments.problems(dict(good, situation="Largo was close.", decision="With one enemy and low health, walking back was better.", rule="If you stand there, walk back to your tower."), well)[0]
 assert moments.problems(dict(good, situation="Largo was close at low health.", decision="Walking back was better.", rule="If you stand there, walk back to your tower."), well) == []
 assert "would not help" in say(decision="With Largo close but too weak to help, walking back was better.")[0]
+assert "Techies had 64%" in say(situation="Techies was close but low on health.")[0]
+assert say(situation="Largo was close but low on health.") == [] and say(situation="You were near Techies with low health.") == []
+assert "not outnumbered" in say(decision="You were outnumbered, so walking back was better.")[0]
+assert "enemy half" in say(situation="You were on your team's side of the river at 44% health.")[0]
+home = json.loads(json.dumps(moment)); home["before"]["place"] = "own half"
+assert "own half" in moments.problems(dict(good, situation="You were at 44% health on the enemy side.", rule="If you are below half health, walk back to your tower."), home)[0]
 fair = json.loads(json.dumps(moment)); fair["judged"]["avoidable"] = False
 assert moments.problems(good, fair) and moments.problems(dict(good, decision="This one was hard to avoid. Keep your save item ready."), fair) == []
 assert moments.problems(dict(good, decision="This was not a mistake. Keep your save item ready."), fair) == []
