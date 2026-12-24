@@ -51,6 +51,10 @@ assert "not outnumbered" in say(decision="You were outnumbered, so walking back 
 assert "enemy half" in say(situation="You were on your team's side of the river at 44% health.")[0]
 home = json.loads(json.dumps(moment)); home["before"]["place"] = "own half"
 assert "own half" in moments.problems(dict(good, situation="You were at 44% health on the enemy side.", rule="If you are below half health, walk back to your tower."), home)[0]
+assert "own half" in moments.problems(dict(good, situation="You were at 44% health near your enemies' side of the map.", rule="If you are below half health, walk back to your tower."), home)[0]
+assert "an enemy was missing" in say(rule="If no enemies are missing and you have low health, walk back and heal.")[0]
+lone = json.loads(json.dumps(well)); lone["before"]["allies_near"] = []
+assert "no ally was near" in moments.problems(dict(situation="You were at 88% health on the enemy half.", decision="Walking back was the better choice.", rule="If you see one ally nearby, wait for more allies first."), lone)[0]
 fair = json.loads(json.dumps(moment)); fair["judged"]["avoidable"] = False
 assert moments.problems(good, fair) and moments.problems(dict(good, decision="This one was hard to avoid. Keep your save item ready."), fair) == []
 assert moments.problems(dict(good, decision="This was not a mistake. Keep your save item ready."), fair) == []

@@ -89,6 +89,10 @@ def problems(answer, moment):
         out.append("you were not outnumbered, so the rule needs another condition")
     if re.search(r"\bmissing\b", rule, re.I) and not before["enemies_missing"]:
         out.append("no enemy was missing, so the rule needs another condition")
+    if re.search(r"\bno (?:enem(?:y|ies)|heroes) (?:is|are) missing\b", rule, re.I) and before["enemies_missing"]:
+        out.append("an enemy was missing, so the rule needs another condition")
+    if not before["allies_near"] and re.search(r"^If you (?:see|have|are with|stand with) (?:one|two|an|a|your|only one|only an) (?:ally|allies|teammates?)\b", rule.strip(), re.I):
+        out.append("no ally was near you, so the rule needs another condition")
     if before["ward_nearby"] and re.search(r"\b(?:no|without)\b[^.,]{0,20}\bwards?\b", rule, re.I):
         out.append("there was a ward of the team nearby, so the rule needs another condition")
     if re.search(rf"\b(?:with|near|and|by) {re.escape(before['hero'])}\b", answer["situation"] + " " + answer["decision"]):
@@ -105,7 +109,7 @@ def problems(answer, moment):
             out.append(f'{named[0]["hero"]} had {named[0]["hp"]} health, which is not low')
     if len(before["enemies_seen_near"]) <= len(before["allies_near"]) + 1 and re.search(r"(?<!not )\boutnumbered\b", answer["situation"] + " " + answer["decision"], re.I):
         out.append(f'you were not outnumbered: {len(before["enemies_seen_near"])} enemies against {len(before["allies_near"]) + 1} of your team')
-    side = {"enemy half": r"(?<!not )\bon your (?:own |team(?:'s|\u2019s) )?(?:side|half)\b", "own half": r"(?<!not )\bon the enem(?:y|y's|ies') (?:side|half)\b"}.get(before["place"])
+    side = {"enemy half": r"(?<!not )\bon your (?:own |team(?:'s|\u2019s) )?(?:side|half)\b", "own half": r"(?<!not )\b(?:on|in|near) (?:the|your) enem(?:y|y's|ies'|ies’|y’s) (?:side|half)\b"}.get(before["place"])
     if side and re.search(side, answer["situation"], re.I):
         out.append(f'you were on the {before["place"]} of the map, not on the other side of the river')
     if re.search(r"\btowers?\b", answer["situation"], re.I):
