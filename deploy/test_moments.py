@@ -55,6 +55,10 @@ assert "own half" in moments.problems(dict(good, situation="You were at 44% heal
 assert "an enemy was missing" in say(rule="If no enemies are missing and you have low health, walk back and heal.")[0]
 lone = json.loads(json.dumps(well)); lone["before"]["allies_near"] = []
 assert "no ally was near" in moments.problems(dict(situation="You were at 88% health on the enemy half.", decision="Walking back was the better choice.", rule="If you see one ally nearby, wait for more allies first."), lone)[0]
+assert "show up" in rule("If you see enemies near you, stay on your side of the river until they show up on the map.")[0]
+assert say(rule="If an enemy is missing, stay on your side of the river until they show up on the map.") == []
+assert "own half" in moments.problems(dict(good, situation="You were at 44% health.", rule="If you are on the enemy half, walk back to your tower."), home)[0]
+assert "few seconds away" in rule("If an ally is a few seconds away, wait until they are next to you.")[0]
 fair = json.loads(json.dumps(moment)); fair["judged"]["avoidable"] = False
 assert moments.problems(good, fair) and moments.problems(dict(good, decision="This one was hard to avoid. Keep your save item ready."), fair) == []
 assert moments.problems(dict(good, decision="This was not a mistake. Keep your save item ready."), fair) == []

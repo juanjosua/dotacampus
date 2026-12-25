@@ -93,6 +93,13 @@ def problems(answer, moment):
         out.append("an enemy was missing, so the rule needs another condition")
     if not before["allies_near"] and re.search(r"^If you (?:see|have|are with|stand with) (?:one|two|an|a|your|only one|only an) (?:ally|allies|teammates?)\b", rule.strip(), re.I):
         out.append("no ally was near you, so the rule needs another condition")
+    if not before["enemies_missing"] and re.search(r"\b(?:until|unless)\b[^.,]*\b(?:they|enem\w+|heroes|whereabouts|locations?)\b[^.,]*\b(?:show|appear|reappear|visible|known|clear|on the map|located|seen)", rule, re.I):
+        out.append("no enemy was missing, so do not wait for enemies to show up; use another action")
+    condition = rule.split(",")[0]
+    if before["place"] == "own half" and re.search(r"\bon the enemy(?:'s)? (?:half|side)\b", condition, re.I):
+        out.append("you were on your own half, so the rule needs another condition")
+    if re.search(r"\b(?:ally|teammate)\b[^,]*\ba few seconds away", condition, re.I) and all(a["distance"] == "close" for a in before["allies_near"]):
+        out.append("no ally was a few seconds away, so the rule needs another condition")
     if before["ward_nearby"] and re.search(r"\b(?:no|without)\b[^.,]{0,20}\bwards?\b", rule, re.I):
         out.append("there was a ward of the team nearby, so the rule needs another condition")
     if re.search(rf"\b(?:with|near|and|by) {re.escape(before['hero'])}\b", answer["situation"] + " " + answer["decision"]):
