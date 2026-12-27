@@ -84,6 +84,8 @@ export default function analyze(dossier, bench, slot, heat = null) {
   const { rank, role } = roleOf(dossier, slot);
   const pro = benchFor(bench, me.hero, role);
   const lastMin = dossier.minutes.length - 1;
+  const final = dossier.final || dossier.minutes[lastMin]; // older dossiers stop at the last full minute
+  const end = (field) => final[slot][F[field]];
   const mates = dossier.players.map((p, i) => i).filter((i) => i !== slot && dossier.players[i].team === me.team);
   const enemies = dossier.players.map((p, i) => i).filter((i) => dossier.players[i].team !== me.team);
   const won = dossier.winner ? dossier.winner === me.team : null;
@@ -220,9 +222,9 @@ export default function analyze(dossier, bench, slot, heat = null) {
     - 8 * deaths.filter((d) => d.avoidable).length));
 
   // ---- Fighting
-  const teamKills = dossier.minutes[lastMin].reduce((s, row, i) => (
+  const teamKills = final.reduce((s, row, i) => (
     dossier.players[i].team === me.team ? s + row[F.k] : s), 0);
-  const kp = teamKills ? (at(lastMin, 'k') + at(lastMin, 'a')) / teamKills : 0;
+  const kp = teamKills ? (end('k') + end('a')) / teamKills : 0;
   const proKp = role === 'core' ? 0.6 : 0.65;
   if (dossier.duration > 15 * 60 && teamKills >= 8 && kp < 0.4) {
     mistakes.push({
@@ -323,7 +325,7 @@ export default function analyze(dossier, bench, slot, heat = null) {
     {
       key: 'fight', label: 'Fighting', score: ratioScore(kp / proKp), weight: 2,
       rows: [compareRow('Kill participation', Math.round(kp * 100), Math.round(proKp * 100), '%'),
-        compareRow('Kills / assists', `${at(lastMin, 'k')} / ${at(lastMin, 'a')}`, null)],
+        compareRow('Kills / assists', `${end('k')} / ${end('a')}`, null)],
     },
   ];
   if (itemScore !== null) {
@@ -355,7 +357,7 @@ export default function analyze(dossier, bench, slot, heat = null) {
   const story = [];
   story.push(`Laning (0–${m10}:00): ${plural(at(m10, 'lh'), 'last hit')} and level ${at(m10, 'lvl')} on ${heroLabel(hero)}; ${leadText(m10)}.`);
   if (lastMin >= 20) story.push(`Mid game (10–20:00): you reached ${at(20, 'gold')} gold earned, with ${plural(at(20, 'k'), 'kill')} and ${plural(at(20, 'd'), 'death')}; ${leadText(20)}.`);
-  if (lastMin > 20) story.push(`Late game (20:00–${clock(dossier.duration)}): you ended ${at(lastMin, 'k')}/${at(lastMin, 'd')}/${at(lastMin, 'a')} and ${won === null ? 'the result is unknown' : won ? 'your team won' : 'your team lost'}.`);
+  if (lastMin > 20) story.push(`Late game (20:00–${clock(dossier.duration)}): you ended ${end('k')}/${end('d')}/${end('a')} and ${won === null ? 'the result is unknown' : won ? 'your team won' : 'your team lost'}.`);
 
   // ---- Win chance per minute (pro model: leads, buildings, Aegis) and the swings that decided it
   let win = null;

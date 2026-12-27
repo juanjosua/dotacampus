@@ -26,7 +26,7 @@ export default function extract(buffer, { onProgress } = {}) {
   const players = replay.players.filter((p) => p.isPlayer).sort((a, b) => a.slot - b.slot);
   const slotByHero = new Map();
   const out = {
-    v: 3,
+    v: 4,
     players: players.map((p) => ({
       slot: p.slot,
       name: p.name,
@@ -37,6 +37,7 @@ export default function extract(buffer, { onProgress } = {}) {
     track: players.map(() => []), // per second from the horn: [x, y, hp %] or null while dead
     seen: players.map(() => []), // seconds the hero came into and went out of the enemy team's sight, in turn
     minutes: [],
+    final: [],
     deaths: [],
     wards: [],
     items: [],
@@ -55,7 +56,11 @@ export default function extract(buffer, { onProgress } = {}) {
 
   const seenItems = new Set();
   const liveWards = new Map();
-  const wasDead = players.map(() => false);
+  const counted = players.map((p) => p.deaths);
+  const minuteRow = (p) => [
+    p.networth, p.totalEarnedGold, p.totalEarnedXP, p.lastHits, p.denies,
+    p.kills, p.deaths, p.assists, p.hero?.level ?? 0,
+  ];
   let lastSecond = null;
   const step = Math.max(1, Math.round(replay.ticksPerSecond / 2));
 
@@ -79,21 +84,20 @@ export default function extract(buffer, { onProgress } = {}) {
         const visible = !dead && seesUnit(enemyData[i], hero.entity.index);
         if (visible !== (out.seen[i].length % 2 === 1)) out.seen[i].push(second);
       }
-      if (dead && !wasDead[i]) {
+      // The scoreboard decides what a death is: Aegis and Reincarnation are none, a death bought back within the second is one
+      if (p.deaths > counted[i]) {
+        const [x, y] = (!dead && out.track[i][second - 1]) || [round(hero.position.x), round(hero.position.y)];
         // items still in the bag and how long until each was ready (seconds): was a save item left unused?
         const inv = hero.inventoryHandles.map((h) => replay.items.get(h)).filter(Boolean)
           .map((it) => [it.refname.replace('item_', ''), Math.max(0, Math.round(it.cooldown.remaining || 0))]);
-        out.deaths.push({ t: second, p: i, x: round(hero.position.x), y: round(hero.position.y), inv });
+        out.deaths.push({ t: second, p: i, x, y, inv });
       }
-      wasDead[i] = dead;
+      counted[i] = p.deaths;
     });
 
     // Sampling can step over the exact :00 second, so take the first sample of each new minute
     if (second >= 0 && out.minutes.length <= Math.floor(second / 60)) {
-      out.minutes[Math.floor(second / 60)] = players.map((p) => [
-        p.networth, p.totalEarnedGold, p.totalEarnedXP, p.lastHits, p.denies,
-        p.kills, p.deaths, p.assists, p.hero?.level ?? 0,
-      ]);
+      out.minutes[Math.floor(second / 60)] = players.map(minuteRow);
     }
 
     // An item is "bought" the first second its handle shows up in a hero's slots
@@ -156,6 +160,7 @@ export default function extract(buffer, { onProgress } = {}) {
     if (onProgress && second % 30 === 0) onProgress(replay.tick / replay.lastTick);
   }
 
+  out.final = players.map(minuteRow); // the scoreboard at the end; `minutes` stops at the last full minute
   const info = replay.parser.summary?.gameInfo?.dota;
   out.matchId = info?.matchId ? String(info.matchId) : null;
   out.winner = info?.gameWinner === TEAM_RADIANT ? 'radiant' : info?.gameWinner ? 'dire' : null;

@@ -287,10 +287,11 @@ const ReportPage = () => {
   useAsyncEffect(async () => {
     const cached = localStorage.getItem(DOSSIER_KEY(id));
     const old = cached && JSON.parse(cached);
-    if (old && old.v >= 2) { setDossier(old); return undefined; } // older dossiers lack buildings and HP: extract again
+    if (old && old.v >= 4) { setDossier(old); return undefined; } // older dossiers count Aegis deaths and miss the final score: extract again
     const match = /^\d+$/.test(id)
       ? await db.models.Match.query.get({ matchID: +id })
       : await db.models.Match.query.get({ uuid: id });
+    if (!match && old?.v >= 2) { setDossier(old); return undefined; } // the replay is gone, so the old one has to do
     if (!match) { setError('This match is not in your browser yet. Add it from the replay page first.'); return undefined; }
     const buffer = await match.replay.blob.arrayBuffer();
     const worker = new Worker();

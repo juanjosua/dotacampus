@@ -21,6 +21,11 @@ assert.equal(r.player.role, 'core');
 assert.ok(r.mistakes.some((m) => m.tag === 'CS_BEHIND'));
 assert.equal(r.mistakes.find((m) => m.tag === 'CS_BEHIND').detail.startsWith('Pros on '), r.benchmark.source === 'hero', 'role numbers are not called this hero\'s');
 assert.ok(r.deaths[0].avoidable);
+{
+  const final = minutes[11].map((x, i) => (i === 0 ? [...x.slice(0, 5), 7, 1, 9, 5] : x));
+  const fight = analyze({ ...dossier, final }, bench, 0).areas.find((x) => x.key === 'fight');
+  assert.equal(fight.rows[1].you, '7 / 9', 'kills of the last, unfinished minute count');
+}
 assert.ok(r.mistakes.some((m) => m.tag === 'MISSED_DETECTION'), 'riki on enemy team, no detection');
 assert.ok(r.grade.score >= 0 && r.grade.score <= 100);
 assert.equal(r.clips.length, 1); assert.equal(r.clips[0].frames.length, 23);
