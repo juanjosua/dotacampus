@@ -35,8 +35,8 @@ const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 export const clock = (t) => `${t < 0 ? '-' : ''}${Math.floor(Math.abs(t) / 60)}:${String(Math.abs(t) % 60).padStart(2, '0')}`;
 
 export const RULES = {
-  DEATH_NO_VISION: 'Before you walk past the river, check the minimap for a ward of yours there. No ward, no walk.',
-  DEATH_ALONE: 'In the first 20 minutes, never stand in the enemy half without a teammate in sight.',
+  DEATH_NO_VISION: 'Before you walk away from your towers, check the minimap for a ward of yours where you are going. No ward, no walk.',
+  DEATH_ALONE: 'Never go where no teammate can reach you while enemy heroes are missing from the minimap.',
   CS_BEHIND: 'For the first 10 minutes, say every last hit out loud and aim for 6 per minute.',
   XP_BEHIND: 'Stay in range of dying enemy creeps for XP even when you cannot last hit them.',
   LATE_CORE_ITEM: 'Plan your next core item at the fountain and farm the closest safe wave until you have it.',
@@ -114,8 +114,8 @@ export default function analyze(dossier, bench, slot, heat = null) {
   if (role === 'core' && lhRatio !== null && lhRatio < 0.7) {
     mistakes.push({
       tag: 'CS_BEHIND', t: m10 * 60, severity: lhRatio < 0.5 ? 3 : 2,
-      title: `Only ${farmRows[0].you} last hits at ${m10}:00`,
-      detail: `Pros on ${heroLabel(hero)} have ${farmRows[0].pro} by then. Missing last hits in lane slows every item after.`,
+      title: `Only ${plural(farmRows[0].you, 'last hit')} at ${m10}:00`,
+      detail: `Pros ${pro.source === 'hero' ? `on ${heroLabel(hero)}` : 'in this role'} have ${farmRows[0].pro} by then. Missing last hits in lane slows every item after.`,
       fix: 'Watch the creep health bars instead of the enemy hero, and walk to the wave before it reaches your tower.',
     });
   }
@@ -190,7 +190,7 @@ export default function analyze(dossier, bench, slot, heat = null) {
         ? 'When more enemies than allies are around you and your HP drops, walk out before the fight is decided.'
         : tag === 'DEATH_NO_VISION'
         ? 'Only farm or walk where your team has a ward, or where you can see the enemy heroes on the minimap.'
-        : 'Move with a teammate or stay on your side of the river until you know where the enemy heroes are.',
+        : 'Move with a teammate or stay near your towers until you know where the enemy heroes are.',
     });
   }
   // Deaths that were not avoidable but still had a save item ready
@@ -293,7 +293,7 @@ export default function analyze(dossier, bench, slot, heat = null) {
   if (role === 'support' && obsPer10 < 1.5) {
     mistakes.push({
       tag: 'FEW_WARDS', t: lastMin * 60, severity: 2,
-      title: `${myObs.length} observer wards in ${Math.round(minutesPlayed)} minutes`,
+      title: `${plural(myObs.length, 'observer ward')} in ${Math.round(minutesPlayed)} minutes`,
       detail: `Pro supports place about ${proObsPer10} per 10 minutes; you placed ${obsPer10.toFixed(1)}.`,
       fix: 'Buy wards on every restock and put them where your cores farm next.',
     });
@@ -353,7 +353,7 @@ export default function analyze(dossier, bench, slot, heat = null) {
     return Math.abs(l) < 1000 ? 'the game was even' : `your team was ${l > 0 ? 'ahead' : 'behind'} by ${Math.abs(Math.round(l / 100) * 100)} net worth`;
   };
   const story = [];
-  story.push(`Laning (0–${m10}:00): ${at(m10, 'lh')} last hits and level ${at(m10, 'lvl')} on ${heroLabel(hero)}; ${leadText(m10)}.`);
+  story.push(`Laning (0–${m10}:00): ${plural(at(m10, 'lh'), 'last hit')} and level ${at(m10, 'lvl')} on ${heroLabel(hero)}; ${leadText(m10)}.`);
   if (lastMin >= 20) story.push(`Mid game (10–20:00): you reached ${at(20, 'gold')} gold earned, with ${plural(at(20, 'k'), 'kill')} and ${plural(at(20, 'd'), 'death')}; ${leadText(20)}.`);
   if (lastMin > 20) story.push(`Late game (20:00–${clock(dossier.duration)}): you ended ${at(lastMin, 'k')}/${at(lastMin, 'd')}/${at(lastMin, 'a')} and ${won === null ? 'the result is unknown' : won ? 'your team won' : 'your team lost'}.`);
 

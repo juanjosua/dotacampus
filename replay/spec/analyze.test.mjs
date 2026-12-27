@@ -19,6 +19,7 @@ const dossier = { players, minutes, track, duration: 700, winner: 'dire', items:
 const r = analyze(dossier, bench, 0);
 assert.equal(r.player.role, 'core');
 assert.ok(r.mistakes.some((m) => m.tag === 'CS_BEHIND'));
+assert.equal(r.mistakes.find((m) => m.tag === 'CS_BEHIND').detail.startsWith('Pros on '), r.benchmark.source === 'hero', 'role numbers are not called this hero\'s');
 assert.ok(r.deaths[0].avoidable);
 assert.ok(r.mistakes.some((m) => m.tag === 'MISSED_DETECTION'), 'riki on enemy team, no detection');
 assert.ok(r.grade.score >= 0 && r.grade.score <= 100);
