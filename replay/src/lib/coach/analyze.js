@@ -24,6 +24,9 @@ const DETECTION = new Set(['dust', 'ward_sentry', 'ward_dispenser', 'gem', 'necr
 // A player buys one of these, so the others are no missing or late items
 const FIRST_BOOTS = new Set(['phase_boots', 'power_treads', 'arcane_boots', 'tranquil_boots']);
 
+// Used up the moment they are bought, so they may never show in the inventory: not seen does not mean not bought
+const CONSUMED = new Set(['aghanims_shard', 'ultimate_scepter_2', 'moon_shard']);
+
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : word.endsWith('o') ? 'es' : 's'}`;
 const itemLabel = (key) => itemsByName[key]?.dname || key.replace(/_/g, ' ');
 const npcId = (hero) => (hero || '').replace('npc_dota_hero_', '');
@@ -246,7 +249,12 @@ export default function analyze(dossier, bench, slot, heat = null) {
   // Of the pros' boots only the pair the player bought first counts; without any, the pair pros get first
   const bootsRow = allRows.filter((r) => FIRST_BOOTS.has(r.key))
     .sort((a, b) => (a.t ?? Infinity) - (b.t ?? Infinity) || a.proMin - b.proMin)[0];
-  const itemRows = allRows.filter((r) => !FIRST_BOOTS.has(r.key) || r === bootsRow);
+  // A part bought together with the rest of its item never shows on its own
+  const had = new Set();
+  const addItem = (key) => { if (!had.has(key)) { had.add(key); (itemsByName[key]?.components || []).forEach(addItem); } };
+  [...firstBuy.keys()].forEach(addItem);
+  const itemRows = allRows.filter((r) => (r.t !== null || !(CONSUMED.has(r.key) || had.has(r.key)))
+    && (!FIRST_BOOTS.has(r.key) || r === bootsRow));
   const bought = itemRows.filter((r) => r.t !== null);
   for (const r of bought.filter((x) => x.late > 5).slice(0, 3)) {
     mistakes.push({
@@ -274,11 +282,10 @@ export default function analyze(dossier, bench, slot, heat = null) {
 
   // Items pros on this hero nearly always buy against this lineup, which the player never bought
   if (bench.items_model) {
-    const mine = new Set(dossier.items.filter((i) => i.p === slot).map((i) => i.item));
     const detectionCovered = missed.length > 0 || teamBought.some((i) => DETECTION.has(i.item));
     const ids = (side) => dossier.players.filter((p, i) => i !== slot && (p.team === me.team) === side).map((p) => npcId(p.hero));
     for (const s of suggestItems(bench.items_model, npcId(me.hero), ids(false), ids(true), dossier.duration / 60)) {
-      if (s.p < 0.6 || mine.has(s.key) || (DETECTION.has(s.key) && detectionCovered)) continue;
+      if (s.p < 0.6 || had.has(s.key) || (DETECTION.has(s.key) && detectionCovered)) continue;
       const pct = Math.round(s.p * 100);
       const why = s.because.length ? `; ${s.because.map(heroLabel).join(' and ')} make it more likely` : '';
       missed.push({ key: s.key, pct, reason: `Pros on ${heroLabel(npcId(me.hero))} buy it in about ${pct}% of games against this lineup${why}.` });
