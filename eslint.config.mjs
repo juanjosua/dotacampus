@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Built output and the separate replay app
+    "site/**",
+    "public/**",
+    "replay/**",
   ]),
 ]);
 
