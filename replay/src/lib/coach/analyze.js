@@ -24,6 +24,13 @@ const DETECTION = new Set(['dust', 'ward_sentry', 'ward_dispenser', 'gem', 'necr
 // A player buys one of these, so the others are no missing or late items
 const FIRST_BOOTS = new Set(['phase_boots', 'power_treads', 'arcane_boots', 'tranquil_boots']);
 
+// Medians of 5,140 tournament player-games on 7.42 (bin/pro-reports.mjs): deaths and observers per 10 minutes, avoidable deaths,
+// % of alive time in danger, share of the team's kills
+const PRO = {
+  core: { deaths: 1.1, avoidable: 1, danger: 8, kp: 0.6 },
+  support: { deaths: 1.9, avoidable: 2, danger: 12, kp: 0.65, obs: 2.1 },
+};
+
 // Used up the moment they are bought, so they may never show in the inventory: not seen does not mean not bought
 const CONSUMED = new Set(['aghanims_shard', 'ultimate_scepter_2', 'moon_shard']);
 
@@ -221,14 +228,14 @@ export default function analyze(dossier, bench, slot, heat = null) {
   }
   const minutesPlayed = Math.max(1, dossier.duration / 60);
   const deathsPer10 = (deaths.length / minutesPlayed) * 10;
-  const survivalScore = clamp(Math.round(100 - 30 * Math.max(0, deathsPer10 - 0.8)
+  const survivalScore = clamp(Math.round(100 - 30 * Math.max(0, deathsPer10 - PRO[role].deaths)
     - 8 * deaths.filter((d) => d.avoidable).length));
 
   // ---- Fighting
   const teamKills = final.reduce((s, row, i) => (
     dossier.players[i].team === me.team ? s + row[F.k] : s), 0);
   const kp = teamKills ? (end('k') + end('a')) / teamKills : 0;
-  const proKp = role === 'core' ? 0.6 : 0.65;
+  const proKp = PRO[role].kp;
   if (dossier.duration > 15 * 60 && teamKills >= 8 && kp < 0.4) {
     mistakes.push({
       tag: 'LOW_KP', t: lastMin * 60, severity: 2,
@@ -297,9 +304,8 @@ export default function analyze(dossier, bench, slot, heat = null) {
   const myObs = dossier.wards.filter((w) => w.p === slot && w.kind === 'obs');
   const mySen = dossier.wards.filter((w) => w.p === slot && w.kind === 'sen');
   const obsPer10 = (myObs.length / minutesPlayed) * 10;
-  // Measured on 7.42 pro games: a support places about 3 observers per 10 minutes
-  const proObsPer10 = 3;
-  if (role === 'support' && obsPer10 < 1.5) {
+  const proObsPer10 = PRO.support.obs;
+  if (role === 'support' && obsPer10 < 1) { // 9 of 10 pro supports place more
     mistakes.push({
       tag: 'FEW_WARDS', t: lastMin * 60, severity: 2,
       title: `${plural(myObs.length, 'observer ward')} in ${Math.round(minutesPlayed)} minutes`,
@@ -325,9 +331,9 @@ export default function analyze(dossier, bench, slot, heat = null) {
     { key: 'xp', label: 'Experience', score: ratioScore(avgRatio(xpRows)), rows: xpRows, weight: 2 },
     {
       key: 'survival', label: 'Survival', score: survivalScore, weight: 3,
-      rows: [compareRow('Deaths', deaths.length, null), compareRow('Avoidable deaths', deaths.filter((d) => d.avoidable).length, 0),
-        compareRow('Deaths per 10 min', +deathsPer10.toFixed(1), 0.8),
-        ...(danger !== null ? [compareRow('Time in danger', danger, 10, '%')] : [])],
+      rows: [compareRow('Deaths', deaths.length, null), compareRow('Avoidable deaths', deaths.filter((d) => d.avoidable).length, PRO[role].avoidable),
+        compareRow('Deaths per 10 min', +deathsPer10.toFixed(1), PRO[role].deaths),
+        ...(danger !== null ? [compareRow('Time in danger', danger, PRO[role].danger, '%')] : [])],
     },
     {
       key: 'fight', label: 'Fighting', score: ratioScore(kp / proKp), weight: 2,
