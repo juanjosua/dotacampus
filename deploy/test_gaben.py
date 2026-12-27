@@ -1,5 +1,3 @@
-late_game = {**report, "items": [{"key": "blink", "t": None, "proMin": 13}, {"key": "sheepstick", "t": None, "proMin": 40}]}
-assert [x["item"] for x in gaben.facts(late_game, [])["items"]] == ["Blink Dagger"], "a 29-minute game has no missing 40-minute item"
 """Self-check for Gaben's number check and fallbacks: python deploy/test_gaben.py (no API calls)."""
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -44,6 +42,8 @@ say_weak = lambda v: gaben.problems(dict(good, verdict=v), weak)
 assert "not a strength" in say_weak("Your farming was very strong.")[0] and say_weak("You kept a high last hit count.")
 assert say("Your farming was very strong.") == []
 assert say_weak("Your farming was slow, but you joined fights well.") == [] and say_weak("Work on good farming.") == [] and say_weak("You had good fights and your farming was behind pros.") == []
+late_game = {**report, "items": [{"key": "blink", "t": None, "proMin": 13}, {"key": "sheepstick", "t": None, "proMin": 40}]}
+assert [x["item"] for x in gaben.facts(late_game, [])["items"]] == ["Blink Dagger"], "a 29-minute game has no missing 40-minute item"
 # a player who died once has no "two worst deaths" to watch
 once = json.loads(json.dumps(sheet)); once["areas"][1]["rows"] = [{"label": "Deaths", "you": 1}]
 review = dict(good, drills=[dict(good["drills"][0], how="Watch your two worst deaths.")])
