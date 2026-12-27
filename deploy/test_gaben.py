@@ -1,3 +1,5 @@
+late_game = {**report, "items": [{"key": "blink", "t": None, "proMin": 13}, {"key": "sheepstick", "t": None, "proMin": 40}]}
+assert [x["item"] for x in gaben.facts(late_game, [])["items"]] == ["Blink Dagger"], "a 29-minute game has no missing 40-minute item"
 """Self-check for Gaben's number check and fallbacks: python deploy/test_gaben.py (no API calls)."""
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

@@ -132,7 +132,8 @@ def facts(report, recurring):
         "areas": [{"area": a["label"], "grade": a["letter"], "score": a["score"],
                    "rows": area_rows(a)} for a in report.get("areas", [])],
         "mistakes": [{"tag": m["tag"], "time": clock(m["t"]), "title": m["title"], "detail": m["detail"]} for m in report.get("mistakes", [])],
-        "items": [{"item": name("items", i["key"]), "you": clock(i["t"]) if i.get("t") is not None else "not bought", "pro": f'{i["proMin"]}:00', "timing": timing(i)} for i in report.get("items", [])],
+        "items": [{"item": name("items", i["key"]), "you": clock(i["t"]) if i.get("t") is not None else "not bought", "pro": f'{i["proMin"]}:00', "timing": timing(i)} for i in report.get("items", [])
+                  if i.get("t") is not None or i["proMin"] * 60 <= (report.get("duration") or 0)],  # like the report: a game that ended first is no missing item
         "teamplay": report.get("teamplay"),
         # % of each part of the game spent where pros on this hero stand; pros themselves are far from 100
         "time_on_pro_spots": [{**row, "vs_pro": vs_pro(row)} for row in (
