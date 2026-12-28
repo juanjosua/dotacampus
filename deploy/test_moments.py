@@ -30,7 +30,7 @@ assert "Axe" in say(decision="Axe jumped you, so walking back was better.")[0]
 assert "63" in say(situation="You had 63% health.")[0]
 assert "form" in say(rule="Always buy wards.")[0] and "form" in say(rule="If you are low. Go back.")[0]
 assert "do not excuse" in say(decision="This death was unavoidable.")[0]
-assert "is an enemy" in say(decision="Waiting for Lion to arrive was the better choice.")[0] and say(decision="Waiting for Techies to arrive was the better choice.") == []
+assert "is an enemy" in say(decision="Waiting for Lion to arrive was the better choice.")[0]
 assert "tower" in say(situation="You were at 44% health near an enemy tower.")[0]
 assert "over a minute" in say(situation="Lion and Riki were missing for over a minute.")[0]
 # the rule's condition must be true for the moment
@@ -62,6 +62,13 @@ assert "few seconds away" in rule("If an ally is a few seconds away, wait until 
 fair = json.loads(json.dumps(moment)); fair["judged"]["avoidable"] = False
 assert moments.problems(good, fair) and moments.problems(dict(good, decision="This one was hard to avoid. Keep your save item ready."), fair) == []
 assert moments.problems(dict(good, decision="This was not a mistake. Keep your save item ready."), fair) == []
+
+assert "already close" in say(decision="You should have waited for Techies to arrive.")[0]
+assert "already close" in say(rule="If you are below half health, wait until your ally arrives before you fight.")[0]
+assert say(rule="If you are below half health, wait for more allies to arrive before you fight.") == []
+far = json.loads(json.dumps(moment)); far["before"]["allies_near"][0]["distance"] = "a few seconds away"
+assert moments.problems(dict(good, decision="Waiting for Techies to arrive was the better choice."), far) == []
+assert "not a few seconds away" in say(situation="You were at 44% health. Largo was a few seconds away.")[0]
 
 # a refused answer is retried with the reason, both are kept, and a second run has nothing left to do
 tmp = tempfile.mkdtemp()

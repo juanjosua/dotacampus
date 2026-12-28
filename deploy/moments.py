@@ -110,6 +110,17 @@ def problems(answer, moment):
         if re.search(rf"{re.escape(e['hero'])}[^.,;]*\b(?:to|can|could) (?:help|support|assist)\b", text):
             out.append(f'{e["hero"]} is an enemy and would not help you')
     seen = before["allies_near"] + before["enemies_seen_near"]
+    advice = answer["decision"] + " " + rule
+    ARRIVE = r"(?:to )?(?:arrives?|joins?|reach(?:es)?|comes?|catch(?:es)? up|gets? (?:to|close))\b"
+    for h in seen:
+        name = re.escape(h["hero"])
+        if h["distance"] == "close" and h in before["allies_near"] and re.search(rf"\bwait(?:ing|ed)? (?:for|until) {name} {ARRIVE}", advice, re.I):
+            out.append(f'{h["hero"]} was already close to you, so do not wait for them to arrive')
+        if h["distance"] == "close" and re.search(rf"\b{name} (?:is|was) (?:only |just |still )?a few seconds away", text):
+            out.append(f'{h["hero"]} was close to you, not a few seconds away')
+    if before["allies_near"] and all(a["distance"] == "close" for a in before["allies_near"]) and re.search(
+            rf"\bwait(?:ing|ed)? (?:for|until) (?:they|them|(?:your|the|that) (?:ally|teammate)|(?:the |your )?nearby (?:ally|allies|teammates?)) {ARRIVE}", advice, re.I):
+        out.append("your allies were already close to you, so do not wait for them to arrive")
     for clause in re.split(r"[.,;]|\band\b", answer["situation"] + ". " + answer["decision"]):
         named = [h for h in seen if h["hero"] in clause]
         if named and LOW.search(clause) and not re.search(r"\byou(?:r|'re)?\b[^.,;]*\b(?:health|hp)\b", clause, re.I) and all(int(h["hp"].rstrip("%")) >= 50 for h in named):
