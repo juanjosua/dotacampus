@@ -39,10 +39,10 @@ def save_example(conn, origin, ref, sheet, answer, wrong, attempt, model=MODEL):
     )
 
 DRILLS = {
-    "CS_BEHIND": {"name": "Last-hit lab", "how": "Demo Hero mode with your hero, no items bought. Last hit for 10 minutes without denying, then 10 minutes with denies.", "minutes": 20, "measure": "Count last hits at 10:00; aim for 60, then 70."},
+    "CS_BEHIND": {"name": "Last-hit lab", "how": "Demo Hero mode with your hero, no items bought. Last hit for 10 minutes without denying, then 10 minutes with denies.", "minutes": 20, "measure": "Last hits at 10:00 compared with this game."},
     "XP_BEHIND": {"name": "XP range walk", "how": "In your next three games, stand where you can see the dying enemy creeps every wave of the first 10 minutes, even when you can't last hit.", "minutes": 0, "measure": "Level at 10:00 compared with this game."},
-    "DEATH_NO_VISION": {"name": "Ward-or-retreat rule", "how": "Each time you cross the river before 20:00, say out loud which ward of yours covers you. No ward: turn back.", "minutes": 0, "measure": "Avoidable deaths per game in your next three reports."},
-    "DEATH_ALONE": {"name": "Buddy minutes", "how": "For the first 20 minutes of your next three games, only enter the enemy half when a teammate is on screen with you.", "minutes": 0, "measure": "Time alone on the enemy half in the teamplay table."},
+    "DEATH_NO_VISION": {"name": "Ward-or-retreat rule", "how": "In your next three games, before you leave your towers, say out loud which ward of your team covers the place you walk to. No ward: turn back.", "minutes": 0, "measure": "Avoidable deaths per game in your next three reports."},
+    "DEATH_ALONE": {"name": "Buddy minutes", "how": "In your next three games, only walk past your own towers when a teammate is on screen with you.", "minutes": 0, "measure": "Time alone on the enemy half in the teamplay table."},
     "LATE_CORE_ITEM": {"name": "Farm route plan", "how": "Before the game, write your first two core items and the minute pros get them. In game, farm wave then nearest camp until each one is done.", "minutes": 5, "measure": "Minutes late on your core items."},
     "FEW_WARDS": {"name": "Ward on every restock", "how": "Buy an observer ward each time one is in stock and place it within a minute, on the route your cores will use next.", "minutes": 0, "measure": "Observer wards per 10 minutes."},
     "LOW_KP": {"name": "Minimap every creep wave", "how": "Look at the minimap every time a creep wave arrives. If three or more allies are together, walk to them.", "minutes": 0, "measure": "Kill participation and fights joined."},
@@ -52,6 +52,24 @@ DRILLS = {
     "OFF_PRO_MAP": {"name": "Copy the pro lane", "how": "Open the movement maps for your hero and copy where pros stand in the first 10 minutes for three games.", "minutes": 5, "measure": "% of your first 10 minutes on pro spots."},
 }
 GENERIC_DRILL = {"name": "Replay review", "how": "Open the full replay 20 seconds before the fight that went worst for your team, watch it to the end, and write what you would do differently.", "minutes": 15, "measure": "One change written down before your next game."}
+
+
+# Supports leave the waves and camps to their cores
+SUPPORT_ITEMS = {"name": "Item plan", "how": "Before the game, write your first two items and the minute pros get them. In game, buy wards first, then only parts of those two until you have them.", "minutes": 5, "measure": "Minutes late on your core items."}
+
+
+def drills_for(mistakes, recurring, role):
+    """At most 3 drills, for the worst mistakes first, each with what happened in this game."""
+    out = []
+    for tag in dict.fromkeys(m["tag"] for m in [*mistakes, *recurring]):  # mistakes come sorted by severity
+        if tag in DRILLS:
+            seen = [m["title"].rstrip(".") for m in mistakes if m["tag"] == tag][:2]
+            if tag != "LATE_CORE_ITEM":  # those titles start with an item name
+                seen = [t[0].lower() + t[1:] for t in seen]
+            drill = SUPPORT_ITEMS if tag == "LATE_CORE_ITEM" and role == "support" else DRILLS[tag]
+            out.append({**drill, "how": drill["how"] + (f" This game: {'; '.join(seen)}." if seen else "")})
+    return out[:3] or [GENERIC_DRILL]
+
 
 SCHEMA = {
     "type": "object",
@@ -86,7 +104,7 @@ Rules:
 - verdict: 3 to 5 sentences: how the game went for this player, the one thing that cost the most, and what to keep doing.
 - strengths: 1 or 2 short points, each tied to a fact (an area with grade A or S, an item that was early or on time, fights joined).
 - focus: one sentence naming the single area to fix next game.
-- drills: 2 or 3 personal drills. Start from the drill library in the fact sheet for the player's mistakes; adapt the wording to this hero and this game. minutes is the practice time outside a real game (0 if it is done during games). If a mistake is in recurring_mistakes, say so in that drill.
+- drills: one drill for each drill in the drill library, in the same order and with the same name, and no others. Adapt how it is done to this hero and to what happened in this game. minutes is the practice time outside a real game (0 if it is done during games). If a mistake is in recurring_mistakes, say so in that drill.
 - Do not repeat the report's tables; the player can see them."""
 
 
@@ -142,8 +160,7 @@ def facts(report, recurring):
             if ph.get("pct") is not None and ph.get("pros") is not None)],
         "recurring_mistakes": recurring,
     }
-    tags = {m["tag"] for m in report.get("mistakes", [])} | {r["tag"] for r in recurring}
-    keep["drill_library"] = [DRILLS[t] for t in sorted(tags) if t in DRILLS] or [GENERIC_DRILL]
+    keep["drill_library"] = drills_for(report.get("mistakes", []), recurring, p["role"])
     return keep
 
 
@@ -251,6 +268,9 @@ def problems(answer, sheet):
     facts_text = json.dumps(sheet, ensure_ascii=False)
     text = answer_text(answer)
     out = [f"the number {n} is not in the fact sheet" for n in bad_numbers(answer, sheet)]
+    library = [d["name"] for d in sheet["drill_library"]]
+    if [d["name"] for d in answer["drills"]] != library:
+        out.append(f"the drills must be exactly these, in this order: {', '.join(library)}")
     scores = {re.sub(r"\s", "", k) for k in KDA.findall(facts_text)}
     for k in KDA.findall(text):
         k = re.sub(r"\s", "", k)
@@ -271,16 +291,11 @@ def template(report, recurring):
     verdict = " ".join(report.get("story", [])[:2])
     if biggest:
         verdict += f' The biggest problem: {biggest["title"].rstrip(".")}. {biggest["fix"]}'
-    tags = [m["tag"] for m in report.get("mistakes", [])] + [r["tag"] for r in recurring]
-    drills = []
-    for t in dict.fromkeys(tags):
-        if t in DRILLS:
-            drills.append(DRILLS[t])
     return {
         "verdict": verdict.strip(),
         "strengths": [f'{a["label"]} was graded {a["letter"]}.' for a in good[:2]] or ["You finished the game; every replay is something to learn from."],
         "focus": f'Next game, work on {weak[0]["label"].lower()}.' if weak else "Keep the same plan next game.",
-        "drills": (drills or [GENERIC_DRILL])[:3],
+        "drills": drills_for(report.get("mistakes", []), recurring, report["player"]["role"]),
     }
 
 

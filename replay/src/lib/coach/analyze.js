@@ -49,7 +49,7 @@ export const RULES = {
   DEATH_ALONE: 'Never go where no teammate can reach you while enemy heroes are missing from the minimap.',
   CS_BEHIND: 'For the first 10 minutes, say every last hit out loud and aim for 6 per minute.',
   XP_BEHIND: 'Stay in range of dying enemy creeps for XP even when you cannot last hit them.',
-  LATE_CORE_ITEM: 'Plan your next core item at the fountain and farm the closest safe wave until you have it.',
+  LATE_CORE_ITEM: 'Plan your next core item at the fountain, and buy its parts first every time you have gold.',
   FEW_WARDS: 'Buy an observer ward every time one is in stock and place it before the next rune.',
   LOW_KP: 'When your team starts a fight on the minimap, drop the wave and walk there.',
   MISSED_DETECTION: 'When the enemy picks an invisible hero, carry dust or a sentry from the first fight on.',
@@ -268,7 +268,9 @@ export default function analyze(dossier, bench, slot, heat = null) {
       tag: 'LATE_CORE_ITEM', t: r.t, severity: r.late > 10 ? 2 : 1,
       title: `${itemLabel(r.key)} came ${Math.round(r.late)} minutes after the pro timing`,
       detail: `Pros finish it around ${r.proMin}:00; you had it at ${clock(r.t)}.`,
-      fix: 'Cut fights you cannot win and farm the safe lane and jungle camps between waves.',
+      fix: role === 'support'
+        ? 'After wards, spend your gold on this item before any other, and skip fights you cannot win.'
+        : 'Cut fights you cannot win and farm the safe lane and jungle camps between waves.',
     });
   }
   const avgLate = bought.length ? bought.reduce((s, r) => s + Math.max(0, r.late), 0) / bought.length : 0;
