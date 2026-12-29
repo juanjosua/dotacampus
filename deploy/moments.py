@@ -143,7 +143,7 @@ def problems(answer, moment):
 
 def build(path, db, model, limit, ask=None):
     ask = ask or gaben.ask_ollama(model, system=SYSTEM, schema=SCHEMA, message=user_message)  # same context size as gaben.py, or Ollama reloads the model at every switch
-    conn = sqlite3.connect(db)
+    conn = sqlite3.connect(db, timeout=120)  # a reader may hold it for a while
     conn.execute(gaben.EXAMPLES_SQL)
     done = {r[0] for r in conn.execute("SELECT ref FROM gaben_examples WHERE ok = 1 AND prompt = ?", (gaben.PROMPT_VERSION,))}
     with open(path, encoding="utf8") as f:

@@ -54,7 +54,7 @@ def main(args):
     ollama = args[args.index("--ollama") + 1] if "--ollama" in args else None
 
     limit = int(args[args.index("--limit") + 1]) if "--limit" in args else None
-    conn = sqlite3.connect(db)
+    conn = sqlite3.connect(db, timeout=120)  # a reader may hold it for a while
     conn.execute(gaben.EXAMPLES_SQL)
     done = {r[0] for r in conn.execute("SELECT ref FROM gaben_examples WHERE origin != 'user' AND ok = 1 AND prompt = ?", (gaben.PROMPT_VERSION,))}
     if "--recheck" in args:

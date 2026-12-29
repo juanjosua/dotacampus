@@ -65,7 +65,7 @@ def drills_for(mistakes, recurring, role):
         if tag in DRILLS:
             seen = [m["title"].rstrip(".") for m in mistakes if m["tag"] == tag][:2]
             if tag != "LATE_CORE_ITEM":  # those titles start with an item name
-                seen = [t[0].lower() + t[1:] for t in seen]
+                seen = [t[0].lower() + t[1:] if t[1:2].islower() else t for t in seen]  # not "xP"
             drill = SUPPORT_ITEMS if tag == "LATE_CORE_ITEM" and role == "support" else DRILLS[tag]
             out.append({**drill, "how": drill["how"] + (f" This game: {'; '.join(seen)}." if seen else "")})
     return out[:3] or [GENERIC_DRILL]
@@ -184,6 +184,7 @@ def answer_text(answer):
 
 def numbers_not_in(text, facts_text):
     known = set(NUMBER.findall(facts_text))
+    known |= {n[:-3] for n in known if n.endswith(":00")}  # "20 minutes" for 20:00
     return sorted({n for n in NUMBER.findall(text) if len(n.replace(":", "").replace(".", "")) > 1 and n not in known})
 
 
@@ -209,6 +210,8 @@ BELOW = re.compile(r"\b(behind|below|lower than|less than|fewer than|worse than|
 PRAISE = (r"(?:strong(?:ly)?|good|well|great|excellent(?:ly)?|exceptional(?:ly)?|impressive(?:ly)?|solid|high|top-notch|efficient(?:ly)?|outstanding"
           r"|superb|perfect|above average)")
 METRICS = {"last hit": "Last hits", "gold": "Gold earned", "xp": "XP", "experience": "XP", "kill participation": "Kill participation"}
+AREA_WORDS = {"Vision": "(?:vision|warding)", "Survival": "survival", "Fighting": "(?:fighting|team ?fights?)"}
+WEAK = re.compile(r"\b(worse than|not great|poor(?:ly)?|struggled|below pros?)\b", re.I)
 NOT = re.compile(r"\b(not|n't|never|without|no)\b|n't\b", re.I)
 
 
@@ -229,7 +232,7 @@ def mentions(item, text):
 def contradictions(answer, sheet):
     """Claims about pros in the verdict and strengths that the fact sheet says are the other way round.
     shortcut: a word search per clause, so a claim worded in another way passes; use a second model as judge if that shows up."""
-    out = []
+    out = [f'"{s}" is not a strength' for s in answer["strengths"] if WEAK.search(s)]
     rows = [r for a in sheet["areas"] for r in a["rows"]]
     for sentence in re.split(r"(?<=[.!?;])\s+", " ".join([answer["verdict"], *answer["strengths"]])):
         if ADVICE.search(sentence):
@@ -237,6 +240,10 @@ def contradictions(answer, sheet):
         for clause in re.split(r",? (?:but|while|although|though|however|whereas|despite|except|other than)\b", sentence):
             if NOT.search(clause):
                 continue
+            for area, word in AREA_WORDS.items():
+                grade = next((a["grade"] for a in sheet["areas"] if a["area"] == area), "A")
+                if grade in ("C", "D", "F") and praises(word, clause):
+                    out.append(f'"{clause.strip()}": {area} was graded {grade}, so it is not a strength')
             named = [i for i in sheet["items"] if mentions(i["item"], clause)]
             for i in named:
                 t = i["timing"]

@@ -50,6 +50,10 @@ say_weak = lambda v: gaben.problems(dict(good, verdict=v), weak)
 assert "not a strength" in say_weak("Your farming was very strong.")[0] and say_weak("You kept a high last hit count.")
 assert say("Your farming was very strong.") == []
 assert say_weak("Your farming was slow, but you joined fights well.") == [] and say_weak("Work on good farming.") == [] and say_weak("You had good fights and your farming was behind pros.") == []
+assert "graded D" in say("Your survival was excellent.")[0] and say("Your survival was poor.") == [] and say("You had solid farming but struggled with survival.") == []
+assert "not a strength" in gaben.problems(dict(good, strengths=["Farming was worse than pros."]), sheet)[0]
+assert gaben.numbers_not_in("by 20 minutes", "20:00") == [] and gaben.numbers_not_in("by 21 minutes", "20:00") == ["21"]
+assert gaben.drills_for([{"tag": "XP_BEHIND", "title": "XP at 10:00 is 67% of pro level"}], [], "core")[0]["how"].endswith("This game: XP at 10:00 is 67% of pro level.")
 late_game = {**report, "items": [{"key": "blink", "t": None, "proMin": 13}, {"key": "sheepstick", "t": None, "proMin": 40}]}
 assert [x["item"] for x in gaben.facts(late_game, [])["items"]] == ["Blink Dagger"], "a 29-minute game has no missing 40-minute item"
 # a player who died once has no "two worst deaths" to watch

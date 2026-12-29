@@ -253,9 +253,9 @@ export default function analyze(dossier, bench, slot, heat = null) {
     const t = firstBuy.get(key);
     return { key, proMin, t: t ?? null, late: t != null ? t / 60 - proMin : null };
   });
-  // Of the pros' boots only the pair the player bought first counts; without any, the pair pros get first
-  const bootsRow = allRows.filter((r) => FIRST_BOOTS.has(r.key))
-    .sort((a, b) => (a.t ?? Infinity) - (b.t ?? Infinity) || a.proMin - b.proMin)[0];
+  // Only the pair the player bought first counts (none when pros on this hero do not buy that one); without any, the pair pros get first
+  const myBoots = [...FIRST_BOOTS].filter((k) => firstBuy.has(k)).sort((a, b) => firstBuy.get(a) - firstBuy.get(b))[0];
+  const bootsRow = allRows.filter((r) => (myBoots ? r.key === myBoots : FIRST_BOOTS.has(r.key))).sort((a, b) => a.proMin - b.proMin)[0];
   // A part bought together with the rest of its item never shows on its own
   const had = new Set();
   const addItem = (key) => { if (!had.has(key)) { had.add(key); (itemsByName[key]?.components || []).forEach(addItem); } };

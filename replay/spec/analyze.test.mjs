@@ -57,6 +57,8 @@ assert.equal(r.teamplay.withAllyPct, 100, 'all heroes stand on one spot');
   const treads = buy(['power_treads', 360], ['phase_boots', 690]);
   assert.deepEqual(treads.items.map((i) => i.key), ['power_treads']);
   assert.ok(!treads.mistakes.some((m) => m.tag === 'LATE_CORE_ITEM'));
+  const own = buy(['tranquil_boots', 300], ['phase_boots', 2000]);
+  assert.ok(!own.items.some((i) => i.key === 'phase_boots') && !own.mistakes.some((m) => m.tag === 'LATE_CORE_ITEM'), 'a second pair is not a late first pair');
   assert.deepEqual(buy().items.map((i) => i.key), ['power_treads'], 'no boots at all: one missing pair, not two');
   assert.ok(buy(['phase_boots', 690]).mistakes.some((m) => m.title.startsWith('Phase Boots came')), 'really late boots still count');
   const parts = { ...boots, items: { ...bench.items, phantom_lancer: { 1: [['yasha', 9], ['manta', 10], ['aghanims_shard', 11]] } } };
