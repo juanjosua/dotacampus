@@ -18,7 +18,7 @@ json.dumps(sheet)
 assert any(d["name"] == "Minimap every creep wave" for d in sheet["drill_library"]), "recurring tag brings its drill"
 
 good = {"verdict": "You had 41 last hits by 10:00 and died at 14:00.", "strengths": ["Farming A."], "focus": "Survival.",
-        "drills": [{"name": n, "how": "x", "minutes": 0, "measure": "y"} for n in ("Ward-or-retreat rule", "Minimap every creep wave")]}
+        "drills": [{"name": n, "how": "You died at 14:00.", "minutes": 0, "measure": "y"} for n in ("Ward-or-retreat rule", "Minimap every creep wave")]}
 bad = dict(good, verdict="You had 63 last hits and a blink at 17:20.")
 assert gaben.bad_numbers(good, sheet) == []
 assert gaben.bad_numbers(bad, sheet) == ["17:20", "63"]
@@ -30,6 +30,8 @@ assert gaben.drills_for([{"tag": "LATE_CORE_ITEM", "title": "Blink Dagger came 6
 assert gaben.drills_for([], [], "core") == [gaben.GENERIC_DRILL] and len(gaben.drills_for([{"tag": t, "title": "x"} for t in gaben.DRILLS], [], "core")) == 3
 assert "camp" not in gaben.drills_for([{"tag": "LATE_CORE_ITEM", "title": "x"}], [], "support")[0]["how"], "supports leave the farm to their cores"
 assert "exactly these" in gaben.problems(dict(good, drills=good["drills"][:1]), sheet)[0]
+vague = dict(good, drills=[dict(good["drills"][0], how="Turn back when no ward covers you."), good["drills"][1]])
+assert "avoidable death at 14:00" in gaben.problems(vague, sheet)[0], "a drill names this game's moment"
 
 # comparisons are worked out in words, and answers that turn them round are refused
 assert sheet["hero"] == "Sand King" and sheet["items"][0] == {"item": "Blink Dagger", "you": "15:00", "pro": "13:00", "timing": "2.0 min late"}
@@ -58,7 +60,7 @@ late_game = {**report, "items": [{"key": "blink", "t": None, "proMin": 13}, {"ke
 assert [x["item"] for x in gaben.facts(late_game, [])["items"]] == ["Blink Dagger"], "a 29-minute game has no missing 40-minute item"
 # a player who died once has no "two worst deaths" to watch
 once = json.loads(json.dumps(sheet)); once["areas"][1]["rows"] = [{"label": "Deaths", "you": 1}]
-review = dict(good, drills=[dict(good["drills"][0], how="Watch your two worst deaths."), good["drills"][1]])
+review = dict(good, drills=[dict(good["drills"][0], how="Watch your two worst deaths, like 14:00."), good["drills"][1]])
 assert "died 1 times" in gaben.problems(review, once)[0] and gaben.problems(review, sheet) == []
 # time on the pro map comes with the pros' own share, and phases without one are left out
 moved = gaben.facts(dict(report, movement={"games": 9, "phases": [{"pct": 70, "pros": 80}, {"pct": 60, "pros": None}, {"pct": 45, "pros": 40}]}), [])

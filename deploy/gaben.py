@@ -104,7 +104,7 @@ Rules:
 - verdict: 3 to 5 sentences: how the game went for this player, the one thing that cost the most, and what to keep doing.
 - strengths: 1 or 2 short points, each tied to a fact (an area with grade A or S, an item that was early or on time, fights joined).
 - focus: one sentence naming the single area to fix next game.
-- drills: one drill for each drill in the drill library, in the same order and with the same name, and no others. Adapt how it is done to this hero and to what happened in this game. minutes is the practice time outside a real game (0 if it is done during games). If a mistake is in recurring_mistakes, say so in that drill.
+- drills: one drill for each drill in the drill library, in the same order and with the same name, and no others. Adapt how it is done to this hero, and keep what the library says after "This game:", with its time or number. minutes is the practice time outside a real game (0 if it is done during games). If a mistake is in recurring_mistakes, say so in that drill.
 - Do not repeat the report's tables; the player can see them."""
 
 
@@ -278,6 +278,11 @@ def problems(answer, sheet):
     library = [d["name"] for d in sheet["drill_library"]]
     if [d["name"] for d in answer["drills"]] != library:
         out.append(f"the drills must be exactly these, in this order: {', '.join(library)}")
+    else:
+        for d, lib in zip(answer["drills"], sheet["drill_library"]):
+            seen = lib["how"].partition("This game: ")[2]
+            if NUMBER.search(seen) and not set(NUMBER.findall(seen)) & set(NUMBER.findall(d["how"] + " " + d["measure"])):
+                out.append(f'the drill "{d["name"]}" must say what happened in this game: {seen}')
     scores = {re.sub(r"\s", "", k) for k in KDA.findall(facts_text)}
     for k in KDA.findall(text):
         k = re.sub(r"\s", "", k)
