@@ -39,6 +39,7 @@ assert sheet["areas"][0]["rows"][0]["vs_pro"] == "worse"
 assert gaben.vs_pro({"label": "Deaths per 10 min", "you": 2.4, "pro": 0.8}) == "worse" and gaben.vs_pro({"label": "XP at 10:00", "you": 99, "pro": 100}) == "about the same"
 say = lambda v: gaben.problems(dict(good, verdict=v), sheet)
 assert gaben.problems(good, sheet) == []
+assert "fightsJoined" in say("You joined fights well (fightsJoined: 41).")[0] and say("Your xP was fine, 41 last hits.") == []
 assert "2.0 min late" in say("You bought Blink earlier than pros do.")[0]
 assert say("Your Blink Dagger was a great timing.") and say("Your items came earlier than pros.")
 assert say("You had more last hits than pros.") == [] and say("Your last hits were ahead of pros.")

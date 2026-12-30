@@ -212,6 +212,7 @@ PRAISE = (r"(?:strong(?:ly)?|good|well|great|excellent(?:ly)?|exceptional(?:ly)?
 METRICS = {"last hit": "Last hits", "gold": "Gold earned", "xp": "XP", "experience": "XP", "kill participation": "Kill participation"}
 AREA_WORDS = {"Vision": "(?:vision|warding)", "Survival": "survival", "Fighting": "(?:fighting|team ?fights?)"}
 WEAK = re.compile(r"\b(worse than|not great|poor(?:ly)?|struggled|below pros?)\b", re.I)
+RAW = re.compile(r"\b(?:[a-z]{2,}[A-Z][a-z]+|[a-z]+_[a-z_]+)\b|\bvs pros?:|\(area:")  # field names of the fact sheet
 NOT = re.compile(r"\b(not|n't|never|without|no)\b|n't\b", re.I)
 
 
@@ -283,6 +284,7 @@ def problems(answer, sheet):
             seen = lib["how"].partition("This game: ")[2]
             if NUMBER.search(seen) and not set(NUMBER.findall(seen)) & set(NUMBER.findall(d["how"] + " " + d["measure"])):
                 out.append(f'the drill "{d["name"]}" must say what happened in this game: {seen}')
+    out += [f'write plain words, not the field name "{k}"' for k in RAW.findall(text)]
     scores = {re.sub(r"\s", "", k) for k in KDA.findall(facts_text)}
     for k in KDA.findall(text):
         k = re.sub(r"\s", "", k)
